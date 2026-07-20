@@ -1,0 +1,88 @@
+{
+  "app": {
+    "name": "AgenteBeneficios",
+    "env": "development",
+    "timezone": "America/Recife"
+  },
+  "paths": {
+    "root": ".",
+    "knowledge_dir": "knowledge",
+    "data_dir": "data",
+    "spreadsheet_file": "data/planilha_beneficios.xlsx",
+    "base_conhecimento_file": "data/base_conhecimento.json",
+    "chroma_store_dir": "data/chroma_store",
+    "logs_dir": "logs",
+    "learning_dir": "learning",
+    "benchmark_dir": "benchmark",
+    "perguntas_nao_encontradas_file": "learning/perguntas_nao_encontradas.json",
+    "fila_revisao_file": "learning/fila_revisao.json",
+    "perguntas_aprovadas_file": "learning/perguntas_aprovadas.json",
+    "sync_report_file": "logs/relatorio_sincronizacao.json"
+  },
+  "message_buffer": {
+    "wait_seconds": 6,
+    "max_messages_per_buffer": 8
+  },
+  "conversation": {
+    "inactivity_reset_minutes": 30,
+    "states": ["NORMAL", "BOT_RESPONDENDO", "AGUARDANDO_ANALISTA", "EM_ATENDIMENTO", "FINALIZADO"]
+  },
+  "ranking": {
+    "weights": {
+      "exact_match": 100,
+      "semantic_match": 55,
+      "intent_match": 14,
+      "synonym_match": 10,
+      "category_match": 7,
+      "context_bonus": 5,
+      "keyword_match": 9
+    },
+    "min_confidence_to_answer": 0.4,
+    "min_confidence_high": 0.75,
+    "top_k_candidates": 5,
+    "confidence_normalizer": 100
+  },
+  "vector_search": {
+    "enabled": true,
+    "backend": "chromadb",
+    "fallback_backend": "tfidf",
+    "collection_name": "beneficios_kb",
+    "embedding_function": "default",
+    "top_k": 5
+  },
+  "spell_correction": {
+    "enabled": true,
+    "max_edit_distance": 2
+  },
+  "domain_classifier": {
+    "min_score_threshold": 1
+  },
+  "openai": {
+    "enabled": true,
+    "model": "gpt-4o-mini",
+    "api_key_env_var": "OPENAI_API_KEY",
+    "timeout_seconds": 5,
+    "max_retries": 0,
+    "max_output_tokens": 30,
+    "cache_ttl_minutes": 5,
+    "high_confidence_threshold": 0.9,
+    "ambiguity_margin": 0.15
+  },
+  "fallback": {
+    "message": "Não encontrei uma resposta para essa dúvida.\n\nSua solicitação será encaminhada para a Equipe de Benefícios.\n\nPor favor, aguarde o retorno da equipe e evite enviar mensagens consecutivas. Novas mensagens fazem sua solicitação retornar ao final da fila de atendimento, aumentando o tempo de resposta."
+  },
+  "logging": {
+    "level": "INFO",
+    "log_decisions": true,
+    "log_file": "logs/motor_decisoes.log",
+    "error_log_file": "logs/erros.log"
+  },
+  "mysql": {
+    "enabled": false,
+    "host": "localhost",
+    "port": 3306,
+    "database": "agente_beneficios",
+    "user": "root",
+    "password_env_var": "MYSQL_PASSWORD"
+  }
+}

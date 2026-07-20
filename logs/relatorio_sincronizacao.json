@@ -1,0 +1,11 @@
+{
+  "total_rows": 17,
+  "valid_rows": 17,
+  "total_issues": 0,
+  "errors": 0,
+  "warnings": 0,
+  "issues": [],
+  "generated_at": "2026-07-14T13:59:00.816411+00:00",
+  "items_written_to_base": 17,
+  "vector_backend_used": "chromadb"
+}

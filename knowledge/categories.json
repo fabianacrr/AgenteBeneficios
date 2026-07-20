@@ -1,0 +1,11 @@
+{
+  "_comment": "Categorias válidas de negócio. Usado pelo validador de planilha para detectar categorias inexistentes.",
+  "valid_categories": [
+    "vale_alimentacao",
+    "vale_transporte",
+    "plano_saude",
+    "plano_odontologico",
+    "seguro_vida",
+    "recursos_humanos"
+  ]
+}

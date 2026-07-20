@@ -1,0 +1,12 @@
+{
+  "_comment": "Padrões de mudança de contexto e reconhecimento de continuação de conversa, usados pelo context_engine.",
+  "context_switch_markers": [
+    "agora quero", "mudando de assunto", "outra duvida", "outra dúvida",
+    "aproveitando", "tambem queria", "também queria", "outra coisa",
+    "outra pergunta", "e sobre", "falando em"
+  ],
+  "context_continuation_markers": [
+    "e se", "e quando", "e no caso", "e se cair", "e nesse caso", "mas e",
+    "e ai", "e aí", "entao", "então"
+  ]
+}

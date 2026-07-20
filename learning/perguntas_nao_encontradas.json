@@ -1,0 +1,737 @@
+{
+  "items": [
+    {
+      "timestamp": "2026-07-10T00:13:45.192840+00:00",
+      "user_id": "user_teste",
+      "raw_query": "Quando cai meu vale?",
+      "normalized_query": "caiu vale",
+      "closest_candidates": [
+        {
+          "code": "VA002",
+          "score": 142.5,
+          "question": "Meu Vale Alimentação não caiu, o que faço?"
+        },
+        {
+          "code": "VA001",
+          "score": 142.0,
+          "question": "Quando cai o Vale Alimentação?"
+        },
+        {
+          "code": "VA004",
+          "score": 101.53846153846153,
+          "question": "Meu saldo do Vale Alimentação veio menor que o esperado"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T00:15:22.772302+00:00",
+      "user_id": "u3",
+      "raw_query": "E se cair sábado?",
+      "normalized_query": "caiu saldo",
+      "closest_candidates": [
+        {
+          "code": "VA002",
+          "score": 70.0,
+          "question": "Meu Vale Alimentação não caiu, o que faço?"
+        },
+        {
+          "code": "VA004",
+          "score": 46.53846153846154,
+          "question": "Meu saldo do Vale Alimentação veio menor que o esperado"
+        },
+        {
+          "code": "VA001",
+          "score": 45.0,
+          "question": "Quando cai o Vale Alimentação?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T00:15:22.773173+00:00",
+      "user_id": "u4",
+      "raw_query": "Perdi meu cartao do vale alimetaçao",
+      "normalized_query": "perdi cartao vale alimetacao",
+      "closest_candidates": [
+        {
+          "code": "VA001",
+          "score": 141.66666666666669,
+          "question": "Quando cai o Vale Alimentação?"
+        },
+        {
+          "code": "VA003",
+          "score": 139.28571428571428,
+          "question": "Perdi meu cartão do Vale Alimentação, como faço?"
+        },
+        {
+          "code": "VA002",
+          "score": 101.42857142857143,
+          "question": "Meu Vale Alimentação não caiu, o que faço?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T00:15:22.775396+00:00",
+      "user_id": "u5",
+      "raw_query": "Como chegar na empresa?",
+      "normalized_query": "chegar empresa",
+      "closest_candidates": [
+        {
+          "code": "RH001",
+          "score": 0.0,
+          "question": "Como atualizo meu endereço cadastrado na empresa?"
+        },
+        {
+          "code": "SV001",
+          "score": 0.0,
+          "question": "Como funciona o Seguro de Vida oferecido pela empresa?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T00:15:22.776456+00:00",
+      "user_id": "u6",
+      "raw_query": "roubaram meu cartao do ticket",
+      "normalized_query": "roubaram cartao ticket",
+      "closest_candidates": [
+        {
+          "code": "VA003",
+          "score": 148.0,
+          "question": "Perdi meu cartão do Vale Alimentação, como faço?"
+        },
+        {
+          "code": "VA001",
+          "score": 140.0,
+          "question": "Quando cai o Vale Alimentação?"
+        },
+        {
+          "code": "VA002",
+          "score": 100.0,
+          "question": "Meu Vale Alimentação não caiu, o que faço?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T00:15:22.778354+00:00",
+      "user_id": "u7",
+      "raw_query": "plno saude, como funciona a copartipaçao?",
+      "normalized_query": "plno saude funciona copartipacao",
+      "closest_candidates": [
+        {
+          "code": "PS002",
+          "score": 172.83333333333334,
+          "question": "Como funciona a coparticipação do Plano de Saúde?"
+        },
+        {
+          "code": "PS003",
+          "score": 140.0,
+          "question": "Como consultar a rede credenciada do Plano de Saúde?"
+        },
+        {
+          "code": "PS004",
+          "score": 100.0,
+          "question": "Perdi minha carteirinha do Plano de Saúde"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T00:15:52.468104+00:00",
+      "user_id": "d1",
+      "raw_query": "Perdi meu cartao do vale alimetaçao",
+      "normalized_query": "perdi cartao vale alimetacao",
+      "closest_candidates": [
+        {
+          "code": "VA001",
+          "score": 141.66666666666669,
+          "question": "Quando cai o Vale Alimentação?"
+        },
+        {
+          "code": "VA003",
+          "score": 139.28571428571428,
+          "question": "Perdi meu cartão do Vale Alimentação, como faço?"
+        },
+        {
+          "code": "VA002",
+          "score": 101.42857142857143,
+          "question": "Meu Vale Alimentação não caiu, o que faço?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T00:16:18.175402+00:00",
+      "user_id": "d1",
+      "raw_query": "Perdi meu cartao do vale alimetaçao",
+      "normalized_query": "perdi cartao vale alimetacao",
+      "closest_candidates": [
+        {
+          "code": "VA001",
+          "score": 141.66666666666669,
+          "question": "Quando cai o Vale Alimentação?"
+        },
+        {
+          "code": "VA003",
+          "score": 139.28571428571428,
+          "question": "Perdi meu cartão do Vale Alimentação, como faço?"
+        },
+        {
+          "code": "VA002",
+          "score": 101.42857142857143,
+          "question": "Meu Vale Alimentação não caiu, o que faço?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T00:16:18.177021+00:00",
+      "user_id": "d2",
+      "raw_query": "roubaram meu cartao do ticket",
+      "normalized_query": "roubaram cartao ticket",
+      "closest_candidates": [
+        {
+          "code": "VA003",
+          "score": 148.0,
+          "question": "Perdi meu cartão do Vale Alimentação, como faço?"
+        },
+        {
+          "code": "VA001",
+          "score": 140.0,
+          "question": "Quando cai o Vale Alimentação?"
+        },
+        {
+          "code": "VA002",
+          "score": 100.0,
+          "question": "Meu Vale Alimentação não caiu, o que faço?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T00:16:18.180285+00:00",
+      "user_id": "d3",
+      "raw_query": "plno saude, como funciona a copartipaçao?",
+      "normalized_query": "plno saude funciona copartipacao",
+      "closest_candidates": [
+        {
+          "code": "PS002",
+          "score": 172.83333333333334,
+          "question": "Como funciona a coparticipação do Plano de Saúde?"
+        },
+        {
+          "code": "PS003",
+          "score": 140.0,
+          "question": "Como consultar a rede credenciada do Plano de Saúde?"
+        },
+        {
+          "code": "PS001",
+          "score": 100.0,
+          "question": "Como incluir dependente no Plano de Saúde?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T00:16:18.183116+00:00",
+      "user_id": "d4",
+      "raw_query": "Como chegar na empresa?",
+      "normalized_query": "chegar empresa",
+      "closest_candidates": [
+        {
+          "code": "RH001",
+          "score": 0.0,
+          "question": "Como atualizo meu endereço cadastrado na empresa?"
+        },
+        {
+          "code": "SV001",
+          "score": 0.0,
+          "question": "Como funciona o Seguro de Vida oferecido pela empresa?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T00:16:18.185785+00:00",
+      "user_id": "d5",
+      "raw_query": "Qual o horario de almoco?",
+      "normalized_query": "horario almoco",
+      "closest_candidates": []
+    },
+    {
+      "timestamp": "2026-07-10T00:17:20.498741+00:00",
+      "user_id": "e3",
+      "raw_query": "plno saude, como funciona a copartipaçao?",
+      "normalized_query": "plno saude funciona copartipacao",
+      "closest_candidates": [
+        {
+          "code": "PS002",
+          "score": 172.83333333333334,
+          "question": "Como funciona a coparticipação do Plano de Saúde?"
+        },
+        {
+          "code": "PS003",
+          "score": 140.0,
+          "question": "Como consultar a rede credenciada do Plano de Saúde?"
+        },
+        {
+          "code": "PS004",
+          "score": 100.0,
+          "question": "Perdi minha carteirinha do Plano de Saúde"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T00:17:20.506900+00:00",
+      "user_id": "e6",
+      "raw_query": "E se cair sábado?",
+      "normalized_query": "caiu saldo",
+      "closest_candidates": [
+        {
+          "code": "VA002",
+          "score": 70.0,
+          "question": "Meu Vale Alimentação não caiu, o que faço?"
+        },
+        {
+          "code": "VA004",
+          "score": 46.53846153846154,
+          "question": "Meu saldo do Vale Alimentação veio menor que o esperado"
+        },
+        {
+          "code": "VA003",
+          "score": 45.0,
+          "question": "Perdi meu cartão do Vale Alimentação, como faço?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T07:55:41.244068+00:00",
+      "user_id": "benchmark_user_9",
+      "raw_query": "Extraviei meu cartão alimentação",
+      "normalized_query": "extraviei cartao alimentacao",
+      "closest_candidates": [
+        {
+          "code": "VA001",
+          "score": 141.8181818181818,
+          "question": "Quando cai o Vale Alimentação?"
+        },
+        {
+          "code": "VA002",
+          "score": 131.5,
+          "question": "Meu Vale Alimentação não caiu, o que faço?"
+        },
+        {
+          "code": "VA003",
+          "score": 101.33333333333333,
+          "question": "Perdi meu cartão do Vale Alimentação, como faço?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T07:55:41.251128+00:00",
+      "user_id": "benchmark_user_13",
+      "raw_query": "Meu VT veio errado",
+      "normalized_query": "vt veio errado",
+      "closest_candidates": [
+        {
+          "code": "VA004",
+          "score": 153.09523809523807,
+          "question": "Meu saldo do Vale Alimentação veio menor que o esperado"
+        },
+        {
+          "code": "VT002",
+          "score": 145.45454545454544,
+          "question": "Meu Vale Transporte veio com valor errado"
+        },
+        {
+          "code": "VA002",
+          "score": 81.66666666666666,
+          "question": "Meu Vale Alimentação não caiu, o que faço?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T07:55:41.275036+00:00",
+      "user_id": "benchmark_user_22",
+      "raw_query": "Perdi minha carteirinha do plano de saúde",
+      "normalized_query": "perdi carteirinha plano saude",
+      "closest_candidates": [
+        {
+          "code": "PS003",
+          "score": 141.33333333333331,
+          "question": "Como consultar a rede credenciada do Plano de Saúde?"
+        },
+        {
+          "code": "PS002",
+          "score": 141.33333333333331,
+          "question": "Como funciona a coparticipação do Plano de Saúde?"
+        },
+        {
+          "code": "PS001",
+          "score": 130.59523809523807,
+          "question": "Como incluir dependente no Plano de Saúde?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T07:55:41.277860+00:00",
+      "user_id": "benchmark_user_23",
+      "raw_query": "Como funciona o plano odontológico?",
+      "normalized_query": "funciona plano odontologico",
+      "closest_candidates": [
+        {
+          "code": "PO001",
+          "score": 104.0,
+          "question": "Como funciona o Plano Odontológico?"
+        },
+        {
+          "code": "PO002",
+          "score": 90.3030303030303,
+          "question": "Como incluir dependente no Plano Odontológico?"
+        },
+        {
+          "code": "PS002",
+          "score": 20.576923076923077,
+          "question": "Como funciona a coparticipação do Plano de Saúde?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T07:55:41.280055+00:00",
+      "user_id": "benchmark_user_24",
+      "raw_query": "Quero incluir minha esposa no odontológico",
+      "normalized_query": "incluir esposa odontologico",
+      "closest_candidates": [
+        {
+          "code": "PS001",
+          "score": 80.83333333333334,
+          "question": "Como incluir dependente no Plano de Saúde?"
+        },
+        {
+          "code": "PO002",
+          "score": 70.16666666666666,
+          "question": "Como incluir dependente no Plano Odontológico?"
+        },
+        {
+          "code": "PO001",
+          "score": 0.0,
+          "question": "Como funciona o Plano Odontológico?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T07:55:41.282838+00:00",
+      "user_id": "benchmark_user_25",
+      "raw_query": "Como funciona o seguro de vida?",
+      "normalized_query": "funciona seguro vida",
+      "closest_candidates": [
+        {
+          "code": "SV001",
+          "score": 139.6153846153846,
+          "question": "Como funciona o Seguro de Vida oferecido pela empresa?"
+        },
+        {
+          "code": "SV002",
+          "score": 136.53846153846155,
+          "question": "Como indicar um beneficiário no Seguro de Vida?"
+        },
+        {
+          "code": "PO001",
+          "score": 66.81818181818181,
+          "question": "Como funciona o Plano Odontológico?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T07:55:41.285665+00:00",
+      "user_id": "benchmark_user_26",
+      "raw_query": "Como indico um beneficiário no seguro?",
+      "normalized_query": "medico beneficiario seguro",
+      "closest_candidates": [
+        {
+          "code": "PS001",
+          "score": 104.16666666666666,
+          "question": "Como incluir dependente no Plano de Saúde?"
+        },
+        {
+          "code": "PS003",
+          "score": 100.0,
+          "question": "Como consultar a rede credenciada do Plano de Saúde?"
+        },
+        {
+          "code": "PS002",
+          "score": 100.0,
+          "question": "Como funciona a coparticipação do Plano de Saúde?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T07:56:51.510129+00:00",
+      "user_id": "benchmark_user_9",
+      "raw_query": "Extraviei meu cartão alimentação",
+      "normalized_query": "extraviei cartao alimentacao",
+      "closest_candidates": [
+        {
+          "code": "VA001",
+          "score": 141.8181818181818,
+          "question": "Quando cai o Vale Alimentação?"
+        },
+        {
+          "code": "VA002",
+          "score": 131.5,
+          "question": "Meu Vale Alimentação não caiu, o que faço?"
+        },
+        {
+          "code": "VA003",
+          "score": 101.33333333333333,
+          "question": "Perdi meu cartão do Vale Alimentação, como faço?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T07:56:51.541879+00:00",
+      "user_id": "benchmark_user_22",
+      "raw_query": "Perdi minha carteirinha do plano de saúde",
+      "normalized_query": "perdi carteirinha plano saude",
+      "closest_candidates": [
+        {
+          "code": "PS002",
+          "score": 141.33333333333331,
+          "question": "Como funciona a coparticipação do Plano de Saúde?"
+        },
+        {
+          "code": "PS003",
+          "score": 141.33333333333331,
+          "question": "Como consultar a rede credenciada do Plano de Saúde?"
+        },
+        {
+          "code": "PS001",
+          "score": 130.59523809523807,
+          "question": "Como incluir dependente no Plano de Saúde?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T07:56:51.544526+00:00",
+      "user_id": "benchmark_user_23",
+      "raw_query": "Como funciona o plano odontológico?",
+      "normalized_query": "funciona plano odontologico",
+      "closest_candidates": [
+        {
+          "code": "PO001",
+          "score": 104.0,
+          "question": "Como funciona o Plano Odontológico?"
+        },
+        {
+          "code": "PO002",
+          "score": 90.3030303030303,
+          "question": "Como incluir dependente no Plano Odontológico?"
+        },
+        {
+          "code": "PS002",
+          "score": 20.576923076923077,
+          "question": "Como funciona a coparticipação do Plano de Saúde?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T07:56:51.546119+00:00",
+      "user_id": "benchmark_user_24",
+      "raw_query": "Quero incluir minha esposa no odontológico",
+      "normalized_query": "incluir esposa odontologico",
+      "closest_candidates": [
+        {
+          "code": "PS001",
+          "score": 128.33333333333331,
+          "question": "Como incluir dependente no Plano de Saúde?"
+        },
+        {
+          "code": "PO002",
+          "score": 87.66666666666666,
+          "question": "Como incluir dependente no Plano Odontológico?"
+        },
+        {
+          "code": "PS003",
+          "score": 30.0,
+          "question": "Como consultar a rede credenciada do Plano de Saúde?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T07:56:51.548906+00:00",
+      "user_id": "benchmark_user_25",
+      "raw_query": "Como funciona o seguro de vida?",
+      "normalized_query": "funciona seguro vida",
+      "closest_candidates": [
+        {
+          "code": "SV001",
+          "score": 139.6153846153846,
+          "question": "Como funciona o Seguro de Vida oferecido pela empresa?"
+        },
+        {
+          "code": "SV002",
+          "score": 136.53846153846155,
+          "question": "Como indicar um beneficiário no Seguro de Vida?"
+        },
+        {
+          "code": "PO001",
+          "score": 66.81818181818181,
+          "question": "Como funciona o Plano Odontológico?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T07:56:51.551757+00:00",
+      "user_id": "benchmark_user_26",
+      "raw_query": "Como indico um beneficiário no seguro?",
+      "normalized_query": "medico beneficiario seguro",
+      "closest_candidates": [
+        {
+          "code": "PS001",
+          "score": 104.16666666666666,
+          "question": "Como incluir dependente no Plano de Saúde?"
+        },
+        {
+          "code": "PS002",
+          "score": 100.0,
+          "question": "Como funciona a coparticipação do Plano de Saúde?"
+        },
+        {
+          "code": "PS003",
+          "score": 100.0,
+          "question": "Como consultar a rede credenciada do Plano de Saúde?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T07:57:04.386211+00:00",
+      "user_id": "dbg0",
+      "raw_query": "Como funciona o plano odontológico?",
+      "normalized_query": "funciona plano odontologico",
+      "closest_candidates": [
+        {
+          "code": "PO001",
+          "score": 104.0,
+          "question": "Como funciona o Plano Odontológico?"
+        },
+        {
+          "code": "PO002",
+          "score": 90.3030303030303,
+          "question": "Como incluir dependente no Plano Odontológico?"
+        },
+        {
+          "code": "PS002",
+          "score": 20.576923076923077,
+          "question": "Como funciona a coparticipação do Plano de Saúde?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-10T07:57:04.389870+00:00",
+      "user_id": "dbg1",
+      "raw_query": "Como funciona o seguro de vida?",
+      "normalized_query": "funciona seguro vida",
+      "closest_candidates": [
+        {
+          "code": "SV001",
+          "score": 139.6153846153846,
+          "question": "Como funciona o Seguro de Vida oferecido pela empresa?"
+        },
+        {
+          "code": "SV002",
+          "score": 136.53846153846155,
+          "question": "Como indicar um beneficiário no Seguro de Vida?"
+        },
+        {
+          "code": "PO001",
+          "score": 66.81818181818181,
+          "question": "Como funciona o Plano Odontológico?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-20T11:29:48.978598+00:00",
+      "user_id": "x4",
+      "raw_query": "Quero informação sobre meu benefício",
+      "normalized_query": "informacao sobre beneficio",
+      "closest_candidates": [
+        {
+          "code": "RH002",
+          "score": 36.26393153495916,
+          "question": "Como falo com a Equipe de Benefícios?"
+        },
+        {
+          "code": "VA001",
+          "score": 32.01790653959119,
+          "question": "Quando cai o Vale Alimentação?"
+        },
+        {
+          "code": "PS001",
+          "score": 29.979827268717496,
+          "question": "Como incluir dependente no Plano de Saúde?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-20T11:30:29.396152+00:00",
+      "user_id": "reject-user",
+      "raw_query": "Quero informação sobre meu benefício",
+      "normalized_query": "informacao sobre beneficio",
+      "closest_candidates": [
+        {
+          "code": "RH002",
+          "score": 36.26393153495916,
+          "question": "Como falo com a Equipe de Benefícios?"
+        },
+        {
+          "code": "VA001",
+          "score": 32.01790653959119,
+          "question": "Quando cai o Vale Alimentação?"
+        },
+        {
+          "code": "PS001",
+          "score": 29.979827268717496,
+          "question": "Como incluir dependente no Plano de Saúde?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-20T11:31:37.324350+00:00",
+      "user_id": "reject-user",
+      "raw_query": "Quero informação sobre meu benefício",
+      "normalized_query": "informacao sobre beneficio",
+      "closest_candidates": [
+        {
+          "code": "RH002",
+          "score": 36.26393153495916,
+          "question": "Como falo com a Equipe de Benefícios?"
+        },
+        {
+          "code": "VA001",
+          "score": 32.01790653959119,
+          "question": "Quando cai o Vale Alimentação?"
+        },
+        {
+          "code": "PS001",
+          "score": 29.979827268717496,
+          "question": "Como incluir dependente no Plano de Saúde?"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-07-20T11:33:44.617658+00:00",
+      "user_id": "reject-user",
+      "raw_query": "Quero informação sobre meu benefício",
+      "normalized_query": "informacao sobre beneficio",
+      "closest_candidates": [
+        {
+          "code": "RH002",
+          "score": 33.24193724037923,
+          "question": "Como falo com a Equipe de Benefícios?"
+        },
+        {
+          "code": "VA001",
+          "score": 29.34974766129192,
+          "question": "Quando cai o Vale Alimentação?"
+        },
+        {
+          "code": "PS001",
+          "score": 27.481508329657704,
+          "question": "Como incluir dependente no Plano de Saúde?"
+        }
+      ]
+    }
+  ]
+}

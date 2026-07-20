@@ -1,0 +1,17 @@
+{
+  "_comment": "Termos críticos recebem peso extra no ranking (ex.: nomes de benefício) e termos de urgência forçam prioridade/flags especiais (ex.: fraude, roubo).",
+  "high_weight_terms": {
+    "vale_alimentacao": 3.0,
+    "vale_transporte": 3.0,
+    "plano_saude": 3.0,
+    "plano_odontologico": 3.0,
+    "seguro_vida": 2.5,
+    "dependente_inclusao": 2.0,
+    "cartao_extraviado": 2.5,
+    "saldo_nao_creditado": 2.5
+  },
+  "urgent_terms": [
+    "roubaram", "roubo", "furtaram", "furto", "fraude", "clonado", "clonaram"
+  ],
+  "urgent_flag_message": "Identificamos uma possível urgência (roubo/fraude). Sua solicitação será priorizada pela Equipe de Benefícios."
+}

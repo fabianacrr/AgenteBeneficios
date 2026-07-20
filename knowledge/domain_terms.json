@@ -1,0 +1,23 @@
+{
+  "_comment": "Termos usados pelo domain_classifier para decidir se a pergunta pertence ao universo de Benefícios. Pontuação positiva por termo encontrado.",
+  "positive_terms": [
+    "vale", "va", "vr", "vt", "ticket", "beneficio", "benefício", "beneficios", "benefícios",
+    "cartao",
+    "cartão", "saldo", "credito", "crédito", "plano", "convenio", "convênio",
+    "saude", "saúde", "odonto", "dentista", "seguro", "dependente", "esposa",
+    "esposo", "marido", "companheira", "companheiro", "filho", "filha",
+    "casei", "casamento", "nasceu", "endereco", "endereço", "transporte",
+    "onibus", "ônibus", "passe", "recarga", "coparticipacao", "coparticipação",
+    "carteirinha", "rede credenciada", "unimed", "rh", "analista", "equipe",
+    "extraviei", "extraviaram", "perdi", "roubaram", "bloquear", "segunda via",
+    "alimentacao", "alimentação", "refeicao", "refeição"
+  ],
+  "negative_terms": [
+    "estacionamento", "almoco", "almoço", "horario de almoco", "horário de almoço",
+    "gestor", "chamado de ti", "chamado ti", "senha do computador", "impressora",
+    "wifi", "internet do escritorio", "sala de reuniao", "sala de reunião",
+    "cracha", "crachá", "financeiro telefone", "como chegar", "endereco da empresa",
+    "endereço da empresa", "estacionar", "onde fica"
+  ],
+  "min_score_threshold": 1
+}

@@ -1,0 +1,66 @@
+{
+  "_comment": "Cada chave é um conceito canônico. Todas as variações listadas convergem para essa chave durante a expansão de busca. Editável sem alterar código.",
+  "vale_alimentacao": [
+    "va", "vr", "vale", "vale alimentacao", "vale alimentação", "vale refeicao",
+    "vale refeição", "ticket", "ticket alimentacao", "ticket alimentação",
+    "ticket refeicao", "ticket refeição", "beneficio alimentacao",
+    "benefício alimentação", "cartao alimentacao", "cartão alimentação",
+    "cartao refeicao", "cartão refeição", "refeicao", "refeição", "alimentacao",
+    "alimentação", "saldo do vale", "credito do vale", "crédito do vale",
+    "recarga", "carga", "vale alimetaçao", "val alimentacao", "vale alimentaçao",
+    "vale alimentacao", "cartao va", "cartao vr", "meu ticket", "meu vale"
+  ],
+  "vale_transporte": [
+    "vt", "vale transporte", "vale-transporte", "cartao transporte",
+    "cartão transporte", "passe", "bilhete", "onibus", "ônibus", "passagem",
+    "credito transporte", "crédito transporte", "saldo transporte",
+    "cartao onibus", "cartão ônibus", "meu vt", "transporte"
+  ],
+  "plano_saude": [
+    "convenio", "convênio", "plano", "plano medico", "plano médico",
+    "assistencia medica", "assistência médica", "plano saude", "plano saúde",
+    "convenio medico", "convênio médico", "unimed", "rede credenciada",
+    "medico", "médico", "hospital", "dependente", "coparticipacao",
+    "coparticipação", "carteirinha", "plno saude", "plao saude", "plano de saude",
+    "copartipacao", "copartipaçao", "coparticipaçao"
+  ],
+  "plano_odontologico": [
+    "dentista", "odonto", "odontologico", "odontológico", "plano dental",
+    "plano odontologico",
+    "plano odontológico", "tratamento dentario", "tratamento dentário",
+    "rede odontologica", "rede odontológica"
+  ],
+  "seguro_vida": [
+    "seguro", "apolice", "apólice", "cobertura", "morte", "acidente",
+    "beneficiario", "beneficiário", "indenizacao", "indenização", "seguro de vida"
+  ],
+  "recursos_humanos": [
+    "rh", "beneficios", "benefícios", "departamento pessoal", "pessoal",
+    "equipe beneficios", "equipe benefícios", "analista", "atendimento"
+  ],
+  "dependente_inclusao": [
+    "casei", "casamento", "filho nasceu", "nasceu meu filho", "minha esposa",
+    "meu marido", "minha companheira", "meu companheiro", "incluir dependente",
+    "adicionar dependente", "cadastrar dependente", "colocar dependente",
+    "minha filha", "meu filho", "bebe", "bebê", "cadastrar bebe", "cadastrar bebê"
+  ],
+  "endereco": [
+    "endereco", "endereço", "mudanca", "mudança", "mudei", "troquei de endereco",
+    "troquei de endereço", "atualizar endereco", "atualizar endereço"
+  ],
+  "cartao_extraviado": [
+    "perdi meu cartao", "perdi meu cartão", "roubaram meu cartao",
+    "roubaram meu cartão", "extraviaram meu cartao", "extraviaram meu cartão",
+    "cartao perdido", "cartão perdido", "cartao roubado", "cartão roubado",
+    "bloquear cartao", "bloquear cartão", "segunda via",
+    "extraviei meu cartao", "extraviei meu cartão", "extraviei cartao",
+    "perdi cartao", "perdi minha carteirinha", "perdi carteirinha",
+    "carteirinha perdida", "extraviei carteirinha", "extraviei minha carteirinha"
+  ],
+  "saldo_nao_creditado": [
+    "nao caiu", "não caiu", "nao entrou", "não entrou", "nao recebeu credito",
+    "não recebeu crédito", "cade meu vale", "cadê meu vale", "saldo sumiu",
+    "saldo veio menor", "saldo veio errado", "nao carregou", "não carregou",
+    "veio menor", "veio errado", "nao apareceu", "não apareceu"
+  ]
+}

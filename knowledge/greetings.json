@@ -1,0 +1,10 @@
+{
+  "_comment": "Saudações são detectadas e removidas do texto antes do ranking; não influenciam o score de busca.",
+  "greetings": [
+    "bom dia", "boa tarde", "boa noite", "ola", "olá", "oi", "opa",
+    "tudo bem", "tudo bem?", "como vai", "como vai?", "e ai", "e aí",
+    "eai", "salve", "oii", "oiee"
+  ],
+  "welcome_message": "Olá! Seja bem-vindo(a) ao Agente de Benefícios.\n\nSou um assistente virtual e posso ajudar com dúvidas sobre:\n\n• Vale-Alimentação e Vale-Refeição\n• Vale-Transporte\n• Plano de Saúde\n• Plano Odontológico\n• Seguro de Vida\n• Benefícios em geral\n\nPara que eu possa ajudar da melhor forma, descreva sua dúvida em uma única mensagem com o máximo de detalhes possível.\n\nApós o envio, aguarde minha resposta antes de enviar novas mensagens.\n\nCaso eu não consiga resolver sua solicitação, ela será encaminhada automaticamente para análise da Equipe de Benefícios.",
+  "inactivity_reset_minutes": 30
+}

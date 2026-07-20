@@ -1,0 +1,91 @@
+{
+  "_comment": "Cada intenção agrupa variações de linguagem natural que representam o mesmo objetivo do usuário, independente das palavras exatas.",
+  "intents": [
+    {
+      "intent_id": "saldo_nao_creditado",
+      "category": "vale_alimentacao",
+      "description": "Usuário relata que o valor do benefício não foi creditado",
+      "trigger_phrases": [
+        "meu va nao caiu", "meu vr nao caiu", "meu ticket nao caiu",
+        "meu beneficio nao entrou", "meu cartao nao recebeu credito",
+        "nao caiu meu vr", "meu saldo nao apareceu", "cade meu vale",
+        "meu beneficio nao entrou esse mes", "meu vale nao entrou",
+        "saldo sumiu", "meu cartao nao carregou"
+      ],
+      "concept_tags": ["vale_alimentacao", "saldo_nao_creditado"]
+    },
+    {
+      "intent_id": "saldo_divergente",
+      "category": "vale_alimentacao",
+      "description": "Usuário relata valor recebido menor ou diferente do esperado",
+      "trigger_phrases": [
+        "meu vale veio menor", "meu saldo veio errado", "meu vt veio errado",
+        "valor errado", "recebi menos", "veio a menos"
+      ],
+      "concept_tags": ["vale_alimentacao", "vale_transporte", "saldo_nao_creditado"]
+    },
+    {
+      "intent_id": "incluir_dependente",
+      "category": "plano_saude",
+      "description": "Usuário deseja incluir cônjuge/filho como dependente no plano",
+      "trigger_phrases": [
+        "casei", "meu filho nasceu", "quero colocar minha esposa",
+        "quero colocar meu marido", "quero incluir minha companheira",
+        "como coloco meu esposo", "quero adicionar meu dependente",
+        "posso colocar minha filha", "minha esposa pode usar o plano",
+        "meu marido pode entrar no plano", "como cadastrar meu bebe"
+      ],
+      "concept_tags": ["dependente_inclusao", "plano_saude"]
+    },
+    {
+      "intent_id": "alterar_endereco",
+      "category": "recursos_humanos",
+      "description": "Usuário deseja atualizar endereço cadastrado",
+      "trigger_phrases": [
+        "troquei de endereco", "mudei de endereco", "como altero meu endereco",
+        "atualizar meu endereco", "mudanca de endereco"
+      ],
+      "concept_tags": ["endereco"]
+    },
+    {
+      "intent_id": "cartao_extraviado",
+      "category": "vale_alimentacao",
+      "description": "Usuário perdeu, teve roubado ou extraviou o cartão do benefício",
+      "trigger_phrases": [
+        "perdi meu cartao", "roubaram meu cartao", "extraviaram meu cartao",
+        "cartao perdido", "cartao roubado", "preciso de segunda via"
+      ],
+      "concept_tags": ["cartao_extraviado"]
+    },
+    {
+      "intent_id": "consultar_data_pagamento",
+      "category": "vale_alimentacao",
+      "description": "Usuário quer saber a data em que o benefício é creditado",
+      "trigger_phrases": [
+        "quando cai meu vale", "que dia cai o beneficio", "data do credito",
+        "quando recebo o vale", "e se cair no sabado", "e se cair no feriado"
+      ],
+      "concept_tags": ["vale_alimentacao"]
+    },
+    {
+      "intent_id": "consultar_rede_credenciada",
+      "category": "plano_saude",
+      "description": "Usuário quer saber quais médicos/clínicas fazem parte da rede",
+      "trigger_phrases": [
+        "como consultar rede credenciada", "quais medicos atendem",
+        "rede credenciada", "medicos conveniados", "clinicas credenciadas"
+      ],
+      "concept_tags": ["plano_saude"]
+    },
+    {
+      "intent_id": "duvida_coparticipacao",
+      "category": "plano_saude",
+      "description": "Usuário tem dúvida sobre como funciona a coparticipação",
+      "trigger_phrases": [
+        "como funciona coparticipacao", "o que e coparticipacao",
+        "vou pagar coparticipacao", "valor da coparticipacao"
+      ],
+      "concept_tags": ["plano_saude"]
+    }
+  ]
+}

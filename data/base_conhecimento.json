@@ -1,0 +1,253 @@
+{
+  "generated_at": "2026-07-14T13:59:00.816411+00:00",
+  "source_spreadsheet": "planilha_beneficios.xlsx",
+  "total_items": 17,
+  "items": [
+    {
+      "code": "VA001",
+      "question": "Quando cai o Vale Alimentação?",
+      "answer": "O Vale Alimentação é creditado todo dia 1º de cada mês. Caso o dia 1º caia em fim de semana ou feriado, o crédito é antecipado para o último dia útil anterior.",
+      "category": "vale_alimentacao",
+      "keywords": [
+        "vale",
+        "alimentacao",
+        "data",
+        "credito",
+        "quando cai"
+      ],
+      "intent_id": "consultar_data_pagamento",
+      "row_number": 2
+    },
+    {
+      "code": "VA002",
+      "question": "Meu Vale Alimentação não caiu ou veio com valor errado / menor, o que faço?",
+      "answer": "Verifique o extrato detalhado no aplicativo ou site da operadora para identificar possíveis transações não reconhecidas. Verifique também se você se ausentou, tirou férias, 02 meses anterior ao mês da recarga. Se após a verificação o saldo ainda estiver divergente, entre em contato com o setor de Benefícios informando a data de referência e o valor esperado.",
+      "category": "vale_alimentacao",
+      "keywords": [
+        "vale",
+        "nao caiu",
+        "credito",
+        "saldo",
+        "valor errado"
+      ],
+      "intent_id": "saldo_nao_creditado",
+      "row_number": 3
+    },
+    {
+      "code": "VA003",
+      "question": "Perdi meu cartão do Vale Alimentação, como faço?",
+      "answer": "Em caso de perda, roubo ou extravio do cartão, solicite o bloqueio imediato pelo aplicativo do benefício e depois abra um chamado com a Equipe de Benefícios para emissão da segunda via.",
+      "category": "vale_alimentacao",
+      "keywords": [
+        "cartao",
+        "perdido",
+        "roubado",
+        "extraviado",
+        "segunda via"
+      ],
+      "intent_id": "cartao_extraviado",
+      "row_number": 4
+    },
+    {
+      "code": "VA004",
+      "question": "Meu saldo do Vale Alimentação veio menor que o esperado",
+      "answer": "Divergências de valor podem ocorrer por descontos proporcionais a afastamentos ou admissão/desligamento no mês. Verifique o extrato detalhado no aplicativo ou site da operadora para identificar possíveis transações não reconhecidas. Verifique também se você se ausentou, tirou férias, 02 meses anterior ao mês da recarga. Se após a verificação o saldo ainda estiver divergente, o setor de Benefícios irá entrar e contato pra slucionar o problema.",
+      "category": "vale_alimentacao",
+      "keywords": [
+        "saldo",
+        "menor",
+        "divergencia",
+        "valor errado"
+      ],
+      "intent_id": "saldo_divergente",
+      "row_number": 5
+    },
+    {
+      "code": "VT001",
+      "question": "Como funciona o Vale Transporte?",
+      "answer": "O Vale Transporte é creditado no cartão até o 5º dia útil do mês, com base no cadastro de trajeto informado por você no sistema de RH.",
+      "category": "vale_transporte",
+      "keywords": [
+        "vale transporte",
+        "vt",
+        "credito",
+        "funcionamento"
+      ],
+      "intent_id": null,
+      "row_number": 6
+    },
+    {
+      "code": "VT002",
+      "question": "Meu Vale Transporte veio com valor errado",
+      "answer": "Caso o valor do Vale Transporte esteja incorreto, verifique se seu cadastro de trajeto está atualizado. Se estiver correto e o valor ainda divergir, abra um chamado com a Equipe de Benefícios.",
+      "category": "vale_transporte",
+      "keywords": [
+        "vale transporte",
+        "vt",
+        "valor errado",
+        "divergencia"
+      ],
+      "intent_id": "saldo_divergente",
+      "row_number": 7
+    },
+    {
+      "code": "VT003",
+      "question": "Como altero meu trajeto do Vale Transporte após mudança de endereço?",
+      "answer": "Após atualizar seu endereço no sistema de RH, o trajeto do Vale Transporte é recalculado automaticamente a partir do próximo ciclo de crédito. Caso não seja atualizado em até 2 ciclos, contate a Equipe de Benefícios.",
+      "category": "vale_transporte",
+      "keywords": [
+        "vale transporte",
+        "vt",
+        "endereco",
+        "trajeto",
+        "mudanca"
+      ],
+      "intent_id": "alterar_endereco",
+      "row_number": 8
+    },
+    {
+      "code": "PS001",
+      "question": "Como incluir dependente no Plano de Saúde?",
+      "answer": "Para incluir um dependente, a equipe de benefícios irá enviar o formulário de inclusão. São necessários documentos como certidão de nascimento, certidão de casamento ou comprovante de união estável, conforme o tipo de dependente. Além de cartão SUS. O prazo para inclusão é até o dia 05 de cada mês.",
+      "category": "plano_saude",
+      "keywords": [
+        "dependente",
+        "incluir",
+        "esposa",
+        "marido",
+        "filho",
+        "casamento"
+      ],
+      "intent_id": "incluir_dependente",
+      "row_number": 9
+    },
+    {
+      "code": "PS002",
+      "question": "Como funciona a coparticipação do Plano de Saúde?",
+      "answer": "A coparticipação é um valor percentual cobrado a cada utilização de consultas e exames, descontado diretamente em folha no mês subsequente ao atendimento.",
+      "category": "plano_saude",
+      "keywords": [
+        "coparticipacao",
+        "valor",
+        "desconto",
+        "como funciona"
+      ],
+      "intent_id": "duvida_coparticipacao",
+      "row_number": 10
+    },
+    {
+      "code": "PS003",
+      "question": "Como consultar a rede credenciada do Plano de Saúde?",
+      "answer": "Você pode consultar a rede credenciada pelo aplicativo da operadora do plano ou pelo site oficial, informando seu número de carteirinha.",
+      "category": "plano_saude",
+      "keywords": [
+        "rede credenciada",
+        "medicos",
+        "clinicas",
+        "consultar"
+      ],
+      "intent_id": "consultar_rede_credenciada",
+      "row_number": 11
+    },
+    {
+      "code": "PS004",
+      "question": "Perdi minha carteirinha do Plano de Saúde",
+      "answer": "Solicite a segunda via da carteirinha diretamente no aplicativo da operadora do plano ou através da Equipe de Benefícios.",
+      "category": "plano_saude",
+      "keywords": [
+        "carteirinha",
+        "perdida",
+        "segunda via",
+        "plano saude"
+      ],
+      "intent_id": null,
+      "row_number": 12
+    },
+    {
+      "code": "PO001",
+      "question": "Como funciona o Plano Odontológico?",
+      "answer": "O Plano Odontológico cobre consultas, limpezas e procedimentos básicos na rede credenciada, sem custo adicional para o titular.",
+      "category": "plano_odontologico",
+      "keywords": [
+        "plano odontologico",
+        "dentista",
+        "cobertura",
+        "funcionamento"
+      ],
+      "intent_id": null,
+      "row_number": 13
+    },
+    {
+      "code": "PO002",
+      "question": "Como incluir dependente no Plano Odontológico?",
+      "answer": "A inclusão de dependentes no Plano Odontológico segue o mesmo processo do Plano de Saúde: envie a certidão correspondente para a Equipe de Benefícios em até 30 dias do evento.",
+      "category": "plano_odontologico",
+      "keywords": [
+        "dependente",
+        "odontologico",
+        "incluir",
+        "esposa",
+        "marido",
+        "filho"
+      ],
+      "intent_id": "incluir_dependente",
+      "row_number": 14
+    },
+    {
+      "code": "SV001",
+      "question": "Como funciona o Seguro de Vida oferecido pela empresa?",
+      "answer": "O Seguro de Vida em grupo cobre morte natural, morte acidental e invalidez permanente, com indenização proporcional à apólice contratada pela empresa.",
+      "category": "seguro_vida",
+      "keywords": [
+        "seguro de vida",
+        "cobertura",
+        "apolice",
+        "indenizacao"
+      ],
+      "intent_id": null,
+      "row_number": 15
+    },
+    {
+      "code": "SV002",
+      "question": "Como indicar um beneficiário no Seguro de Vida?",
+      "answer": "A indicação de beneficiários é feita através do formulário disponibilizado pela Equipe de Benefícios no momento da admissão, podendo ser atualizada a qualquer momento.",
+      "category": "seguro_vida",
+      "keywords": [
+        "beneficiario",
+        "indicar",
+        "seguro de vida",
+        "formulario"
+      ],
+      "intent_id": null,
+      "row_number": 16
+    },
+    {
+      "code": "RH001",
+      "question": "Como atualizo meu endereço cadastrado na empresa?",
+      "answer": "Você pode atualizar seu endereço diretamente no portal do colaborador, na seção 'Dados Cadastrais'. A alteração impacta automaticamente o cálculo do Vale Transporte.",
+      "category": "recursos_humanos",
+      "keywords": [
+        "endereco",
+        "atualizar",
+        "mudanca",
+        "portal"
+      ],
+      "intent_id": "alterar_endereco",
+      "row_number": 17
+    },
+    {
+      "code": "RH002",
+      "question": "Como falo com a Equipe de Benefícios?",
+      "answer": "Você pode falar com a Equipe de Benefícios através deste canal de atendimento ou pelo e-mail beneficios@empresa.com.br em horário comercial.",
+      "category": "recursos_humanos",
+      "keywords": [
+        "equipe beneficios",
+        "contato",
+        "atendimento",
+        "rh"
+      ],
+      "intent_id": null,
+      "row_number": 18
+    }
+  ]
+}

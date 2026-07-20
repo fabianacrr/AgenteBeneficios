@@ -1,0 +1,15 @@
+{
+  "_comment": "Palavras removidas antes do ranking pois não carregam significado discriminante para a busca.",
+  "stopwords": [
+    "a", "o", "as", "os", "de", "da", "do", "das", "dos", "em", "no", "na",
+    "nos", "nas", "um", "uma", "uns", "umas", "para", "por", "com", "sem",
+    "que", "se", "e", "ou", "mas", "como", "quando", "onde", "quem", "qual",
+    "quais", "meu", "minha", "meus", "minhas", "seu", "sua", "seus", "suas",
+    "eu", "voce", "você", "ele", "ela", "eles", "elas", "nos", "nós",
+    "esse", "essa", "esses", "essas", "este", "esta", "estes", "estas",
+    "isso", "isto", "aquilo", "ja", "já", "ainda", "tambem", "também",
+    "muito", "mais", "menos", "so", "só", "tem", "ter", "esta", "está",
+    "sou", "eh", "é", "foi", "vou", "vai", "pode", "posso", "gostaria",
+    "queria", "quero", "favor", "por favor", "obrigado", "obrigada"
+  ]
+}

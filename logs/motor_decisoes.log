@@ -1,0 +1,600 @@
+2026-07-13 08:28:37,216 | INFO | user=teste query='Quando cai o vale alimentação?' matched=True conf=1.0
+2026-07-13 08:46:01,218 | INFO | user=131271447593192@lid query='Como faço pra incluir meu filho no plano de saúde' matched=True conf=1.0
+2026-07-13 08:47:30,234 | INFO | user=125147092627487@lid query='Não recebi meu vale alimentação' matched=True conf=0.9806
+2026-07-13 11:43:53,843 | INFO | user=usuario_teste query='Quando cai o Vale Alimentação?' matched=True conf=1.0
+2026-07-13 11:52:40,988 | INFO | user=usuario_teste query='como faço pra incluir meu filho no plano de saude?' matched=True conf=1.0
+2026-07-13 11:56:17,466 | INFO | user=usuario_teste query='meu ticket não caiu' matched=True conf=1.0
+2026-07-13 12:07:45,656 | INFO | user=usuario_teste query='meu ticket n caiu' matched=True conf=1.0
+2026-07-13 12:09:30,201 | INFO | user=usuario_teste query='meu ticket n caiu' matched=True conf=1.0
+2026-07-13 12:10:14,407 | INFO | user=usuario_teste query='meu ticket n caiu' matched=True conf=1.0
+2026-07-13 12:11:45,598 | INFO | user=usuario_teste query='meu ticket deveria ter sido creditado 360, mass so veiu 370, pq?' matched=True conf=0.9554
+2026-07-13 12:12:00,615 | INFO | user=usuario_teste query='meu ticket deveria ter sido creditado 360, mass so veiu 270, pq?' matched=True conf=0.9554
+2026-07-13 13:40:38,952 | INFO | user=usuario_teste query='meu ticket deveria ter sido creditado 360, mass so veiu 270, pq?' matched=True conf=0.9554
+2026-07-13 13:48:10,367 | INFO | user=usuario_teste query='meu ticket deveria ter sido creditado 360, mass so veiu 370, pq?' matched=True conf=0.9554
+2026-07-14 10:24:14,756 | INFO | user=usuario_teste query='meu ticket deveria ter sido creditado 360, mass so veiu 270, pq?' matched=True conf=0.8203
+2026-07-14 10:45:38,560 | INFO | user=usuario_teste query='meu ticket deveria ter sido creditado 360, mass so veiu 270, pq?' matched=True conf=0.8203
+2026-07-14 10:47:11,029 | INFO | user=usuario_teste query='meu ticket deveria ter sido creditado 360, mass so veiu 270, pq?' matched=True conf=0.8203
+2026-07-14 10:48:41,133 | INFO | user=usuario_teste query='meu ticket deveria ter sido creditado 360, mass so veiu 270, pq?' matched=True conf=0.8203
+2026-07-14 10:49:06,892 | INFO | user=usuario_teste query='meu ticket deveria ter sido creditado 360, mass so veiu 270, pq?' matched=True conf=0.8203
+2026-07-14 10:52:06,767 | INFO | user=usuario_teste query='meu ticket deveria ter sido creditado 360, mass so veiu 270, pq?' matched=True conf=0.8203
+2026-07-14 10:53:09,956 | INFO | user=usuario_teste query='meu ticket deveria ter sido creditado 360, mass so veiu 270, pq?' matched=True conf=0.8203
+2026-07-14 10:58:08,493 | INFO | user=usuario_teste query='meu ticket deveria ter sido creditado 360, mass so veiu 270, pq?' matched=True conf=0.8201
+2026-07-14 10:59:12,210 | INFO | user=usuario_teste query='meu ticket deveria ter sido creditado 360, mass so veiu 270, pq?' matched=True conf=0.8201
+2026-07-14 11:00:24,212 | INFO | user=usuario_teste query='meu ticket deveria ter sido creditado 360, mass so veiu 270, pq?' matched=True conf=0.8201
+2026-07-14 11:53:08,916 | INFO | user=usuario_teste query='meu ticket deveria ter sido creditado 360, mass so veiu 270, pq?' matched=True conf=0.8201
+2026-07-15 08:46:39,974 | INFO | user=usuario_teste query='meu ticket deveria ter sido creditado 360, mass so veiu 270, pq?' matched=True conf=0.8201
+2026-07-15 12:01:28,859 | INFO | user=usuario_teste query='meu ticket deveria ter sido creditado 360, mass so veiu 270, pq?' matched=True conf=0.8201
+2026-07-15 12:01:39,495 | INFO | user=usuario_teste query='meu ticket deveria ter sido creditado 360, mass so veiu 270, pq?' matched=True conf=0.8201
+2026-07-16 09:06:52,201 | INFO | user=usuario_teste query='meu ticket deveria ter sido creditado 360, mass so veiu 270, pq?' matched=True conf=0.8201
+2026-07-16 10:56:03,132 | INFO | user=usuario_teste query='meu ticket deveria ter sido creditado 360, mass so veiu 270, pq?' matched=True conf=0.8201
+2026-07-20 08:24:32,776 | INFO | user=integ_user_2 query='Como chegar na empresa?' matched=False conf=0.0
+2026-07-20 08:24:33,215 | INFO | user=integ_user_3 query='Quando cai o Vale Alimentação?' matched=True conf=1.0
+2026-07-20 08:24:33,492 | INFO | user=integ_user_4 query='Quando cai o Vale Alimentação?' matched=True conf=1.0
+2026-07-20 08:24:33,769 | INFO | user=integ_user_4 query='Agora quero incluir minha esposa no plano' matched=True conf=1.0
+2026-07-20 08:24:33,778 | INFO | user=integ_user_5 query='asdkj alskdj oiqwe pergunta sem sentido nenhum' matched=False conf=0.0
+2026-07-20 08:24:34,063 | INFO | user=integ_user_6 query='roubaram meu cartão do vale alimentação' matched=True conf=1.0
+2026-07-20 08:24:34,303 | INFO | user=integ_user_7 query='Bom dia, quando cai o Vale Alimentação?' matched=True conf=1.0
+2026-07-20 08:24:34,540 | INFO | user=perf_user_0 query='Quando cai o Vale Alimentação?' matched=True conf=1.0
+2026-07-20 08:24:34,766 | INFO | user=perf_user_1 query='Meu VA não caiu' matched=True conf=1.0
+2026-07-20 08:24:35,045 | INFO | user=perf_user_2 query='Casei, quero colocar minha esposa no plano' matched=True conf=1.0
+2026-07-20 08:24:35,307 | INFO | user=perf_user_3 query='Como funciona o Vale Transporte?' matched=True conf=1.0
+2026-07-20 08:24:35,639 | INFO | user=perf_user_4 query='Perdi meu cartão do vale alimentação' matched=True conf=1.0
+2026-07-20 08:24:35,943 | INFO | user=benchmark_user_0 query='Quando cai o Vale Alimentação?' matched=True conf=1.0
+2026-07-20 08:24:36,161 | INFO | user=benchmark_user_1 query='Que dia cai o vale?' matched=True conf=1.0
+2026-07-20 08:24:36,369 | INFO | user=benchmark_user_2 query='Meu VA não caiu' matched=True conf=1.0
+2026-07-20 08:24:36,579 | INFO | user=benchmark_user_3 query='Meu ticket não caiu esse mês' matched=True conf=1.0
+2026-07-20 08:24:36,779 | INFO | user=benchmark_user_4 query='Meu benefício não entrou' matched=True conf=1.0
+2026-07-20 08:24:36,988 | INFO | user=benchmark_user_5 query='Cadê meu vale?' matched=True conf=1.0
+2026-07-20 08:24:37,213 | INFO | user=benchmark_user_6 query='Meu saldo não apareceu' matched=True conf=1.0
+2026-07-20 08:24:37,431 | INFO | user=benchmark_user_7 query='Perdi meu cartão do vale alimentação' matched=True conf=1.0
+2026-07-20 08:24:37,646 | INFO | user=benchmark_user_8 query='Roubaram meu cartão do ticket' matched=True conf=1.0
+2026-07-20 08:24:37,892 | INFO | user=benchmark_user_9 query='Extraviei meu cartão alimentação' matched=True conf=1.0
+2026-07-20 08:24:38,156 | INFO | user=benchmark_user_10 query='Meu vale veio menor esse mês' matched=True conf=1.0
+2026-07-20 08:24:38,405 | INFO | user=benchmark_user_11 query='Meu saldo veio errado' matched=True conf=1.0
+2026-07-20 08:24:38,644 | INFO | user=benchmark_user_12 query='Como funciona o Vale Transporte?' matched=True conf=1.0
+2026-07-20 08:24:38,872 | INFO | user=benchmark_user_13 query='Meu VT veio errado' matched=True conf=1.0
+2026-07-20 08:24:39,118 | INFO | user=benchmark_user_14 query='Troquei de endereço, como altero meu VT?' matched=True conf=1.0
+2026-07-20 08:24:39,388 | INFO | user=benchmark_user_15 query='Casei, quero colocar minha esposa no plano' matched=True conf=1.0
+2026-07-20 08:24:39,724 | INFO | user=benchmark_user_16 query='Meu filho nasceu, como incluo ele no plano?' matched=True conf=1.0
+2026-07-20 08:24:40,000 | INFO | user=benchmark_user_17 query='Quero colocar meu marido no convênio' matched=True conf=1.0
+2026-07-20 08:24:40,279 | INFO | user=benchmark_user_18 query='Como funciona a coparticipação?' matched=True conf=1.0
+2026-07-20 08:24:40,514 | INFO | user=benchmark_user_19 query='Vou pagar coparticipação em consultas?' matched=True conf=1.0
+2026-07-20 08:24:40,733 | INFO | user=benchmark_user_20 query='Como consultar a rede credenciada?' matched=True conf=1.0
+2026-07-20 08:24:40,956 | INFO | user=benchmark_user_21 query='Quais médicos atendem pelo convênio?' matched=True conf=0.8945
+2026-07-20 08:24:41,179 | INFO | user=benchmark_user_22 query='Perdi minha carteirinha do plano de saúde' matched=True conf=1.0
+2026-07-20 08:24:41,405 | INFO | user=benchmark_user_23 query='Como funciona o plano odontológico?' matched=True conf=1.0
+2026-07-20 08:24:41,635 | INFO | user=benchmark_user_24 query='Quero incluir minha esposa no odontológico' matched=True conf=1.0
+2026-07-20 08:24:41,869 | INFO | user=benchmark_user_25 query='Como funciona o seguro de vida?' matched=True conf=1.0
+2026-07-20 08:24:42,130 | INFO | user=benchmark_user_26 query='Como indico um beneficiário no seguro?' matched=True conf=1.0
+2026-07-20 08:24:42,370 | INFO | user=benchmark_user_27 query='Como atualizo meu endereço?' matched=True conf=1.0
+2026-07-20 08:24:42,627 | INFO | user=benchmark_user_28 query='Mudei de endereço, como atualizo no sistema?' matched=True conf=1.0
+2026-07-20 08:24:42,979 | INFO | user=benchmark_user_29 query='Como falo com a equipe de benefícios?' matched=True conf=1.0
+2026-07-20 08:24:42,981 | INFO | user=benchmark_user_30 query='Como chegar na empresa?' matched=False conf=0.0
+2026-07-20 08:24:42,983 | INFO | user=benchmark_user_31 query='Qual o horário do almoço?' matched=False conf=0.0
+2026-07-20 08:24:42,984 | INFO | user=benchmark_user_32 query='Onde fica o estacionamento?' matched=False conf=0.0
+2026-07-20 08:24:42,984 | INFO | user=benchmark_user_33 query='Quem é meu gestor?' matched=False conf=0.0
+2026-07-20 08:24:42,986 | INFO | user=benchmark_user_34 query='Como abrir chamado de TI?' matched=False conf=0.0
+2026-07-20 08:24:43,285 | INFO | user=benchmark_user_35 query='vale alimentaçao nao caiu' matched=True conf=1.0
+2026-07-20 08:24:43,519 | INFO | user=benchmark_user_36 query='val alimentacao nao caiu' matched=True conf=1.0
+2026-07-20 08:24:43,775 | INFO | user=benchmark_user_37 query='plno saude como funciona a copartipaçao' matched=True conf=1.0
+2026-07-20 08:24:44,109 | INFO | user=benchmark_user_0 query='Quando cai o Vale Alimentação?' matched=True conf=1.0
+2026-07-20 08:24:44,454 | INFO | user=benchmark_user_1 query='Que dia cai o vale?' matched=True conf=1.0
+2026-07-20 08:24:44,700 | INFO | user=benchmark_user_2 query='Meu VA não caiu' matched=True conf=1.0
+2026-07-20 08:24:44,932 | INFO | user=benchmark_user_3 query='Meu ticket não caiu esse mês' matched=True conf=1.0
+2026-07-20 08:24:45,158 | INFO | user=benchmark_user_4 query='Meu benefício não entrou' matched=True conf=1.0
+2026-07-20 08:24:45,378 | INFO | user=benchmark_user_5 query='Cadê meu vale?' matched=True conf=1.0
+2026-07-20 08:24:45,605 | INFO | user=benchmark_user_6 query='Meu saldo não apareceu' matched=True conf=1.0
+2026-07-20 08:24:45,834 | INFO | user=benchmark_user_7 query='Perdi meu cartão do vale alimentação' matched=True conf=1.0
+2026-07-20 08:24:46,072 | INFO | user=benchmark_user_8 query='Roubaram meu cartão do ticket' matched=True conf=1.0
+2026-07-20 08:24:46,301 | INFO | user=benchmark_user_9 query='Extraviei meu cartão alimentação' matched=True conf=1.0
+2026-07-20 08:24:46,543 | INFO | user=benchmark_user_10 query='Meu vale veio menor esse mês' matched=True conf=1.0
+2026-07-20 08:24:46,789 | INFO | user=benchmark_user_11 query='Meu saldo veio errado' matched=True conf=1.0
+2026-07-20 08:24:47,067 | INFO | user=benchmark_user_12 query='Como funciona o Vale Transporte?' matched=True conf=1.0
+2026-07-20 08:24:47,366 | INFO | user=benchmark_user_13 query='Meu VT veio errado' matched=True conf=1.0
+2026-07-20 08:24:47,624 | INFO | user=benchmark_user_14 query='Troquei de endereço, como altero meu VT?' matched=True conf=1.0
+2026-07-20 08:24:47,875 | INFO | user=benchmark_user_15 query='Casei, quero colocar minha esposa no plano' matched=True conf=1.0
+2026-07-20 08:24:48,116 | INFO | user=benchmark_user_16 query='Meu filho nasceu, como incluo ele no plano?' matched=True conf=1.0
+2026-07-20 08:24:48,375 | INFO | user=benchmark_user_17 query='Quero colocar meu marido no convênio' matched=True conf=1.0
+2026-07-20 08:24:48,706 | INFO | user=benchmark_user_18 query='Como funciona a coparticipação?' matched=True conf=1.0
+2026-07-20 08:24:49,039 | INFO | user=benchmark_user_19 query='Vou pagar coparticipação em consultas?' matched=True conf=1.0
+2026-07-20 08:24:49,338 | INFO | user=benchmark_user_20 query='Como consultar a rede credenciada?' matched=True conf=1.0
+2026-07-20 08:24:49,629 | INFO | user=benchmark_user_21 query='Quais médicos atendem pelo convênio?' matched=True conf=0.8945
+2026-07-20 08:24:49,895 | INFO | user=benchmark_user_22 query='Perdi minha carteirinha do plano de saúde' matched=True conf=1.0
+2026-07-20 08:24:50,157 | INFO | user=benchmark_user_23 query='Como funciona o plano odontológico?' matched=True conf=1.0
+2026-07-20 08:24:50,420 | INFO | user=benchmark_user_24 query='Quero incluir minha esposa no odontológico' matched=True conf=1.0
+2026-07-20 08:24:50,685 | INFO | user=benchmark_user_25 query='Como funciona o seguro de vida?' matched=True conf=1.0
+2026-07-20 08:24:50,954 | INFO | user=benchmark_user_26 query='Como indico um beneficiário no seguro?' matched=True conf=1.0
+2026-07-20 08:24:51,221 | INFO | user=benchmark_user_27 query='Como atualizo meu endereço?' matched=True conf=1.0
+2026-07-20 08:24:51,579 | INFO | user=benchmark_user_28 query='Mudei de endereço, como atualizo no sistema?' matched=True conf=1.0
+2026-07-20 08:24:51,870 | INFO | user=benchmark_user_29 query='Como falo com a equipe de benefícios?' matched=True conf=1.0
+2026-07-20 08:24:51,873 | INFO | user=benchmark_user_30 query='Como chegar na empresa?' matched=False conf=0.0
+2026-07-20 08:24:51,875 | INFO | user=benchmark_user_31 query='Qual o horário do almoço?' matched=False conf=0.0
+2026-07-20 08:24:51,877 | INFO | user=benchmark_user_32 query='Onde fica o estacionamento?' matched=False conf=0.0
+2026-07-20 08:24:51,878 | INFO | user=benchmark_user_33 query='Quem é meu gestor?' matched=False conf=0.0
+2026-07-20 08:24:51,880 | INFO | user=benchmark_user_34 query='Como abrir chamado de TI?' matched=False conf=0.0
+2026-07-20 08:24:52,179 | INFO | user=benchmark_user_35 query='vale alimentaçao nao caiu' matched=True conf=1.0
+2026-07-20 08:24:52,440 | INFO | user=benchmark_user_36 query='val alimentacao nao caiu' matched=True conf=1.0
+2026-07-20 08:24:52,694 | INFO | user=benchmark_user_37 query='plno saude como funciona a copartipaçao' matched=True conf=1.0
+2026-07-20 08:24:52,978 | INFO | user=benchmark_user_0 query='Quando cai o Vale Alimentação?' matched=True conf=1.0
+2026-07-20 08:24:53,254 | INFO | user=benchmark_user_1 query='Que dia cai o vale?' matched=True conf=1.0
+2026-07-20 08:24:53,574 | INFO | user=benchmark_user_2 query='Meu VA não caiu' matched=True conf=1.0
+2026-07-20 08:24:53,972 | INFO | user=benchmark_user_3 query='Meu ticket não caiu esse mês' matched=True conf=1.0
+2026-07-20 08:24:54,289 | INFO | user=benchmark_user_4 query='Meu benefício não entrou' matched=True conf=1.0
+2026-07-20 08:24:54,574 | INFO | user=benchmark_user_5 query='Cadê meu vale?' matched=True conf=1.0
+2026-07-20 08:24:54,840 | INFO | user=benchmark_user_6 query='Meu saldo não apareceu' matched=True conf=1.0
+2026-07-20 08:24:55,091 | INFO | user=benchmark_user_7 query='Perdi meu cartão do vale alimentação' matched=True conf=1.0
+2026-07-20 08:24:55,341 | INFO | user=benchmark_user_8 query='Roubaram meu cartão do ticket' matched=True conf=1.0
+2026-07-20 08:24:55,572 | INFO | user=benchmark_user_9 query='Extraviei meu cartão alimentação' matched=True conf=1.0
+2026-07-20 08:24:55,846 | INFO | user=benchmark_user_10 query='Meu vale veio menor esse mês' matched=True conf=1.0
+2026-07-20 08:24:56,120 | INFO | user=benchmark_user_11 query='Meu saldo veio errado' matched=True conf=1.0
+2026-07-20 08:24:56,427 | INFO | user=benchmark_user_12 query='Como funciona o Vale Transporte?' matched=True conf=1.0
+2026-07-20 08:24:56,702 | INFO | user=benchmark_user_13 query='Meu VT veio errado' matched=True conf=1.0
+2026-07-20 08:24:56,980 | INFO | user=benchmark_user_14 query='Troquei de endereço, como altero meu VT?' matched=True conf=1.0
+2026-07-20 08:24:57,259 | INFO | user=benchmark_user_15 query='Casei, quero colocar minha esposa no plano' matched=True conf=1.0
+2026-07-20 08:24:57,539 | INFO | user=benchmark_user_16 query='Meu filho nasceu, como incluo ele no plano?' matched=True conf=1.0
+2026-07-20 08:24:57,824 | INFO | user=benchmark_user_17 query='Quero colocar meu marido no convênio' matched=True conf=1.0
+2026-07-20 08:24:58,163 | INFO | user=benchmark_user_18 query='Como funciona a coparticipação?' matched=True conf=1.0
+2026-07-20 08:24:58,469 | INFO | user=benchmark_user_19 query='Vou pagar coparticipação em consultas?' matched=True conf=1.0
+2026-07-20 08:24:58,847 | INFO | user=benchmark_user_20 query='Como consultar a rede credenciada?' matched=True conf=1.0
+2026-07-20 08:24:59,164 | INFO | user=benchmark_user_21 query='Quais médicos atendem pelo convênio?' matched=True conf=0.8945
+2026-07-20 08:24:59,480 | INFO | user=benchmark_user_22 query='Perdi minha carteirinha do plano de saúde' matched=True conf=1.0
+2026-07-20 08:24:59,755 | INFO | user=benchmark_user_23 query='Como funciona o plano odontológico?' matched=True conf=1.0
+2026-07-20 08:25:00,022 | INFO | user=benchmark_user_24 query='Quero incluir minha esposa no odontológico' matched=True conf=1.0
+2026-07-20 08:25:00,279 | INFO | user=benchmark_user_25 query='Como funciona o seguro de vida?' matched=True conf=1.0
+2026-07-20 08:25:00,547 | INFO | user=benchmark_user_26 query='Como indico um beneficiário no seguro?' matched=True conf=1.0
+2026-07-20 08:25:00,815 | INFO | user=benchmark_user_27 query='Como atualizo meu endereço?' matched=True conf=1.0
+2026-07-20 08:25:01,080 | INFO | user=benchmark_user_28 query='Mudei de endereço, como atualizo no sistema?' matched=True conf=1.0
+2026-07-20 08:25:01,358 | INFO | user=benchmark_user_29 query='Como falo com a equipe de benefícios?' matched=True conf=1.0
+2026-07-20 08:25:01,360 | INFO | user=benchmark_user_30 query='Como chegar na empresa?' matched=False conf=0.0
+2026-07-20 08:25:01,361 | INFO | user=benchmark_user_31 query='Qual o horário do almoço?' matched=False conf=0.0
+2026-07-20 08:25:01,362 | INFO | user=benchmark_user_32 query='Onde fica o estacionamento?' matched=False conf=0.0
+2026-07-20 08:25:01,363 | INFO | user=benchmark_user_33 query='Quem é meu gestor?' matched=False conf=0.0
+2026-07-20 08:25:01,364 | INFO | user=benchmark_user_34 query='Como abrir chamado de TI?' matched=False conf=0.0
+2026-07-20 08:25:01,644 | INFO | user=benchmark_user_35 query='vale alimentaçao nao caiu' matched=True conf=1.0
+2026-07-20 08:25:01,936 | INFO | user=benchmark_user_36 query='val alimentacao nao caiu' matched=True conf=1.0
+2026-07-20 08:25:02,224 | INFO | user=benchmark_user_37 query='plno saude como funciona a copartipaçao' matched=True conf=1.0
+2026-07-20 08:29:13,057 | INFO | pergunta='Como chegar na empresa?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.22
+2026-07-20 08:29:13,404 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:46.30,VA002:45.34,VA004:43.32,VT001:36.26] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=345.50
+2026-07-20 08:29:13,662 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:46.30,VA002:45.34,VA004:43.32,VT001:36.26] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=256.58
+2026-07-20 08:29:13,944 | INFO | pergunta='Agora quero incluir minha esposa no plano' top5=[PS001:64.75,PO002:53.07,PS004:43.23,PS002:42.75,RH001:31.32] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=281.36
+2026-07-20 08:29:13,950 | INFO | pergunta='asdkj alskdj oiqwe pergunta sem sentido nenhum' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=5.19
+2026-07-20 08:29:14,218 | INFO | pergunta='roubaram meu cartão do vale alimentação' top5=[VA003:67.48,VA001:46.67,VA004:44.92,VA002:41.76,PS004:36.10] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=266.50
+2026-07-20 08:29:14,503 | INFO | pergunta='Bom dia, quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:46.30,VA002:45.34,VA004:43.32,VT001:36.26] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=282.66
+2026-07-20 08:29:14,768 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:46.30,VA002:45.34,VA004:43.32,VT001:36.26] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=253.03
+2026-07-20 08:29:15,009 | INFO | pergunta='Que dia cai o vale?' top5=[VA001:64.81,VA002:43.98,VA003:43.04,VA004:41.96,VT001:34.68] escolhido=VA001 openai=False cache=False fonte=rag tempo_ms=241.17
+2026-07-20 08:29:15,259 | INFO | pergunta='Meu VA não caiu' top5=[VA002:63.50,VA004:44.60,VA001:44.33,VA003:39.36,RH001:27.41] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=249.74
+2026-07-20 08:29:15,507 | INFO | pergunta='Meu ticket não caiu esse mês' top5=[VA002:60.32,VA004:42.09,VA001:40.30,VA003:37.57,VT002:30.10] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=247.75
+2026-07-20 08:29:15,779 | INFO | pergunta='Meu benefício não entrou' top5=[VA004:43.60,RH002:33.54,SV002:31.33,PS001:31.02,RH001:30.36] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=271.84
+2026-07-20 08:29:16,037 | INFO | pergunta='Cadê meu vale?' top5=[VA002:57.48,VA001:42.11,VA003:38.83,VT001:32.96,VT002:30.86] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=257.40
+2026-07-20 08:29:16,286 | INFO | pergunta='Meu saldo não apareceu' top5=[VA002:58.83,VA004:47.15,VA003:36.77,PS001:28.80,PS004:28.25] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=248.37
+2026-07-20 08:29:16,522 | INFO | pergunta='Perdi meu cartão do vale alimentação' top5=[VA003:71.87,VA001:49.78,VA004:45.58,VA002:43.20,PS004:40.36] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=235.51
+2026-07-20 08:29:16,756 | INFO | pergunta='Roubaram meu cartão do ticket' top5=[VA003:59.56,VA004:36.78,VA002:36.22,PS004:32.85,VT002:30.13] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=233.84
+2026-07-20 08:29:16,981 | INFO | pergunta='Extraviei meu cartão alimentação' top5=[VA003:53.10,VA001:45.35,VA004:41.68,PS004:36.41,PS001:28.69] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=223.83
+2026-07-20 08:29:17,211 | INFO | pergunta='Meu vale veio menor esse mês' top5=[VA004:66.27,VA002:49.28,VT002:47.82,VA003:43.39,VT001:33.05] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=229.70
+2026-07-20 08:29:17,442 | INFO | pergunta='Meu saldo veio errado' top5=[VA004:60.49,VA002:45.33,VA003:36.00,PS001:27.57,RH001:27.44] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=230.57
+2026-07-20 08:29:17,674 | INFO | pergunta='Como funciona o Vale Transporte?' top5=[VT001:100.00,VT002:57.65,VT003:54.62,VA003:35.63,VA004:34.17] escolhido=VT001 openai=False cache=False fonte=exact tempo_ms=231.77
+2026-07-20 08:29:17,916 | INFO | pergunta='Meu VT veio errado' top5=[VT002:56.94,VA004:46.27,VT001:39.42,VA002:34.04,VA003:27.43] escolhido=VT002 openai=False cache=False fonte=rag tempo_ms=241.84
+2026-07-20 08:29:18,149 | INFO | pergunta='Troquei de endereço, como altero meu VT?' top5=[VT003:60.25,RH001:48.45,VT001:42.22,VT002:41.89,VA003:29.29] escolhido=VT003 openai=False cache=False fonte=rag tempo_ms=233.20
+2026-07-20 08:29:18,392 | INFO | pergunta='Casei, quero colocar minha esposa no plano' top5=[PS001:60.21,PS002:42.26,PS004:41.80,PS003:40.67,RH001:28.08] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=242.34
+2026-07-20 08:29:18,659 | INFO | pergunta='Meu filho nasceu, como incluo ele no plano?' top5=[PS001:68.04,PO002:55.84,PS004:43.42,PS002:43.19,RH001:29.89] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=267.02
+2026-07-20 08:29:18,893 | INFO | pergunta='Quero colocar meu marido no convênio' top5=[PS001:60.81,PS002:42.47,VA004:30.88,RH001:29.72,VA003:29.33] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=233.12
+2026-07-20 08:29:19,128 | INFO | pergunta='Como funciona a coparticipação?' top5=[PS002:74.47,PS001:41.98,RH001:29.59,RH002:28.75,VA004:28.43] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=235.08
+2026-07-20 08:29:19,404 | INFO | pergunta='Vou pagar coparticipação em consultas?' top5=[PS002:62.61,PS003:49.85,PS001:41.47,PO002:33.13,PO001:32.52] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=275.60
+2026-07-20 08:29:19,660 | INFO | pergunta='Como consultar a rede credenciada?' top5=[PS003:73.82,PS001:42.69,RH002:30.96,VA004:28.34,RH001:28.21] escolhido=PS003 openai=False cache=False fonte=rag tempo_ms=255.64
+2026-07-20 08:29:19,938 | INFO | pergunta='Quais médicos atendem pelo convênio?' top5=[PS003:49.16,PS001:43.14,SV002:30.36,RH002:30.01,RH001:29.62] escolhido=PS003 openai=False cache=False fonte=rag tempo_ms=277.12
+2026-07-20 08:29:20,200 | INFO | pergunta='Perdi minha carteirinha do plano de saúde' top5=[PS004:100.00,PS001:43.97,PS002:43.18,VA003:37.47,VA004:28.37] escolhido=PS004 openai=False cache=False fonte=exact tempo_ms=262.11
+2026-07-20 08:29:20,491 | INFO | pergunta='Como funciona o plano odontológico?' top5=[PO001:100.00,PO002:58.92,PS002:35.54,PS003:35.48,SV001:27.63] escolhido=PO001 openai=False cache=False fonte=exact tempo_ms=290.76
+2026-07-20 08:29:20,837 | INFO | pergunta='Quero incluir minha esposa no odontológico' top5=[PO002:61.31,PO001:52.66,PS001:32.99,SV001:27.61,PS003:27.37] escolhido=PO002 openai=False cache=False fonte=rag tempo_ms=344.51
+2026-07-20 08:29:21,122 | INFO | pergunta='Como funciona o seguro de vida?' top5=[SV001:56.44,SV002:55.83,PO001:34.00,PS002:30.91,PS001:29.62] escolhido=SV001 openai=False cache=False fonte=rag tempo_ms=284.41
+2026-07-20 08:29:21,348 | INFO | pergunta='Como indico um beneficiário no seguro?' top5=[SV002:57.34,SV001:48.59,PS001:31.11,RH002:29.96,RH001:28.55] escolhido=SV002 openai=False cache=False fonte=rag tempo_ms=225.39
+2026-07-20 08:29:21,576 | INFO | pergunta='Como atualizo meu endereço?' top5=[RH001:61.44,VT003:41.34,VA004:28.48,VA003:27.60,VA002:27.34] escolhido=RH001 openai=False cache=False fonte=rag tempo_ms=228.24
+2026-07-20 08:29:21,810 | INFO | pergunta='Mudei de endereço, como atualizo no sistema?' top5=[RH001:65.82,VT003:46.03,VA004:29.11,VA003:27.53,PS001:27.45] escolhido=RH001 openai=False cache=False fonte=rag tempo_ms=232.94
+2026-07-20 08:29:22,053 | INFO | pergunta='Como falo com a equipe de benefícios?' top5=[RH002:100.00,PS001:30.32,SV002:30.26,VA001:29.55,VA002:29.31] escolhido=RH002 openai=False cache=False fonte=exact tempo_ms=243.05
+2026-07-20 08:29:22,055 | INFO | pergunta='Como chegar na empresa?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.33
+2026-07-20 08:29:22,057 | INFO | pergunta='Qual o horário do almoço?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.24
+2026-07-20 08:29:22,057 | INFO | pergunta='Onde fica o estacionamento?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=0.66
+2026-07-20 08:29:22,058 | INFO | pergunta='Quem é meu gestor?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=0.61
+2026-07-20 08:29:22,059 | INFO | pergunta='Como abrir chamado de TI?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.00
+2026-07-20 08:29:22,306 | INFO | pergunta='vale alimentaçao nao caiu' top5=[VA002:66.09,VA001:55.25,VA004:50.60,VA003:47.91,VT001:35.66] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=246.70
+2026-07-20 08:29:22,537 | INFO | pergunta='val alimentacao nao caiu' top5=[VA002:64.29,VA001:49.39,VA004:47.84,VA003:41.72,RH001:28.17] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=230.60
+2026-07-20 08:29:22,785 | INFO | pergunta='plno saude como funciona a copartipaçao' top5=[PS002:59.13,PS001:44.22,VA003:30.52,RH001:30.26,VA004:30.04] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=247.01
+2026-07-20 08:29:23,043 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:46.30,VA002:45.34,VA004:43.32,VT001:36.26] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=247.83
+2026-07-20 08:29:23,271 | INFO | pergunta='Que dia cai o vale?' top5=[VA001:64.81,VA002:43.98,VA003:43.04,VA004:41.96,VT001:34.68] escolhido=VA001 openai=False cache=False fonte=rag tempo_ms=226.71
+2026-07-20 08:29:23,526 | INFO | pergunta='Meu VA não caiu' top5=[VA002:63.50,VA004:44.60,VA001:44.33,VA003:39.36,RH001:27.41] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=255.37
+2026-07-20 08:29:23,790 | INFO | pergunta='Meu ticket não caiu esse mês' top5=[VA002:60.32,VA004:42.09,VA001:40.30,VA003:37.57,VT002:30.10] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=263.76
+2026-07-20 08:29:24,040 | INFO | pergunta='Meu benefício não entrou' top5=[VA004:43.60,RH002:33.54,SV002:31.33,PS001:31.02,RH001:30.36] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=249.04
+2026-07-20 08:29:24,368 | INFO | pergunta='Cadê meu vale?' top5=[VA002:57.48,VA001:42.11,VA003:38.83,VT001:32.96,VT002:30.86] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=328.09
+2026-07-20 08:29:24,637 | INFO | pergunta='Meu saldo não apareceu' top5=[VA002:58.83,VA004:47.15,VA003:36.77,PS001:28.80,PS004:28.25] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=267.85
+2026-07-20 08:29:24,878 | INFO | pergunta='Perdi meu cartão do vale alimentação' top5=[VA003:71.87,VA001:49.78,VA004:45.58,VA002:43.20,PS004:40.36] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=240.85
+2026-07-20 08:29:25,113 | INFO | pergunta='Roubaram meu cartão do ticket' top5=[VA003:59.56,VA004:36.78,VA002:36.22,PS004:32.85,VT002:30.13] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=234.29
+2026-07-20 08:29:25,343 | INFO | pergunta='Extraviei meu cartão alimentação' top5=[VA003:53.10,VA001:45.35,VA004:41.68,PS004:36.41,PS001:28.69] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=229.93
+2026-07-20 08:29:25,577 | INFO | pergunta='Meu vale veio menor esse mês' top5=[VA004:66.27,VA002:49.28,VT002:47.82,VA003:43.39,VT001:33.05] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=233.38
+2026-07-20 08:29:25,810 | INFO | pergunta='Meu saldo veio errado' top5=[VA004:60.49,VA002:45.33,VA003:36.00,PS001:27.57,RH001:27.44] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=232.72
+2026-07-20 08:29:26,051 | INFO | pergunta='Como funciona o Vale Transporte?' top5=[VT001:100.00,VT002:57.65,VT003:54.62,VA003:35.63,VA004:34.17] escolhido=VT001 openai=False cache=False fonte=exact tempo_ms=241.13
+2026-07-20 08:29:26,343 | INFO | pergunta='Meu VT veio errado' top5=[VT002:56.94,VA004:46.27,VT001:39.42,VA002:34.04,VA003:27.43] escolhido=VT002 openai=False cache=False fonte=rag tempo_ms=291.70
+2026-07-20 08:29:26,603 | INFO | pergunta='Troquei de endereço, como altero meu VT?' top5=[VT003:60.25,RH001:48.45,VT001:42.22,VT002:41.89,VA003:29.29] escolhido=VT003 openai=False cache=False fonte=rag tempo_ms=259.38
+2026-07-20 08:29:26,891 | INFO | pergunta='Casei, quero colocar minha esposa no plano' top5=[PS001:60.21,PS002:42.26,PS004:41.80,PS003:40.67,RH001:28.08] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=287.03
+2026-07-20 08:29:27,149 | INFO | pergunta='Meu filho nasceu, como incluo ele no plano?' top5=[PS001:68.04,PO002:55.84,PS004:43.42,PS002:43.19,RH001:29.89] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=257.83
+2026-07-20 08:29:27,393 | INFO | pergunta='Quero colocar meu marido no convênio' top5=[PS001:60.81,PS002:42.47,VA004:30.88,RH001:29.72,VA003:29.33] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=243.48
+2026-07-20 08:29:27,631 | INFO | pergunta='Como funciona a coparticipação?' top5=[PS002:74.47,PS001:41.98,RH001:29.59,RH002:28.75,VA004:28.43] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=238.27
+2026-07-20 08:29:27,894 | INFO | pergunta='Vou pagar coparticipação em consultas?' top5=[PS002:62.61,PS003:49.85,PS001:41.47,PO002:33.13,PO001:32.52] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=262.18
+2026-07-20 08:29:28,165 | INFO | pergunta='Como consultar a rede credenciada?' top5=[PS003:73.82,PS001:42.69,RH002:30.96,VA004:28.34,RH001:28.21] escolhido=PS003 openai=False cache=False fonte=rag tempo_ms=270.41
+2026-07-20 08:29:28,483 | INFO | pergunta='Quais médicos atendem pelo convênio?' top5=[PS003:49.16,PS001:43.14,SV002:30.36,RH002:30.01,RH001:29.62] escolhido=PS003 openai=False cache=False fonte=rag tempo_ms=316.89
+2026-07-20 08:29:28,786 | INFO | pergunta='Perdi minha carteirinha do plano de saúde' top5=[PS004:100.00,PS001:43.97,PS002:43.18,VA003:37.47,VA004:28.37] escolhido=PS004 openai=False cache=False fonte=exact tempo_ms=302.55
+2026-07-20 08:29:29,044 | INFO | pergunta='Como funciona o plano odontológico?' top5=[PO001:100.00,PO002:58.92,PS002:35.54,PS003:35.48,SV001:27.63] escolhido=PO001 openai=False cache=False fonte=exact tempo_ms=257.98
+2026-07-20 08:29:29,282 | INFO | pergunta='Quero incluir minha esposa no odontológico' top5=[PO002:61.31,PO001:52.66,PS001:32.99,SV001:27.61,PS003:27.37] escolhido=PO002 openai=False cache=False fonte=rag tempo_ms=237.77
+2026-07-20 08:29:29,552 | INFO | pergunta='Como funciona o seguro de vida?' top5=[SV001:56.44,SV002:55.83,PO001:34.00,PS002:30.91,PS001:29.62] escolhido=SV001 openai=False cache=False fonte=rag tempo_ms=269.24
+2026-07-20 08:29:29,782 | INFO | pergunta='Como indico um beneficiário no seguro?' top5=[SV002:57.34,SV001:48.59,PS001:31.11,RH002:29.96,RH001:28.55] escolhido=SV002 openai=False cache=False fonte=rag tempo_ms=229.34
+2026-07-20 08:29:30,007 | INFO | pergunta='Como atualizo meu endereço?' top5=[RH001:61.44,VT003:41.34,VA004:28.48,VA003:27.60,VA002:27.34] escolhido=RH001 openai=False cache=False fonte=rag tempo_ms=224.43
+2026-07-20 08:29:30,240 | INFO | pergunta='Mudei de endereço, como atualizo no sistema?' top5=[RH001:65.82,VT003:46.03,VA004:29.11,VA003:27.53,PS001:27.45] escolhido=RH001 openai=False cache=False fonte=rag tempo_ms=233.20
+2026-07-20 08:29:30,533 | INFO | pergunta='Como falo com a equipe de benefícios?' top5=[RH002:100.00,PS001:30.32,SV002:30.26,VA001:29.55,VA002:29.31] escolhido=RH002 openai=False cache=False fonte=exact tempo_ms=292.04
+2026-07-20 08:29:30,536 | INFO | pergunta='Como chegar na empresa?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=2.36
+2026-07-20 08:29:30,538 | INFO | pergunta='Qual o horário do almoço?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=2.21
+2026-07-20 08:29:30,540 | INFO | pergunta='Onde fica o estacionamento?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.09
+2026-07-20 08:29:30,541 | INFO | pergunta='Quem é meu gestor?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.21
+2026-07-20 08:29:30,543 | INFO | pergunta='Como abrir chamado de TI?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.40
+2026-07-20 08:29:30,812 | INFO | pergunta='vale alimentaçao nao caiu' top5=[VA002:66.09,VA001:55.25,VA004:50.60,VA003:47.91,VT001:35.66] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=268.77
+2026-07-20 08:29:31,056 | INFO | pergunta='val alimentacao nao caiu' top5=[VA002:64.29,VA001:49.39,VA004:47.84,VA003:41.72,RH001:28.17] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=243.07
+2026-07-20 08:29:31,297 | INFO | pergunta='plno saude como funciona a copartipaçao' top5=[PS002:59.13,PS001:44.22,VA003:30.52,RH001:30.26,VA004:30.04] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=240.62
+2026-07-20 08:29:47,795 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:46.30,VA002:45.34,VA004:43.32,VT001:36.26] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=290.46
+2026-07-20 08:29:48,085 | INFO | pergunta='Meu VA não caiu' top5=[VA002:63.50,VA004:44.60,VA001:44.33,VA003:39.36,RH001:27.41] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=279.19
+2026-07-20 08:29:48,439 | INFO | pergunta='meu vale' top5=[VA002:50.54,VA001:46.52,VA003:41.69,VA004:41.10,VT001:34.70] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=338.22
+2026-07-20 08:29:48,732 | INFO | pergunta='saldo vale errado' top5=[VA004:62.01,VA002:47.88,VA003:45.70,VA001:45.61,PS004:28.60] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=277.82
+2026-07-20 08:29:48,979 | INFO | pergunta='Quero informação sobre meu benefício' top5=[RH002:36.26,VA001:32.02,PS001:29.98,SV002:29.75,RH001:29.47] escolhido=RH002 openai=False cache=False fonte=rag tempo_ms=237.97
+2026-07-20 08:29:48,988 | INFO | pergunta='asdkj alskdj' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=0.84
+2026-07-20 08:30:28,846 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:46.30,VA002:45.34,VA004:43.32,VT001:36.26] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=331.71
+2026-07-20 08:30:29,101 | INFO | pergunta='Meu VA não caiu' top5=[VA002:63.50,VA004:44.60,VA001:44.33,VA003:39.36,RH001:27.41] escolhido=VA002 openai=True cache=False fonte=openai tempo_ms=240.02
+2026-07-20 08:30:29,398 | INFO | pergunta='Quero informação sobre meu benefício' top5=[RH002:36.26,VA001:32.02,PS001:29.98,SV002:29.75,RH001:29.47] escolhido=MATCH_REJEITADO openai=True cache=False fonte=openai tempo_ms=281.77
+2026-07-20 08:30:29,689 | INFO | pergunta='Meu VA não caiu' top5=[VA002:63.50,VA004:44.60,VA001:44.33,VA003:39.36,RH001:27.41] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=270.22
+2026-07-20 08:30:30,035 | INFO | pergunta='Meu VA não caiu' top5=[VA002:63.50,VA004:44.60,VA001:44.33,VA003:39.36,RH001:27.41] escolhido=VA002 openai=True cache=False fonte=rag_openai_fallback tempo_ms=323.77
+2026-07-20 08:30:30,303 | INFO | pergunta='Meu VA não caiu' top5=[VA002:63.50,VA004:44.60,VA001:44.33,VA003:39.36,RH001:27.41] escolhido=VA002 openai=True cache=False fonte=rag_openai_fallback tempo_ms=249.27
+2026-07-20 08:30:30,568 | INFO | pergunta='Meu VA não caiu' top5=[VA002:63.50,VA004:44.60,VA001:44.33,VA003:39.36,RH001:27.41] escolhido=VA002 openai=True cache=False fonte=rag_openai_fallback tempo_ms=243.16
+2026-07-20 08:30:30,824 | INFO | pergunta='Meu VA não caiu' top5=[VA002:63.50,VA004:44.60,VA001:44.33,VA003:39.36,RH001:27.41] escolhido=VA002 openai=True cache=False fonte=openai tempo_ms=241.81
+2026-07-20 08:30:31,060 | INFO | pergunta='Meu VA não caiu' top5=[VA002:63.50,VA004:44.60,VA001:44.33,VA003:39.36,RH001:27.41] escolhido=VA002 openai=False cache=True fonte=openai_cache tempo_ms=226.20
+2026-07-20 08:31:35,129 | INFO | pergunta='Como chegar na empresa?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.44
+2026-07-20 08:31:35,447 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:46.30,VA002:45.34,VA004:43.32,VT001:36.26] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=316.47
+2026-07-20 08:31:35,688 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:46.30,VA002:45.34,VA004:43.32,VT001:36.26] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=238.59
+2026-07-20 08:31:35,922 | INFO | pergunta='Agora quero incluir minha esposa no plano' top5=[PS001:64.75,PO002:53.07,PS004:43.23,PS002:42.75,RH001:31.32] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=233.79
+2026-07-20 08:31:35,929 | INFO | pergunta='asdkj alskdj oiqwe pergunta sem sentido nenhum' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=5.03
+2026-07-20 08:31:36,177 | INFO | pergunta='roubaram meu cartão do vale alimentação' top5=[VA003:67.48,VA001:46.67,VA004:44.92,VA002:41.76,PS004:36.10] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=245.71
+2026-07-20 08:31:36,484 | INFO | pergunta='Bom dia, quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:46.30,VA002:45.34,VA004:43.32,VT001:36.26] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=305.35
+2026-07-20 08:31:36,751 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:46.30,VA002:45.34,VA004:43.32,VT001:36.26] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=249.83
+2026-07-20 08:31:37,029 | INFO | pergunta='Meu VA não caiu' top5=[VA002:63.50,VA004:44.60,VA001:44.33,VA003:39.36,RH001:27.41] escolhido=VA002 openai=True cache=False fonte=openai tempo_ms=262.51
+2026-07-20 08:31:37,326 | INFO | pergunta='Quero informação sobre meu benefício' top5=[RH002:36.26,VA001:32.02,PS001:29.98,SV002:29.75,RH001:29.47] escolhido=MATCH_REJEITADO openai=True cache=False fonte=openai tempo_ms=282.25
+2026-07-20 08:31:37,665 | INFO | pergunta='Meu VA não caiu' top5=[VA002:63.50,VA004:44.60,VA001:44.33,VA003:39.36,RH001:27.41] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=322.21
+2026-07-20 08:31:37,935 | INFO | pergunta='Meu VA não caiu' top5=[VA002:63.50,VA004:44.60,VA001:44.33,VA003:39.36,RH001:27.41] escolhido=VA002 openai=True cache=False fonte=rag_openai_fallback tempo_ms=253.05
+2026-07-20 08:31:38,203 | INFO | pergunta='Meu VA não caiu' top5=[VA002:63.50,VA004:44.60,VA001:44.33,VA003:39.36,RH001:27.41] escolhido=VA002 openai=True cache=False fonte=rag_openai_fallback tempo_ms=247.04
+2026-07-20 08:31:38,466 | INFO | pergunta='Meu VA não caiu' top5=[VA002:63.50,VA004:44.60,VA001:44.33,VA003:39.36,RH001:27.41] escolhido=VA002 openai=True cache=False fonte=rag_openai_fallback tempo_ms=247.20
+2026-07-20 08:31:38,718 | INFO | pergunta='Meu VA não caiu' top5=[VA002:63.50,VA004:44.60,VA001:44.33,VA003:39.36,RH001:27.41] escolhido=VA002 openai=True cache=False fonte=openai tempo_ms=238.09
+2026-07-20 08:31:38,947 | INFO | pergunta='Meu VA não caiu' top5=[VA002:63.50,VA004:44.60,VA001:44.33,VA003:39.36,RH001:27.41] escolhido=VA002 openai=False cache=True fonte=openai_cache tempo_ms=220.59
+2026-07-20 08:31:39,175 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:46.30,VA002:45.34,VA004:43.32,VT001:36.26] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=226.13
+2026-07-20 08:31:39,414 | INFO | pergunta='Meu VA não caiu' top5=[VA002:63.50,VA004:44.60,VA001:44.33,VA003:39.36,RH001:27.41] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=238.96
+2026-07-20 08:31:39,647 | INFO | pergunta='Casei, quero colocar minha esposa no plano' top5=[PS001:60.21,PS002:42.26,PS004:41.80,PS003:40.67,RH001:28.08] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=232.52
+2026-07-20 08:31:39,889 | INFO | pergunta='Como funciona o Vale Transporte?' top5=[VT001:100.00,VT002:50.65,VT003:47.62,VA003:42.63,VA004:41.17] escolhido=VT001 openai=False cache=False fonte=exact tempo_ms=241.04
+2026-07-20 08:31:40,133 | INFO | pergunta='Perdi meu cartão do vale alimentação' top5=[VA003:71.87,VA001:49.78,VA004:45.58,VA002:43.20,PS004:40.36] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=243.61
+2026-07-20 08:31:40,457 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:46.30,VA002:45.34,VA004:43.32,VT001:36.26] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=270.69
+2026-07-20 08:31:40,707 | INFO | pergunta='Que dia cai o vale?' top5=[VA001:64.81,VA002:43.98,VA003:43.04,VA004:41.96,VT001:34.68] escolhido=VA001 openai=False cache=False fonte=rag tempo_ms=249.83
+2026-07-20 08:31:40,926 | INFO | pergunta='Meu VA não caiu' top5=[VA002:63.50,VA004:44.60,VA001:44.33,VA003:39.36,RH001:27.41] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=218.57
+2026-07-20 08:31:41,159 | INFO | pergunta='Meu ticket não caiu esse mês' top5=[VA002:60.32,VA004:42.09,VA001:40.30,VA003:37.57,VT002:30.10] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=232.45
+2026-07-20 08:31:41,397 | INFO | pergunta='Meu benefício não entrou' top5=[VA004:43.60,RH002:33.54,SV002:31.33,PS001:31.02,RH001:30.36] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=237.20
+2026-07-20 08:31:41,706 | INFO | pergunta='Cadê meu vale?' top5=[VA002:57.48,VA001:42.11,VA003:38.83,VT001:32.96,VT002:30.86] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=309.05
+2026-07-20 08:31:42,005 | INFO | pergunta='Meu saldo não apareceu' top5=[VA002:58.83,VA004:47.15,VA003:36.77,PS001:28.80,PS004:28.25] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=298.38
+2026-07-20 08:31:42,243 | INFO | pergunta='Perdi meu cartão do vale alimentação' top5=[VA003:71.87,VA001:49.78,VA004:45.58,VA002:43.20,PS004:40.36] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=237.51
+2026-07-20 08:31:42,455 | INFO | pergunta='Roubaram meu cartão do ticket' top5=[VA003:59.56,VA004:36.78,VA002:36.22,PS004:32.85,VT002:30.13] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=211.70
+2026-07-20 08:31:42,658 | INFO | pergunta='Extraviei meu cartão alimentação' top5=[VA003:53.10,VA001:45.35,VA004:41.68,PS004:36.41,PS001:28.69] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=202.92
+2026-07-20 08:31:42,866 | INFO | pergunta='Meu vale veio menor esse mês' top5=[VA004:66.27,VA002:49.28,VT002:47.82,VA003:43.39,VT001:33.05] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=207.61
+2026-07-20 08:31:43,092 | INFO | pergunta='Meu saldo veio errado' top5=[VA004:60.49,VA002:45.33,VA003:36.00,PS001:27.57,RH001:27.44] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=225.83
+2026-07-20 08:31:43,323 | INFO | pergunta='Como funciona o Vale Transporte?' top5=[VT001:100.00,VT002:50.65,VT003:47.62,VA003:42.63,VA004:41.17] escolhido=VT001 openai=False cache=False fonte=exact tempo_ms=230.22
+2026-07-20 08:31:43,537 | INFO | pergunta='Meu VT veio errado' top5=[VT002:56.94,VA004:46.27,VT001:39.42,VA002:34.04,VA003:27.43] escolhido=VT002 openai=False cache=False fonte=rag tempo_ms=213.29
+2026-07-20 08:31:43,777 | INFO | pergunta='Troquei de endereço, como altero meu VT?' top5=[VT003:60.25,RH001:48.45,VT001:42.22,VT002:41.89,VA003:29.29] escolhido=VT003 openai=False cache=False fonte=rag tempo_ms=240.64
+2026-07-20 08:31:44,016 | INFO | pergunta='Casei, quero colocar minha esposa no plano' top5=[PS001:60.21,PS002:42.26,PS004:41.80,PS003:40.67,RH001:28.08] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=238.42
+2026-07-20 08:31:44,277 | INFO | pergunta='Meu filho nasceu, como incluo ele no plano?' top5=[PS001:68.04,PO002:55.84,PS004:43.42,PS002:43.19,RH001:29.89] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=260.57
+2026-07-20 08:31:44,519 | INFO | pergunta='Quero colocar meu marido no convênio' top5=[PS001:60.81,PS002:42.47,VA004:30.88,RH001:29.72,VA003:29.33] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=241.21
+2026-07-20 08:31:44,784 | INFO | pergunta='Como funciona a coparticipação?' top5=[PS002:74.47,PS001:41.98,RH001:29.59,RH002:28.75,VA004:28.43] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=264.93
+2026-07-20 08:31:45,029 | INFO | pergunta='Vou pagar coparticipação em consultas?' top5=[PS002:62.61,PS003:49.85,PS001:41.47,PO002:33.13,PO001:32.52] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=244.75
+2026-07-20 08:31:45,274 | INFO | pergunta='Como consultar a rede credenciada?' top5=[PS003:73.82,PS001:42.69,RH002:30.96,VA004:28.34,RH001:28.21] escolhido=PS003 openai=False cache=False fonte=rag tempo_ms=244.55
+2026-07-20 08:31:45,520 | INFO | pergunta='Quais médicos atendem pelo convênio?' top5=[PS003:49.16,PS001:43.14,SV002:30.36,RH002:30.01,RH001:29.62] escolhido=PS003 openai=False cache=False fonte=rag tempo_ms=245.53
+2026-07-20 08:31:45,772 | INFO | pergunta='Perdi minha carteirinha do plano de saúde' top5=[PS004:100.00,PS001:43.97,PS002:43.18,VA003:37.47,VA004:28.37] escolhido=PS004 openai=False cache=False fonte=exact tempo_ms=251.33
+2026-07-20 08:31:46,178 | INFO | pergunta='Como funciona o plano odontológico?' top5=[PO001:100.00,PO002:51.92,PS002:42.54,PS003:42.48,SV001:27.63] escolhido=PO001 openai=False cache=False fonte=exact tempo_ms=405.94
+2026-07-20 08:31:46,501 | INFO | pergunta='Quero incluir minha esposa no odontológico' top5=[PO002:61.31,PO001:52.66,PS001:32.99,SV001:27.61,PS003:27.37] escolhido=PO002 openai=False cache=False fonte=rag tempo_ms=322.17
+2026-07-20 08:31:46,815 | INFO | pergunta='Como funciona o seguro de vida?' top5=[SV001:56.44,SV002:55.83,PO001:34.00,PS002:30.91,PS001:29.62] escolhido=SV001 openai=False cache=False fonte=rag tempo_ms=313.40
+2026-07-20 08:31:47,093 | INFO | pergunta='Como indico um beneficiário no seguro?' top5=[SV002:57.34,SV001:48.59,PS001:31.11,RH002:29.96,RH001:28.55] escolhido=SV002 openai=False cache=False fonte=rag tempo_ms=278.03
+2026-07-20 08:31:47,353 | INFO | pergunta='Como atualizo meu endereço?' top5=[RH001:61.44,VT003:41.34,VA004:28.48,VA003:27.60,VA002:27.34] escolhido=RH001 openai=False cache=False fonte=rag tempo_ms=259.14
+2026-07-20 08:31:47,653 | INFO | pergunta='Mudei de endereço, como atualizo no sistema?' top5=[RH001:65.82,VT003:46.03,VA004:29.11,VA003:27.53,PS001:27.45] escolhido=RH001 openai=False cache=False fonte=rag tempo_ms=299.85
+2026-07-20 08:31:47,933 | INFO | pergunta='Como falo com a equipe de benefícios?' top5=[RH002:100.00,PS001:30.32,SV002:30.26,VA001:29.55,VA002:29.31] escolhido=RH002 openai=False cache=False fonte=exact tempo_ms=279.02
+2026-07-20 08:31:47,935 | INFO | pergunta='Como chegar na empresa?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.45
+2026-07-20 08:31:47,936 | INFO | pergunta='Qual o horário do almoço?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.34
+2026-07-20 08:31:47,937 | INFO | pergunta='Onde fica o estacionamento?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=0.68
+2026-07-20 08:31:47,938 | INFO | pergunta='Quem é meu gestor?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=0.69
+2026-07-20 08:31:47,940 | INFO | pergunta='Como abrir chamado de TI?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.17
+2026-07-20 08:31:48,188 | INFO | pergunta='vale alimentaçao nao caiu' top5=[VA002:66.09,VA001:55.25,VA004:50.60,VA003:47.91,VT001:35.66] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=247.88
+2026-07-20 08:31:48,438 | INFO | pergunta='val alimentacao nao caiu' top5=[VA002:64.29,VA001:49.39,VA004:47.84,VA003:41.72,RH001:28.17] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=250.07
+2026-07-20 08:31:48,695 | INFO | pergunta='plno saude como funciona a copartipaçao' top5=[PS002:59.13,PS001:44.22,VA003:30.52,RH001:30.26,VA004:30.04] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=256.65
+2026-07-20 08:31:48,991 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:46.30,VA002:45.34,VA004:43.32,VT001:36.26] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=281.35
+2026-07-20 08:31:49,275 | INFO | pergunta='Que dia cai o vale?' top5=[VA001:64.81,VA002:43.98,VA003:43.04,VA004:41.96,VT001:34.68] escolhido=VA001 openai=False cache=False fonte=rag tempo_ms=284.41
+2026-07-20 08:31:49,573 | INFO | pergunta='Meu VA não caiu' top5=[VA002:63.50,VA004:44.60,VA001:44.33,VA003:39.36,RH001:27.41] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=296.94
+2026-07-20 08:31:49,865 | INFO | pergunta='Meu ticket não caiu esse mês' top5=[VA002:60.32,VA004:42.09,VA001:40.30,VA003:37.57,VT002:30.10] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=291.68
+2026-07-20 08:31:50,148 | INFO | pergunta='Meu benefício não entrou' top5=[VA004:43.60,RH002:33.54,SV002:31.33,PS001:31.02,RH001:30.36] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=281.91
+2026-07-20 08:31:50,423 | INFO | pergunta='Cadê meu vale?' top5=[VA002:57.48,VA001:42.11,VA003:38.83,VT001:32.96,VT002:30.86] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=274.81
+2026-07-20 08:31:50,703 | INFO | pergunta='Meu saldo não apareceu' top5=[VA002:58.83,VA004:47.15,VA003:36.77,PS001:28.80,PS004:28.25] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=279.72
+2026-07-20 08:31:51,006 | INFO | pergunta='Perdi meu cartão do vale alimentação' top5=[VA003:71.87,VA001:49.78,VA004:45.58,VA002:43.20,PS004:40.36] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=302.40
+2026-07-20 08:31:51,381 | INFO | pergunta='Roubaram meu cartão do ticket' top5=[VA003:59.56,VA004:36.78,VA002:36.22,PS004:32.85,VT002:30.13] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=374.31
+2026-07-20 08:31:51,681 | INFO | pergunta='Extraviei meu cartão alimentação' top5=[VA003:53.10,VA001:45.35,VA004:41.68,PS004:36.41,PS001:28.69] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=299.60
+2026-07-20 08:31:51,993 | INFO | pergunta='Meu vale veio menor esse mês' top5=[VA004:66.27,VA002:49.28,VT002:47.82,VA003:43.39,VT001:33.05] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=311.35
+2026-07-20 08:31:52,264 | INFO | pergunta='Meu saldo veio errado' top5=[VA004:60.49,VA002:45.33,VA003:36.00,PS001:27.57,RH001:27.44] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=270.92
+2026-07-20 08:31:52,536 | INFO | pergunta='Como funciona o Vale Transporte?' top5=[VT001:100.00,VT002:50.65,VT003:47.62,VA003:42.63,VA004:41.17] escolhido=VT001 openai=False cache=False fonte=exact tempo_ms=270.83
+2026-07-20 08:31:52,813 | INFO | pergunta='Meu VT veio errado' top5=[VT002:56.94,VA004:46.27,VT001:39.42,VA002:34.04,VA003:27.43] escolhido=VT002 openai=False cache=False fonte=rag tempo_ms=276.76
+2026-07-20 08:31:53,078 | INFO | pergunta='Troquei de endereço, como altero meu VT?' top5=[VT003:60.25,RH001:48.45,VT001:42.22,VT002:41.89,VA003:29.29] escolhido=VT003 openai=False cache=False fonte=rag tempo_ms=264.43
+2026-07-20 08:31:53,358 | INFO | pergunta='Casei, quero colocar minha esposa no plano' top5=[PS001:60.21,PS002:42.26,PS004:41.80,PS003:40.67,RH001:28.08] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=279.09
+2026-07-20 08:31:53,694 | INFO | pergunta='Meu filho nasceu, como incluo ele no plano?' top5=[PS001:68.04,PO002:55.84,PS004:43.42,PS002:43.19,RH001:29.89] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=335.91
+2026-07-20 08:31:53,995 | INFO | pergunta='Quero colocar meu marido no convênio' top5=[PS001:60.81,PS002:42.47,VA004:30.88,RH001:29.72,VA003:29.33] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=300.14
+2026-07-20 08:31:54,296 | INFO | pergunta='Como funciona a coparticipação?' top5=[PS002:74.47,PS001:41.98,RH001:29.59,RH002:28.75,VA004:28.43] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=300.26
+2026-07-20 08:31:54,599 | INFO | pergunta='Vou pagar coparticipação em consultas?' top5=[PS002:62.61,PS003:49.85,PS001:41.47,PO002:33.13,PO001:32.52] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=302.96
+2026-07-20 08:31:54,902 | INFO | pergunta='Como consultar a rede credenciada?' top5=[PS003:73.82,PS001:42.69,RH002:30.96,VA004:28.34,RH001:28.21] escolhido=PS003 openai=False cache=False fonte=rag tempo_ms=302.15
+2026-07-20 08:31:55,202 | INFO | pergunta='Quais médicos atendem pelo convênio?' top5=[PS003:49.16,PS001:43.14,SV002:30.36,RH002:30.01,RH001:29.62] escolhido=PS003 openai=False cache=False fonte=rag tempo_ms=300.08
+2026-07-20 08:31:55,493 | INFO | pergunta='Perdi minha carteirinha do plano de saúde' top5=[PS004:100.00,PS001:43.97,PS002:43.18,VA003:37.47,VA004:28.37] escolhido=PS004 openai=False cache=False fonte=exact tempo_ms=290.75
+2026-07-20 08:31:55,819 | INFO | pergunta='Como funciona o plano odontológico?' top5=[PO001:100.00,PO002:51.92,PS002:42.54,PS003:42.48,SV001:27.63] escolhido=PO001 openai=False cache=False fonte=exact tempo_ms=324.74
+2026-07-20 08:31:56,120 | INFO | pergunta='Quero incluir minha esposa no odontológico' top5=[PO002:61.31,PO001:52.66,PS001:32.99,SV001:27.61,PS003:27.37] escolhido=PO002 openai=False cache=False fonte=rag tempo_ms=301.00
+2026-07-20 08:31:56,442 | INFO | pergunta='Como funciona o seguro de vida?' top5=[SV001:56.44,SV002:55.83,PO001:34.00,PS002:30.91,PS001:29.62] escolhido=SV001 openai=False cache=False fonte=rag tempo_ms=321.15
+2026-07-20 08:31:56,843 | INFO | pergunta='Como indico um beneficiário no seguro?' top5=[SV002:57.34,SV001:48.59,PS001:31.11,RH002:29.96,RH001:28.55] escolhido=SV002 openai=False cache=False fonte=rag tempo_ms=400.41
+2026-07-20 08:31:57,201 | INFO | pergunta='Como atualizo meu endereço?' top5=[RH001:61.44,VT003:41.34,VA004:28.48,VA003:27.60,VA002:27.34] escolhido=RH001 openai=False cache=False fonte=rag tempo_ms=357.59
+2026-07-20 08:31:57,494 | INFO | pergunta='Mudei de endereço, como atualizo no sistema?' top5=[RH001:65.82,VT003:46.03,VA004:29.11,VA003:27.53,PS001:27.45] escolhido=RH001 openai=False cache=False fonte=rag tempo_ms=292.04
+2026-07-20 08:31:57,748 | INFO | pergunta='Como falo com a equipe de benefícios?' top5=[RH002:100.00,PS001:30.32,SV002:30.26,VA001:29.55,VA002:29.31] escolhido=RH002 openai=False cache=False fonte=exact tempo_ms=253.67
+2026-07-20 08:31:57,750 | INFO | pergunta='Como chegar na empresa?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.49
+2026-07-20 08:31:57,752 | INFO | pergunta='Qual o horário do almoço?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.46
+2026-07-20 08:31:57,753 | INFO | pergunta='Onde fica o estacionamento?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=0.68
+2026-07-20 08:31:57,754 | INFO | pergunta='Quem é meu gestor?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=0.73
+2026-07-20 08:31:57,755 | INFO | pergunta='Como abrir chamado de TI?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.31
+2026-07-20 08:31:58,002 | INFO | pergunta='vale alimentaçao nao caiu' top5=[VA002:66.09,VA001:55.25,VA004:50.60,VA003:47.91,VT001:35.66] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=246.17
+2026-07-20 08:31:58,256 | INFO | pergunta='val alimentacao nao caiu' top5=[VA002:64.29,VA001:49.39,VA004:47.84,VA003:41.72,RH001:28.17] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=254.08
+2026-07-20 08:31:58,533 | INFO | pergunta='plno saude como funciona a copartipaçao' top5=[PS002:59.13,PS001:44.22,VA003:30.52,RH001:30.26,VA004:30.04] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=276.66
+2026-07-20 08:31:58,863 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:46.30,VA002:45.34,VA004:43.32,VT001:36.26] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=313.60
+2026-07-20 08:31:59,161 | INFO | pergunta='Que dia cai o vale?' top5=[VA001:64.81,VA002:43.98,VA003:43.04,VA004:41.96,VT001:34.68] escolhido=VA001 openai=False cache=False fonte=rag tempo_ms=297.94
+2026-07-20 08:31:59,467 | INFO | pergunta='Meu VA não caiu' top5=[VA002:63.50,VA004:44.60,VA001:44.33,VA003:39.36,RH001:27.41] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=305.11
+2026-07-20 08:31:59,769 | INFO | pergunta='Meu ticket não caiu esse mês' top5=[VA002:60.32,VA004:42.09,VA001:40.30,VA003:37.57,VT002:30.10] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=302.33
+2026-07-20 08:32:00,053 | INFO | pergunta='Meu benefício não entrou' top5=[VA004:43.60,RH002:33.54,SV002:31.33,PS001:31.02,RH001:30.36] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=283.07
+2026-07-20 08:32:00,335 | INFO | pergunta='Cadê meu vale?' top5=[VA002:57.48,VA001:42.11,VA003:38.83,VT001:32.96,VT002:30.86] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=281.59
+2026-07-20 08:32:00,654 | INFO | pergunta='Meu saldo não apareceu' top5=[VA002:58.83,VA004:47.15,VA003:36.77,PS001:28.80,PS004:28.25] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=318.13
+2026-07-20 08:32:00,987 | INFO | pergunta='Perdi meu cartão do vale alimentação' top5=[VA003:71.87,VA001:49.78,VA004:45.58,VA002:43.20,PS004:40.36] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=332.82
+2026-07-20 08:32:01,355 | INFO | pergunta='Roubaram meu cartão do ticket' top5=[VA003:59.56,VA004:36.78,VA002:36.22,PS004:32.85,VT002:30.13] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=367.75
+2026-07-20 08:32:01,673 | INFO | pergunta='Extraviei meu cartão alimentação' top5=[VA003:53.10,VA001:45.35,VA004:41.68,PS004:36.41,PS001:28.69] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=316.82
+2026-07-20 08:32:01,964 | INFO | pergunta='Meu vale veio menor esse mês' top5=[VA004:66.27,VA002:49.28,VT002:47.82,VA003:43.39,VT001:33.05] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=290.85
+2026-07-20 08:32:02,221 | INFO | pergunta='Meu saldo veio errado' top5=[VA004:60.49,VA002:45.33,VA003:36.00,PS001:27.57,RH001:27.44] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=256.34
+2026-07-20 08:32:02,478 | INFO | pergunta='Como funciona o Vale Transporte?' top5=[VT001:100.00,VT002:50.65,VT003:47.62,VA003:42.63,VA004:41.17] escolhido=VT001 openai=False cache=False fonte=exact tempo_ms=256.29
+2026-07-20 08:32:02,723 | INFO | pergunta='Meu VT veio errado' top5=[VT002:56.94,VA004:46.27,VT001:39.42,VA002:34.04,VA003:27.43] escolhido=VT002 openai=False cache=False fonte=rag tempo_ms=244.67
+2026-07-20 08:32:02,965 | INFO | pergunta='Troquei de endereço, como altero meu VT?' top5=[VT003:60.25,RH001:48.45,VT001:42.22,VT002:41.89,VA003:29.29] escolhido=VT003 openai=False cache=False fonte=rag tempo_ms=241.85
+2026-07-20 08:32:03,228 | INFO | pergunta='Casei, quero colocar minha esposa no plano' top5=[PS001:60.21,PS002:42.26,PS004:41.80,PS003:40.67,RH001:28.08] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=262.05
+2026-07-20 08:32:03,525 | INFO | pergunta='Meu filho nasceu, como incluo ele no plano?' top5=[PS001:68.04,PO002:55.84,PS004:43.42,PS002:43.19,RH001:29.89] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=296.52
+2026-07-20 08:32:03,815 | INFO | pergunta='Quero colocar meu marido no convênio' top5=[PS001:60.81,PS002:42.47,VA004:30.88,RH001:29.72,VA003:29.33] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=290.02
+2026-07-20 08:32:04,118 | INFO | pergunta='Como funciona a coparticipação?' top5=[PS002:74.47,PS001:41.98,RH001:29.59,RH002:28.75,VA004:28.43] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=302.32
+2026-07-20 08:32:04,431 | INFO | pergunta='Vou pagar coparticipação em consultas?' top5=[PS002:62.61,PS003:49.85,PS001:41.47,PO002:33.13,PO001:32.52] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=311.84
+2026-07-20 08:32:04,734 | INFO | pergunta='Como consultar a rede credenciada?' top5=[PS003:73.82,PS001:42.69,RH002:30.96,VA004:28.34,RH001:28.21] escolhido=PS003 openai=False cache=False fonte=rag tempo_ms=302.18
+2026-07-20 08:32:05,026 | INFO | pergunta='Quais médicos atendem pelo convênio?' top5=[PS003:49.16,PS001:43.14,SV002:30.36,RH002:30.01,RH001:29.62] escolhido=PS003 openai=False cache=False fonte=rag tempo_ms=291.68
+2026-07-20 08:32:05,310 | INFO | pergunta='Perdi minha carteirinha do plano de saúde' top5=[PS004:100.00,PS001:43.97,PS002:43.18,VA003:37.47,VA004:28.37] escolhido=PS004 openai=False cache=False fonte=exact tempo_ms=283.52
+2026-07-20 08:32:05,612 | INFO | pergunta='Como funciona o plano odontológico?' top5=[PO001:100.00,PO002:51.92,PS002:42.54,PS003:42.48,SV001:27.63] escolhido=PO001 openai=False cache=False fonte=exact tempo_ms=301.28
+2026-07-20 08:32:05,922 | INFO | pergunta='Quero incluir minha esposa no odontológico' top5=[PO002:61.31,PO001:52.66,PS001:32.99,SV001:27.61,PS003:27.37] escolhido=PO002 openai=False cache=False fonte=rag tempo_ms=309.15
+2026-07-20 08:32:06,244 | INFO | pergunta='Como funciona o seguro de vida?' top5=[SV001:56.44,SV002:55.83,PO001:34.00,PS002:30.91,PS001:29.62] escolhido=SV001 openai=False cache=False fonte=rag tempo_ms=321.58
+2026-07-20 08:32:06,645 | INFO | pergunta='Como indico um beneficiário no seguro?' top5=[SV002:57.34,SV001:48.59,PS001:31.11,RH002:29.96,RH001:28.55] escolhido=SV002 openai=False cache=False fonte=rag tempo_ms=400.94
+2026-07-20 08:32:07,062 | INFO | pergunta='Como atualizo meu endereço?' top5=[RH001:61.44,VT003:41.34,VA004:28.48,VA003:27.60,VA002:27.34] escolhido=RH001 openai=False cache=False fonte=rag tempo_ms=416.36
+2026-07-20 08:32:07,393 | INFO | pergunta='Mudei de endereço, como atualizo no sistema?' top5=[RH001:65.82,VT003:46.03,VA004:29.11,VA003:27.53,PS001:27.45] escolhido=RH001 openai=False cache=False fonte=rag tempo_ms=330.40
+2026-07-20 08:32:07,664 | INFO | pergunta='Como falo com a equipe de benefícios?' top5=[RH002:100.00,PS001:30.32,SV002:30.26,VA001:29.55,VA002:29.31] escolhido=RH002 openai=False cache=False fonte=exact tempo_ms=270.49
+2026-07-20 08:32:07,666 | INFO | pergunta='Como chegar na empresa?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.49
+2026-07-20 08:32:07,668 | INFO | pergunta='Qual o horário do almoço?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.40
+2026-07-20 08:32:07,669 | INFO | pergunta='Onde fica o estacionamento?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=0.69
+2026-07-20 08:32:07,670 | INFO | pergunta='Quem é meu gestor?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=0.68
+2026-07-20 08:32:07,671 | INFO | pergunta='Como abrir chamado de TI?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.20
+2026-07-20 08:32:07,931 | INFO | pergunta='vale alimentaçao nao caiu' top5=[VA002:66.09,VA001:55.25,VA004:50.60,VA003:47.91,VT001:35.66] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=259.31
+2026-07-20 08:32:08,204 | INFO | pergunta='val alimentacao nao caiu' top5=[VA002:64.29,VA001:49.39,VA004:47.84,VA003:41.72,RH001:28.17] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=272.78
+2026-07-20 08:32:08,489 | INFO | pergunta='plno saude como funciona a copartipaçao' top5=[PS002:59.13,PS001:44.22,VA003:30.52,RH001:30.26,VA004:30.04] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=284.67
+2026-07-20 08:32:35,811 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:46.15,VA004:44.08,VT001:38.52,RH002:29.02] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=293.81
+2026-07-20 08:32:36,117 | INFO | pergunta='Que dia cai o vale?' top5=[VA001:73.36,VA003:45.31,VA004:43.77,VT001:37.13,RH002:30.10] escolhido=VA001 openai=False cache=False fonte=rag tempo_ms=305.05
+2026-07-20 08:32:36,358 | INFO | pergunta='Meu VA não caiu' top5=[VA002:69.72,VA001:53.59,VA004:51.28,VA003:44.73,VT001:38.62] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=241.34
+2026-07-20 08:32:36,611 | INFO | pergunta='Meu ticket não caiu esse mês' top5=[VA002:65.43,VA004:48.35,VA001:48.21,VA003:43.46,VT001:37.21] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=252.62
+2026-07-20 08:32:36,873 | INFO | pergunta='Meu benefício não entrou' top5=[VA002:59.82,VA004:44.94,VA001:38.58,RH002:31.84,VT001:30.97] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=260.81
+2026-07-20 08:32:37,114 | INFO | pergunta='Cadê meu vale?' top5=[VA002:66.38,VA001:52.23,VA004:50.81,VA003:45.18,VT001:41.32] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=241.07
+2026-07-20 08:32:37,356 | INFO | pergunta='Meu saldo não apareceu' top5=[VA002:61.76,VA004:44.57,VA001:38.63,VA003:35.23,VT001:28.81] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=241.94
+2026-07-20 08:32:37,671 | INFO | pergunta='Perdi meu cartão do vale alimentação' top5=[VA003:72.75,VA001:49.06,VA004:43.99,PS004:37.50,VT001:35.95] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=314.35
+2026-07-20 08:32:37,987 | INFO | pergunta='Roubaram meu cartão do ticket' top5=[VA003:66.95,VA004:40.44,PS004:34.21,VT002:33.87,VT001:33.47] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=315.44
+2026-07-20 08:32:38,264 | INFO | pergunta='Extraviei meu cartão alimentação' top5=[VA003:58.05,VA001:48.69,VA004:43.16,PS004:36.01,VT001:34.76] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=276.80
+2026-07-20 08:32:38,517 | INFO | pergunta='Meu vale veio menor esse mês' top5=[VA004:74.14,VA002:53.73,VA001:50.32,VA003:46.04,VT001:39.85] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=251.77
+2026-07-20 08:32:38,778 | INFO | pergunta='Meu saldo veio errado' top5=[VA004:64.54,VA002:47.76,VT002:44.43,VA003:35.73,VA001:35.65] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=260.56
+2026-07-20 08:32:39,048 | INFO | pergunta='Como funciona o Vale Transporte?' top5=[VT001:100.00,VT002:55.49,VT003:51.32,VA001:37.61,VA003:36.45] escolhido=VT001 openai=False cache=False fonte=exact tempo_ms=270.40
+2026-07-20 08:32:39,328 | INFO | pergunta='Meu VT veio errado' top5=[VT002:70.99,VT001:56.21,VA004:53.89,VT003:46.42,VA003:31.38] escolhido=VT002 openai=False cache=False fonte=rag tempo_ms=278.93
+2026-07-20 08:32:39,615 | INFO | pergunta='Troquei de endereço, como altero meu VT?' top5=[VT003:68.73,VT002:48.46,VT001:47.40,RH001:44.84,VA004:26.73] escolhido=VT003 openai=False cache=False fonte=rag tempo_ms=287.03
+2026-07-20 08:32:39,910 | INFO | pergunta='Casei, quero colocar minha esposa no plano' top5=[PS001:73.57,PO002:58.04,PS002:43.34,PS003:43.01,PS004:42.78] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=294.42
+2026-07-20 08:32:40,219 | INFO | pergunta='Meu filho nasceu, como incluo ele no plano?' top5=[PS001:79.55,PO002:60.95,PS004:42.65,SV002:29.71,SV001:28.73] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=308.38
+2026-07-20 08:32:40,565 | INFO | pergunta='Quero colocar meu marido no convênio' top5=[PS001:76.47,PO002:60.00,PS002:43.45,PS004:41.52,SV002:29.88] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=345.60
+2026-07-20 08:32:40,982 | INFO | pergunta='Como funciona a coparticipação?' top5=[PS002:80.56,PS003:47.58,PS004:43.73,PS001:43.22,RH001:28.82] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=416.43
+2026-07-20 08:32:41,300 | INFO | pergunta='Vou pagar coparticipação em consultas?' top5=[PS002:69.92,PS003:51.39,PS004:43.02,PS001:43.00,PO001:33.13] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=317.27
+2026-07-20 08:32:41,622 | INFO | pergunta='Como consultar a rede credenciada?' top5=[PS003:80.04,PS002:48.22,PS001:45.14,PS004:44.33,RH002:30.95] escolhido=PS003 openai=False cache=False fonte=rag tempo_ms=322.02
+2026-07-20 08:32:41,965 | INFO | pergunta='Quais médicos atendem pelo convênio?' top5=[PS003:54.31,PS002:49.56,PS001:46.38,PS004:44.37,PO001:35.94] escolhido=PS003 openai=False cache=False fonte=rag tempo_ms=341.78
+2026-07-20 08:32:42,249 | INFO | pergunta='Perdi minha carteirinha do plano de saúde' top5=[PS004:100.00,PS002:43.58,PS001:43.52,VA003:40.67,VA004:28.64] escolhido=PS004 openai=False cache=False fonte=exact tempo_ms=284.05
+2026-07-20 08:32:42,562 | INFO | pergunta='Como funciona o plano odontológico?' top5=[PO001:100.00,PO002:49.09,PS003:42.91,PS002:41.41,PS004:40.19] escolhido=PO001 openai=False cache=False fonte=exact tempo_ms=311.64
+2026-07-20 08:32:42,886 | INFO | pergunta='Quero incluir minha esposa no odontológico' top5=[PO002:68.21,PO001:53.65,PS001:34.39,SV002:26.87,PS003:26.42] escolhido=PO002 openai=False cache=False fonte=rag tempo_ms=324.02
+2026-07-20 08:32:43,196 | INFO | pergunta='Como funciona o seguro de vida?' top5=[SV002:56.97,SV001:56.74,PO001:33.04,PS002:30.18,PS001:28.90] escolhido=SV002 openai=False cache=False fonte=rag tempo_ms=309.36
+2026-07-20 08:32:43,653 | INFO | pergunta='Como indico um beneficiário no seguro?' top5=[SV002:66.28,SV001:54.97,PS001:31.45,RH002:29.67,PO002:28.81] escolhido=SV002 openai=False cache=False fonte=rag tempo_ms=456.10
+2026-07-20 08:32:44,100 | INFO | pergunta='Como atualizo meu endereço?' top5=[RH001:59.68,VT003:43.66,VA004:28.09,VT002:26.94,VA003:25.71] escolhido=RH001 openai=False cache=False fonte=rag tempo_ms=447.29
+2026-07-20 08:32:44,400 | INFO | pergunta='Mudei de endereço, como atualizo no sistema?' top5=[RH001:64.24,VT003:47.94,VA004:28.38,VT002:27.03,PS001:26.29] escolhido=RH001 openai=False cache=False fonte=rag tempo_ms=299.08
+2026-07-20 08:32:44,676 | INFO | pergunta='Como falo com a equipe de benefícios?' top5=[RH002:100.00,PS001:28.61,VA004:28.45,SV002:28.45,PO002:27.36] escolhido=RH002 openai=False cache=False fonte=exact tempo_ms=275.70
+2026-07-20 08:32:44,678 | INFO | pergunta='Como chegar na empresa?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.46
+2026-07-20 08:32:44,679 | INFO | pergunta='Qual o horário do almoço?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.42
+2026-07-20 08:32:44,680 | INFO | pergunta='Onde fica o estacionamento?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=0.71
+2026-07-20 08:32:44,681 | INFO | pergunta='Quem é meu gestor?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=0.72
+2026-07-20 08:32:44,682 | INFO | pergunta='Como abrir chamado de TI?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.24
+2026-07-20 08:32:44,968 | INFO | pergunta='vale alimentaçao nao caiu' top5=[VA002:66.61,VA001:56.72,VA004:51.26,VA003:45.69,VT001:40.06] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=285.09
+2026-07-20 08:32:45,256 | INFO | pergunta='val alimentacao nao caiu' top5=[VA002:66.52,VA001:55.01,VA004:50.71,VA003:43.67,VT001:37.64] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=287.68
+2026-07-20 08:32:45,546 | INFO | pergunta='plno saude como funciona a copartipaçao' top5=[PS002:63.81,PS003:50.50,PS004:48.65,PS001:47.01,RH001:30.43] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=289.70
+2026-07-20 08:32:57,326 | INFO | pergunta='Como funciona o seguro de vida?' top5=[SV002:56.97,SV001:56.74,PO001:33.04,PS002:30.18,PS001:28.90] escolhido=SV002 openai=False cache=False fonte=rag tempo_ms=383.80
+2026-07-20 08:33:14,972 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:44.25,VA004:42.35,VT001:36.33,RH002:26.60] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=283.28
+2026-07-20 08:33:15,206 | INFO | pergunta='Que dia cai o vale?' top5=[VA001:70.92,VA003:43.04,VA004:41.63,VT001:35.06,RH002:27.59] escolhido=VA001 openai=False cache=False fonte=rag tempo_ms=233.82
+2026-07-20 08:33:15,447 | INFO | pergunta='Meu VA não caiu' top5=[VA002:67.05,VA001:50.25,VA004:48.42,VA003:41.99,VT001:35.81] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=240.84
+2026-07-20 08:33:15,697 | INFO | pergunta='Meu ticket não caiu esse mês' top5=[VA002:63.10,VA004:45.74,VA001:45.32,VA003:40.83,VT001:34.51] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=250.04
+2026-07-20 08:33:15,935 | INFO | pergunta='Meu benefício não entrou' top5=[VA002:57.37,VA004:42.30,VA001:35.95,RH002:29.19,VT001:28.39] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=236.78
+2026-07-20 08:33:16,167 | INFO | pergunta='Cadê meu vale?' top5=[VA002:63.71,VA001:49.59,VA004:48.40,VA003:42.81,VT001:38.82] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=231.94
+2026-07-20 08:33:16,402 | INFO | pergunta='Meu saldo não apareceu' top5=[VA002:59.44,VA004:42.34,VA001:35.99,VA003:32.88,VT001:26.41] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=234.44
+2026-07-20 08:33:16,625 | INFO | pergunta='Perdi meu cartão do vale alimentação' top5=[VA003:70.75,VA001:47.16,VA004:42.07,PS004:35.17,VT001:33.80] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=222.80
+2026-07-20 08:33:16,862 | INFO | pergunta='Roubaram meu cartão do ticket' top5=[VA003:64.24,VA004:38.06,PS004:31.74,VT002:31.45,VT001:31.09] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=236.90
+2026-07-20 08:33:17,091 | INFO | pergunta='Extraviei meu cartão alimentação' top5=[VA003:55.45,VA001:46.29,VA004:40.93,PS004:33.39,VT001:32.26] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=228.13
+2026-07-20 08:33:17,335 | INFO | pergunta='Meu vale veio menor esse mês' top5=[VA004:71.78,VA002:51.51,VA001:47.73,VA003:43.55,VT001:37.38] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=244.36
+2026-07-20 08:33:17,661 | INFO | pergunta='Meu saldo veio errado' top5=[VA004:62.25,VA002:45.77,VT002:42.78,VA003:33.34,VA001:33.27] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=324.68
+2026-07-20 08:33:17,943 | INFO | pergunta='Como funciona o Vale Transporte?' top5=[VT001:100.00,VT002:53.17,VT003:49.20,VA001:35.55,VA003:34.19] escolhido=VT001 openai=False cache=False fonte=exact tempo_ms=282.20
+2026-07-20 08:33:18,196 | INFO | pergunta='Meu VT veio errado' top5=[VT002:68.68,VT001:52.99,VA004:51.33,VT003:43.83,VA003:28.76] escolhido=VT002 openai=False cache=False fonte=rag tempo_ms=252.29
+2026-07-20 08:33:18,433 | INFO | pergunta='Troquei de endereço, como altero meu VT?' top5=[VT003:66.28,VT002:45.79,VT001:44.88,RH001:42.81,VA004:24.50] escolhido=VT003 openai=False cache=False fonte=rag tempo_ms=237.10
+2026-07-20 08:33:18,665 | INFO | pergunta='Casei, quero colocar minha esposa no plano' top5=[PS001:70.85,PO002:56.10,PS002:41.24,PS003:40.90,PS004:40.61] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=231.02
+2026-07-20 08:33:18,901 | INFO | pergunta='Meu filho nasceu, como incluo ele no plano?' top5=[PS001:76.33,PO002:58.78,PS004:40.49,SV002:27.23,SV001:26.33] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=235.84
+2026-07-20 08:33:19,129 | INFO | pergunta='Quero colocar meu marido no convênio' top5=[PS001:73.09,PO002:57.41,PS002:40.95,PS004:39.05,SV002:27.39] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=228.14
+2026-07-20 08:33:19,374 | INFO | pergunta='Como funciona a coparticipação?' top5=[PS002:77.40,PS003:45.03,PS004:41.21,PS001:40.74,RH001:26.42] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=243.87
+2026-07-20 08:33:19,655 | INFO | pergunta='Vou pagar coparticipação em consultas?' top5=[PS002:66.99,PS003:48.53,PS004:40.56,PS001:40.54,PO001:30.78] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=281.34
+2026-07-20 08:33:19,954 | INFO | pergunta='Como consultar a rede credenciada?' top5=[PS003:77.29,PS002:45.62,PS001:42.50,PS004:41.76,RH002:28.37] escolhido=PS003 openai=False cache=False fonte=rag tempo_ms=298.02
+2026-07-20 08:33:20,256 | INFO | pergunta='Quais médicos atendem pelo convênio?' top5=[PS003:51.20,PS002:46.85,PS001:43.64,PS004:41.79,PO001:33.35] escolhido=PS003 openai=False cache=False fonte=rag tempo_ms=301.84
+2026-07-20 08:33:20,571 | INFO | pergunta='Perdi minha carteirinha do plano de saúde' top5=[PS004:100.00,PS002:41.90,PS001:41.70,VA003:38.02,VA004:26.25] escolhido=PS004 openai=False cache=False fonte=exact tempo_ms=314.80
+2026-07-20 08:33:20,886 | INFO | pergunta='Como funciona o plano odontológico?' top5=[PO001:100.00,PO002:53.88,PS003:33.84,PS002:32.97,PS004:31.27] escolhido=PO001 openai=False cache=False fonte=exact tempo_ms=313.93
+2026-07-20 08:33:21,181 | INFO | pergunta='Quero incluir minha esposa no odontológico' top5=[PO002:65.65,PO001:50.58,PS001:32.78,SV002:24.63,PS003:24.21] escolhido=PO002 openai=False cache=False fonte=rag tempo_ms=294.35
+2026-07-20 08:33:21,478 | INFO | pergunta='Como funciona o seguro de vida?' top5=[SV001:54.66,SV002:54.61,PO001:31.15,PS002:28.08,PS001:26.49] escolhido=SV001 openai=False cache=False fonte=rag tempo_ms=297.39
+2026-07-20 08:33:21,792 | INFO | pergunta='Como indico um beneficiário no seguro?' top5=[SV002:63.15,SV001:52.16,PS001:28.83,RH002:27.20,PO002:26.41] escolhido=SV002 openai=False cache=False fonte=rag tempo_ms=312.98
+2026-07-20 08:33:22,236 | INFO | pergunta='Como atualizo meu endereço?' top5=[RH001:57.87,VT003:41.36,VA004:25.75,VT002:24.69,VA003:23.57] escolhido=RH001 openai=False cache=False fonte=rag tempo_ms=443.49
+2026-07-20 08:33:22,569 | INFO | pergunta='Mudei de endereço, como atualizo no sistema?' top5=[RH001:62.07,VT003:45.43,VA004:26.01,VT002:24.78,PS001:24.10] escolhido=RH001 openai=False cache=False fonte=rag tempo_ms=332.43
+2026-07-20 08:33:22,886 | INFO | pergunta='Como falo com a equipe de benefícios?' top5=[RH002:100.00,PS001:26.23,VA004:26.08,SV002:26.08,PO002:25.08] escolhido=RH002 openai=False cache=False fonte=exact tempo_ms=317.23
+2026-07-20 08:33:22,888 | INFO | pergunta='Como chegar na empresa?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.64
+2026-07-20 08:33:22,891 | INFO | pergunta='Qual o horário do almoço?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=2.63
+2026-07-20 08:33:22,892 | INFO | pergunta='Onde fica o estacionamento?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=0.95
+2026-07-20 08:33:22,893 | INFO | pergunta='Quem é meu gestor?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=0.76
+2026-07-20 08:33:22,896 | INFO | pergunta='Como abrir chamado de TI?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=2.08
+2026-07-20 08:33:23,183 | INFO | pergunta='vale alimentaçao nao caiu' top5=[VA002:64.71,VA001:54.19,VA004:49.17,VA003:43.63,VT001:37.57] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=286.63
+2026-07-20 08:33:23,461 | INFO | pergunta='val alimentacao nao caiu' top5=[VA002:64.29,VA001:52.04,VA004:48.26,VA003:41.37,VT001:34.91] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=277.45
+2026-07-20 08:33:23,738 | INFO | pergunta='plno saude como funciona a copartipaçao' top5=[PS002:60.73,PS003:48.06,PS004:46.14,PS001:44.60,RH001:27.90] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=277.14
+2026-07-20 08:33:42,329 | INFO | pergunta='Como chegar na empresa?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.89
+2026-07-20 08:33:42,699 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:44.25,VA004:42.35,VT001:36.33,RH002:26.60] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=367.12
+2026-07-20 08:33:43,033 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:44.25,VA004:42.35,VT001:36.33,RH002:26.60] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=331.86
+2026-07-20 08:33:43,301 | INFO | pergunta='Agora quero incluir minha esposa no plano' top5=[PS001:73.90,PO002:57.52,PS003:40.95,PS004:40.46,SV002:27.51] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=267.57
+2026-07-20 08:33:43,306 | INFO | pergunta='asdkj alskdj oiqwe pergunta sem sentido nenhum' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=2.61
+2026-07-20 08:33:43,587 | INFO | pergunta='roubaram meu cartão do vale alimentação' top5=[VA003:66.96,VA001:45.06,VA004:41.71,VT001:32.94,PS004:32.20] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=280.46
+2026-07-20 08:33:43,839 | INFO | pergunta='Bom dia, quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:44.25,VA004:42.35,VT001:36.33,RH002:26.60] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=249.74
+2026-07-20 08:33:44,114 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:44.25,VA004:42.35,VT001:36.33,RH002:26.60] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=259.91
+2026-07-20 08:33:44,367 | INFO | pergunta='Meu VA não caiu' top5=[VA002:67.05,VA001:50.25,VA004:48.42,VA003:41.99,VT001:35.81] escolhido=VA002 openai=True cache=False fonte=openai tempo_ms=239.48
+2026-07-20 08:33:44,618 | INFO | pergunta='Quero informação sobre meu benefício' top5=[RH002:33.24,VA001:29.35,PS001:27.48,SV002:27.28,RH001:27.02] escolhido=MATCH_REJEITADO openai=True cache=False fonte=openai tempo_ms=236.60
+2026-07-20 08:33:44,867 | INFO | pergunta='Meu VA não caiu' top5=[VA002:67.05,VA001:50.25,VA004:48.42,VA003:41.99,VT001:35.81] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=233.68
+2026-07-20 08:33:45,132 | INFO | pergunta='Meu VA não caiu' top5=[VA002:67.05,VA001:50.25,VA004:48.42,VA003:41.99,VT001:35.81] escolhido=VA002 openai=True cache=False fonte=rag_openai_fallback tempo_ms=249.36
+2026-07-20 08:33:45,406 | INFO | pergunta='Meu VA não caiu' top5=[VA002:67.05,VA001:50.25,VA004:48.42,VA003:41.99,VT001:35.81] escolhido=VA002 openai=True cache=False fonte=rag_openai_fallback tempo_ms=256.56
+2026-07-20 08:33:45,666 | INFO | pergunta='Meu VA não caiu' top5=[VA002:67.05,VA001:50.25,VA004:48.42,VA003:41.99,VT001:35.81] escolhido=VA002 openai=True cache=False fonte=rag_openai_fallback tempo_ms=241.99
+2026-07-20 08:33:45,924 | INFO | pergunta='Meu VA não caiu' top5=[VA002:67.05,VA001:50.25,VA004:48.42,VA003:41.99,VT001:35.81] escolhido=VA002 openai=True cache=False fonte=openai tempo_ms=243.09
+2026-07-20 08:33:46,187 | INFO | pergunta='Meu VA não caiu' top5=[VA002:67.05,VA001:50.25,VA004:48.42,VA003:41.99,VT001:35.81] escolhido=VA002 openai=False cache=True fonte=openai_cache tempo_ms=250.91
+2026-07-20 08:33:46,445 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:44.25,VA004:42.35,VT001:36.33,RH002:26.60] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=255.66
+2026-07-20 08:33:46,693 | INFO | pergunta='Meu VA não caiu' top5=[VA002:67.05,VA001:50.25,VA004:48.42,VA003:41.99,VT001:35.81] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=247.55
+2026-07-20 08:33:46,942 | INFO | pergunta='Casei, quero colocar minha esposa no plano' top5=[PS001:70.85,PO002:56.10,PS002:41.24,PS003:40.90,PS004:40.61] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=248.75
+2026-07-20 08:33:47,265 | INFO | pergunta='Como funciona o Vale Transporte?' top5=[VT001:100.00,VT002:46.17,VA001:42.55,VT003:42.20,VA003:41.19] escolhido=VT001 openai=False cache=False fonte=exact tempo_ms=322.18
+2026-07-20 08:33:47,585 | INFO | pergunta='Perdi meu cartão do vale alimentação' top5=[VA003:70.75,VA001:47.16,VA004:42.07,PS004:35.17,VT001:33.80] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=319.69
+2026-07-20 08:33:47,950 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:44.25,VA004:42.35,VT001:36.33,RH002:26.60] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=301.21
+2026-07-20 08:33:48,240 | INFO | pergunta='Que dia cai o vale?' top5=[VA001:70.92,VA003:43.04,VA004:41.63,VT001:35.06,RH002:27.59] escolhido=VA001 openai=False cache=False fonte=rag tempo_ms=289.82
+2026-07-20 08:33:48,517 | INFO | pergunta='Meu VA não caiu' top5=[VA002:67.05,VA001:50.25,VA004:48.42,VA003:41.99,VT001:35.81] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=276.69
+2026-07-20 08:33:48,792 | INFO | pergunta='Meu ticket não caiu esse mês' top5=[VA002:63.10,VA004:45.74,VA001:45.32,VA003:40.83,VT001:34.51] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=274.45
+2026-07-20 08:33:49,062 | INFO | pergunta='Meu benefício não entrou' top5=[VA002:57.37,VA004:42.30,VA001:35.95,RH002:29.19,VT001:28.39] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=269.88
+2026-07-20 08:33:49,352 | INFO | pergunta='Cadê meu vale?' top5=[VA002:63.71,VA001:49.59,VA004:48.40,VA003:42.81,VT001:38.82] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=289.24
+2026-07-20 08:33:49,644 | INFO | pergunta='Meu saldo não apareceu' top5=[VA002:59.44,VA004:42.34,VA001:35.99,VA003:32.88,VT001:26.41] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=290.94
+2026-07-20 08:33:49,938 | INFO | pergunta='Perdi meu cartão do vale alimentação' top5=[VA003:70.75,VA001:47.16,VA004:42.07,PS004:35.17,VT001:33.80] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=293.87
+2026-07-20 08:33:50,236 | INFO | pergunta='Roubaram meu cartão do ticket' top5=[VA003:64.24,VA004:38.06,PS004:31.74,VT002:31.45,VT001:31.09] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=297.92
+2026-07-20 08:33:50,531 | INFO | pergunta='Extraviei meu cartão alimentação' top5=[VA003:55.45,VA001:46.29,VA004:40.93,PS004:33.39,VT001:32.26] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=294.09
+2026-07-20 08:33:50,830 | INFO | pergunta='Meu vale veio menor esse mês' top5=[VA004:71.78,VA002:51.51,VA001:47.73,VA003:43.55,VT001:37.38] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=298.99
+2026-07-20 08:33:51,126 | INFO | pergunta='Meu saldo veio errado' top5=[VA004:62.25,VA002:45.77,VT002:42.78,VA003:33.34,VA001:33.27] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=294.72
+2026-07-20 08:33:51,475 | INFO | pergunta='Como funciona o Vale Transporte?' top5=[VT001:100.00,VT002:46.17,VA001:42.55,VT003:42.20,VA003:41.19] escolhido=VT001 openai=False cache=False fonte=exact tempo_ms=349.31
+2026-07-20 08:33:51,782 | INFO | pergunta='Meu VT veio errado' top5=[VT002:68.68,VT001:52.99,VA004:51.33,VT003:43.83,VA003:28.76] escolhido=VT002 openai=False cache=False fonte=rag tempo_ms=305.63
+2026-07-20 08:33:52,169 | INFO | pergunta='Troquei de endereço, como altero meu VT?' top5=[VT003:66.28,VT002:45.79,VT001:44.88,RH001:42.81,VA004:24.50] escolhido=VT003 openai=False cache=False fonte=rag tempo_ms=386.22
+2026-07-20 08:33:52,544 | INFO | pergunta='Casei, quero colocar minha esposa no plano' top5=[PS001:70.85,PO002:56.10,PS002:41.24,PS003:40.90,PS004:40.61] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=374.16
+2026-07-20 08:33:52,880 | INFO | pergunta='Meu filho nasceu, como incluo ele no plano?' top5=[PS001:76.33,PO002:58.78,PS004:40.49,SV002:27.23,SV001:26.33] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=335.62
+2026-07-20 08:33:53,176 | INFO | pergunta='Quero colocar meu marido no convênio' top5=[PS001:73.09,PO002:57.41,PS002:40.95,PS004:39.05,SV002:27.39] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=295.71
+2026-07-20 08:33:53,447 | INFO | pergunta='Como funciona a coparticipação?' top5=[PS002:77.40,PS003:45.03,PS004:41.21,PS001:40.74,RH001:26.42] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=270.22
+2026-07-20 08:33:53,704 | INFO | pergunta='Vou pagar coparticipação em consultas?' top5=[PS002:66.99,PS003:48.53,PS004:40.56,PS001:40.54,PO001:30.78] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=256.89
+2026-07-20 08:33:53,985 | INFO | pergunta='Como consultar a rede credenciada?' top5=[PS003:77.29,PS002:45.62,PS001:42.50,PS004:41.76,RH002:28.37] escolhido=PS003 openai=False cache=False fonte=rag tempo_ms=280.66
+2026-07-20 08:33:54,305 | INFO | pergunta='Quais médicos atendem pelo convênio?' top5=[PS003:51.20,PS002:46.85,PS001:43.64,PS004:41.79,PO001:33.35] escolhido=PS003 openai=False cache=False fonte=rag tempo_ms=319.04
+2026-07-20 08:33:54,600 | INFO | pergunta='Perdi minha carteirinha do plano de saúde' top5=[PS004:100.00,PS002:41.90,PS001:41.70,VA003:38.02,VA004:26.25] escolhido=PS004 openai=False cache=False fonte=exact tempo_ms=295.50
+2026-07-20 08:33:54,895 | INFO | pergunta='Como funciona o plano odontológico?' top5=[PO001:100.00,PO002:46.88,PS003:40.84,PS002:39.97,PS004:38.27] escolhido=PO001 openai=False cache=False fonte=exact tempo_ms=294.48
+2026-07-20 08:33:55,196 | INFO | pergunta='Quero incluir minha esposa no odontológico' top5=[PO002:65.65,PO001:50.58,PS001:32.78,SV002:24.63,PS003:24.21] escolhido=PO002 openai=False cache=False fonte=rag tempo_ms=300.29
+2026-07-20 08:33:55,504 | INFO | pergunta='Como funciona o seguro de vida?' top5=[SV001:54.66,SV002:54.61,PO001:31.15,PS002:28.08,PS001:26.49] escolhido=SV001 openai=False cache=False fonte=rag tempo_ms=307.11
+2026-07-20 08:33:55,802 | INFO | pergunta='Como indico um beneficiário no seguro?' top5=[SV002:63.15,SV001:52.16,PS001:28.83,RH002:27.20,PO002:26.41] escolhido=SV002 openai=False cache=False fonte=rag tempo_ms=297.85
+2026-07-20 08:33:56,090 | INFO | pergunta='Como atualizo meu endereço?' top5=[RH001:57.87,VT003:41.36,VA004:25.75,VT002:24.69,VA003:23.57] escolhido=RH001 openai=False cache=False fonte=rag tempo_ms=287.71
+2026-07-20 08:33:56,382 | INFO | pergunta='Mudei de endereço, como atualizo no sistema?' top5=[RH001:62.07,VT003:45.43,VA004:26.01,VT002:24.78,PS001:24.10] escolhido=RH001 openai=False cache=False fonte=rag tempo_ms=291.50
+2026-07-20 08:33:56,687 | INFO | pergunta='Como falo com a equipe de benefícios?' top5=[RH002:100.00,PS001:26.23,VA004:26.08,SV002:26.08,PO002:25.08] escolhido=RH002 openai=False cache=False fonte=exact tempo_ms=304.70
+2026-07-20 08:33:56,689 | INFO | pergunta='Como chegar na empresa?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.75
+2026-07-20 08:33:56,691 | INFO | pergunta='Qual o horário do almoço?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.51
+2026-07-20 08:33:56,692 | INFO | pergunta='Onde fica o estacionamento?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=0.75
+2026-07-20 08:33:56,693 | INFO | pergunta='Quem é meu gestor?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=0.90
+2026-07-20 08:33:56,695 | INFO | pergunta='Como abrir chamado de TI?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.68
+2026-07-20 08:33:57,011 | INFO | pergunta='vale alimentaçao nao caiu' top5=[VA002:64.71,VA001:54.19,VA004:49.17,VA003:43.63,VT001:37.57] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=315.11
+2026-07-20 08:33:57,351 | INFO | pergunta='val alimentacao nao caiu' top5=[VA002:64.29,VA001:52.04,VA004:48.26,VA003:41.37,VT001:34.91] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=339.76
+2026-07-20 08:33:57,770 | INFO | pergunta='plno saude como funciona a copartipaçao' top5=[PS002:60.73,PS003:48.06,PS004:46.14,PS001:44.60,RH001:27.90] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=418.84
+2026-07-20 08:33:58,300 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:44.25,VA004:42.35,VT001:36.33,RH002:26.60] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=507.61
+2026-07-20 08:33:58,592 | INFO | pergunta='Que dia cai o vale?' top5=[VA001:70.92,VA003:43.04,VA004:41.63,VT001:35.06,RH002:27.59] escolhido=VA001 openai=False cache=False fonte=rag tempo_ms=291.61
+2026-07-20 08:33:58,863 | INFO | pergunta='Meu VA não caiu' top5=[VA002:67.05,VA001:50.25,VA004:48.42,VA003:41.99,VT001:35.81] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=270.74
+2026-07-20 08:33:59,191 | INFO | pergunta='Meu ticket não caiu esse mês' top5=[VA002:63.10,VA004:45.74,VA001:45.32,VA003:40.83,VT001:34.51] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=327.45
+2026-07-20 08:33:59,502 | INFO | pergunta='Meu benefício não entrou' top5=[VA002:57.37,VA004:42.30,VA001:35.95,RH002:29.19,VT001:28.39] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=309.91
+2026-07-20 08:33:59,820 | INFO | pergunta='Cadê meu vale?' top5=[VA002:63.71,VA001:49.59,VA004:48.40,VA003:42.81,VT001:38.82] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=317.94
+2026-07-20 08:34:00,126 | INFO | pergunta='Meu saldo não apareceu' top5=[VA002:59.44,VA004:42.34,VA001:35.99,VA003:32.88,VT001:26.41] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=305.91
+2026-07-20 08:34:00,433 | INFO | pergunta='Perdi meu cartão do vale alimentação' top5=[VA003:70.75,VA001:47.16,VA004:42.07,PS004:35.17,VT001:33.80] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=306.42
+2026-07-20 08:34:00,829 | INFO | pergunta='Roubaram meu cartão do ticket' top5=[VA003:64.24,VA004:38.06,PS004:31.74,VT002:31.45,VT001:31.09] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=395.16
+2026-07-20 08:34:01,185 | INFO | pergunta='Extraviei meu cartão alimentação' top5=[VA003:55.45,VA001:46.29,VA004:40.93,PS004:33.39,VT001:32.26] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=355.13
+2026-07-20 08:34:01,520 | INFO | pergunta='Meu vale veio menor esse mês' top5=[VA004:71.78,VA002:51.51,VA001:47.73,VA003:43.55,VT001:37.38] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=334.93
+2026-07-20 08:34:01,864 | INFO | pergunta='Meu saldo veio errado' top5=[VA004:62.25,VA002:45.77,VT002:42.78,VA003:33.34,VA001:33.27] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=343.35
+2026-07-20 08:34:02,449 | INFO | pergunta='Como funciona o Vale Transporte?' top5=[VT001:100.00,VT002:46.17,VA001:42.55,VT003:42.20,VA003:41.19] escolhido=VT001 openai=False cache=False fonte=exact tempo_ms=584.58
+2026-07-20 08:34:02,770 | INFO | pergunta='Meu VT veio errado' top5=[VT002:68.68,VT001:52.99,VA004:51.33,VT003:43.83,VA003:28.76] escolhido=VT002 openai=False cache=False fonte=rag tempo_ms=320.06
+2026-07-20 08:34:03,081 | INFO | pergunta='Troquei de endereço, como altero meu VT?' top5=[VT003:66.28,VT002:45.79,VT001:44.88,RH001:42.81,VA004:24.50] escolhido=VT003 openai=False cache=False fonte=rag tempo_ms=310.36
+2026-07-20 08:34:03,370 | INFO | pergunta='Casei, quero colocar minha esposa no plano' top5=[PS001:70.85,PO002:56.10,PS002:41.24,PS003:40.90,PS004:40.61] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=288.97
+2026-07-20 08:34:03,643 | INFO | pergunta='Meu filho nasceu, como incluo ele no plano?' top5=[PS001:76.33,PO002:58.78,PS004:40.49,SV002:27.23,SV001:26.33] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=272.28
+2026-07-20 08:34:03,918 | INFO | pergunta='Quero colocar meu marido no convênio' top5=[PS001:73.09,PO002:57.41,PS002:40.95,PS004:39.05,SV002:27.39] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=274.31
+2026-07-20 08:34:04,219 | INFO | pergunta='Como funciona a coparticipação?' top5=[PS002:77.40,PS003:45.03,PS004:41.21,PS001:40.74,RH001:26.42] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=301.07
+2026-07-20 08:34:04,507 | INFO | pergunta='Vou pagar coparticipação em consultas?' top5=[PS002:66.99,PS003:48.53,PS004:40.56,PS001:40.54,PO001:30.78] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=287.17
+2026-07-20 08:34:04,799 | INFO | pergunta='Como consultar a rede credenciada?' top5=[PS003:77.29,PS002:45.62,PS001:42.50,PS004:41.76,RH002:28.37] escolhido=PS003 openai=False cache=False fonte=rag tempo_ms=291.72
+2026-07-20 08:34:05,107 | INFO | pergunta='Quais médicos atendem pelo convênio?' top5=[PS003:51.20,PS002:46.85,PS001:43.64,PS004:41.79,PO001:33.35] escolhido=PS003 openai=False cache=False fonte=rag tempo_ms=307.86
+2026-07-20 08:34:05,406 | INFO | pergunta='Perdi minha carteirinha do plano de saúde' top5=[PS004:100.00,PS002:41.90,PS001:41.70,VA003:38.02,VA004:26.25] escolhido=PS004 openai=False cache=False fonte=exact tempo_ms=298.11
+2026-07-20 08:34:05,701 | INFO | pergunta='Como funciona o plano odontológico?' top5=[PO001:100.00,PO002:46.88,PS003:40.84,PS002:39.97,PS004:38.27] escolhido=PO001 openai=False cache=False fonte=exact tempo_ms=294.20
+2026-07-20 08:34:05,993 | INFO | pergunta='Quero incluir minha esposa no odontológico' top5=[PO002:65.65,PO001:50.58,PS001:32.78,SV002:24.63,PS003:24.21] escolhido=PO002 openai=False cache=False fonte=rag tempo_ms=292.10
+2026-07-20 08:34:06,286 | INFO | pergunta='Como funciona o seguro de vida?' top5=[SV001:54.66,SV002:54.61,PO001:31.15,PS002:28.08,PS001:26.49] escolhido=SV001 openai=False cache=False fonte=rag tempo_ms=292.88
+2026-07-20 08:34:06,661 | INFO | pergunta='Como indico um beneficiário no seguro?' top5=[SV002:63.15,SV001:52.16,PS001:28.83,RH002:27.20,PO002:26.41] escolhido=SV002 openai=False cache=False fonte=rag tempo_ms=374.44
+2026-07-20 08:34:06,970 | INFO | pergunta='Como atualizo meu endereço?' top5=[RH001:57.87,VT003:41.36,VA004:25.75,VT002:24.69,VA003:23.57] escolhido=RH001 openai=False cache=False fonte=rag tempo_ms=308.10
+2026-07-20 08:34:07,330 | INFO | pergunta='Mudei de endereço, como atualizo no sistema?' top5=[RH001:62.07,VT003:45.43,VA004:26.01,VT002:24.78,PS001:24.10] escolhido=RH001 openai=False cache=False fonte=rag tempo_ms=359.36
+2026-07-20 08:34:07,612 | INFO | pergunta='Como falo com a equipe de benefícios?' top5=[RH002:100.00,PS001:26.23,VA004:26.08,SV002:26.08,PO002:25.08] escolhido=RH002 openai=False cache=False fonte=exact tempo_ms=281.26
+2026-07-20 08:34:07,614 | INFO | pergunta='Como chegar na empresa?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=2.09
+2026-07-20 08:34:07,616 | INFO | pergunta='Qual o horário do almoço?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.59
+2026-07-20 08:34:07,618 | INFO | pergunta='Onde fica o estacionamento?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=0.79
+2026-07-20 08:34:07,619 | INFO | pergunta='Quem é meu gestor?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.03
+2026-07-20 08:34:07,621 | INFO | pergunta='Como abrir chamado de TI?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.65
+2026-07-20 08:34:07,911 | INFO | pergunta='vale alimentaçao nao caiu' top5=[VA002:64.71,VA001:54.19,VA004:49.17,VA003:43.63,VT001:37.57] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=289.22
+2026-07-20 08:34:08,177 | INFO | pergunta='val alimentacao nao caiu' top5=[VA002:64.29,VA001:52.04,VA004:48.26,VA003:41.37,VT001:34.91] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=265.45
+2026-07-20 08:34:08,437 | INFO | pergunta='plno saude como funciona a copartipaçao' top5=[PS002:60.73,PS003:48.06,PS004:46.14,PS001:44.60,RH001:27.90] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=260.29
+2026-07-20 08:34:08,731 | INFO | pergunta='Quando cai o Vale Alimentação?' top5=[VA001:100.00,VA003:44.25,VA004:42.35,VT001:36.33,RH002:26.60] escolhido=VA001 openai=False cache=False fonte=exact tempo_ms=279.41
+2026-07-20 08:34:09,001 | INFO | pergunta='Que dia cai o vale?' top5=[VA001:70.92,VA003:43.04,VA004:41.63,VT001:35.06,RH002:27.59] escolhido=VA001 openai=False cache=False fonte=rag tempo_ms=268.99
+2026-07-20 08:34:09,272 | INFO | pergunta='Meu VA não caiu' top5=[VA002:67.05,VA001:50.25,VA004:48.42,VA003:41.99,VT001:35.81] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=271.19
+2026-07-20 08:34:09,555 | INFO | pergunta='Meu ticket não caiu esse mês' top5=[VA002:63.10,VA004:45.74,VA001:45.32,VA003:40.83,VT001:34.51] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=282.20
+2026-07-20 08:34:09,824 | INFO | pergunta='Meu benefício não entrou' top5=[VA002:57.37,VA004:42.30,VA001:35.95,RH002:29.19,VT001:28.39] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=268.37
+2026-07-20 08:34:10,099 | INFO | pergunta='Cadê meu vale?' top5=[VA002:63.71,VA001:49.59,VA004:48.40,VA003:42.81,VT001:38.82] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=275.30
+2026-07-20 08:34:10,399 | INFO | pergunta='Meu saldo não apareceu' top5=[VA002:59.44,VA004:42.34,VA001:35.99,VA003:32.88,VT001:26.41] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=298.84
+2026-07-20 08:34:10,687 | INFO | pergunta='Perdi meu cartão do vale alimentação' top5=[VA003:70.75,VA001:47.16,VA004:42.07,PS004:35.17,VT001:33.80] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=288.10
+2026-07-20 08:34:10,966 | INFO | pergunta='Roubaram meu cartão do ticket' top5=[VA003:64.24,VA004:38.06,PS004:31.74,VT002:31.45,VT001:31.09] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=277.98
+2026-07-20 08:34:11,244 | INFO | pergunta='Extraviei meu cartão alimentação' top5=[VA003:55.45,VA001:46.29,VA004:40.93,PS004:33.39,VT001:32.26] escolhido=VA003 openai=False cache=False fonte=rag tempo_ms=277.33
+2026-07-20 08:34:11,562 | INFO | pergunta='Meu vale veio menor esse mês' top5=[VA004:71.78,VA002:51.51,VA001:47.73,VA003:43.55,VT001:37.38] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=317.55
+2026-07-20 08:34:11,883 | INFO | pergunta='Meu saldo veio errado' top5=[VA004:62.25,VA002:45.77,VT002:42.78,VA003:33.34,VA001:33.27] escolhido=VA004 openai=False cache=False fonte=rag tempo_ms=320.61
+2026-07-20 08:34:12,365 | INFO | pergunta='Como funciona o Vale Transporte?' top5=[VT001:100.00,VT002:46.17,VA001:42.55,VT003:42.20,VA003:41.19] escolhido=VT001 openai=False cache=False fonte=exact tempo_ms=481.41
+2026-07-20 08:34:12,707 | INFO | pergunta='Meu VT veio errado' top5=[VT002:68.68,VT001:52.99,VA004:51.33,VT003:43.83,VA003:28.76] escolhido=VT002 openai=False cache=False fonte=rag tempo_ms=341.60
+2026-07-20 08:34:13,007 | INFO | pergunta='Troquei de endereço, como altero meu VT?' top5=[VT003:66.28,VT002:45.79,VT001:44.88,RH001:42.81,VA004:24.50] escolhido=VT003 openai=False cache=False fonte=rag tempo_ms=299.00
+2026-07-20 08:34:13,303 | INFO | pergunta='Casei, quero colocar minha esposa no plano' top5=[PS001:70.85,PO002:56.10,PS002:41.24,PS003:40.90,PS004:40.61] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=295.59
+2026-07-20 08:34:13,577 | INFO | pergunta='Meu filho nasceu, como incluo ele no plano?' top5=[PS001:76.33,PO002:58.78,PS004:40.49,SV002:27.23,SV001:26.33] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=273.69
+2026-07-20 08:34:13,843 | INFO | pergunta='Quero colocar meu marido no convênio' top5=[PS001:73.09,PO002:57.41,PS002:40.95,PS004:39.05,SV002:27.39] escolhido=PS001 openai=False cache=False fonte=rag tempo_ms=265.47
+2026-07-20 08:34:14,102 | INFO | pergunta='Como funciona a coparticipação?' top5=[PS002:77.40,PS003:45.03,PS004:41.21,PS001:40.74,RH001:26.42] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=258.38
+2026-07-20 08:34:14,388 | INFO | pergunta='Vou pagar coparticipação em consultas?' top5=[PS002:66.99,PS003:48.53,PS004:40.56,PS001:40.54,PO001:30.78] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=286.17
+2026-07-20 08:34:14,664 | INFO | pergunta='Como consultar a rede credenciada?' top5=[PS003:77.29,PS002:45.62,PS001:42.50,PS004:41.76,RH002:28.37] escolhido=PS003 openai=False cache=False fonte=rag tempo_ms=275.50
+2026-07-20 08:34:14,949 | INFO | pergunta='Quais médicos atendem pelo convênio?' top5=[PS003:51.20,PS002:46.85,PS001:43.64,PS004:41.79,PO001:33.35] escolhido=PS003 openai=False cache=False fonte=rag tempo_ms=284.37
+2026-07-20 08:34:15,240 | INFO | pergunta='Perdi minha carteirinha do plano de saúde' top5=[PS004:100.00,PS002:41.90,PS001:41.70,VA003:38.02,VA004:26.25] escolhido=PS004 openai=False cache=False fonte=exact tempo_ms=290.12
+2026-07-20 08:34:15,624 | INFO | pergunta='Como funciona o plano odontológico?' top5=[PO001:100.00,PO002:46.88,PS003:40.84,PS002:39.97,PS004:38.27] escolhido=PO001 openai=False cache=False fonte=exact tempo_ms=383.67
+2026-07-20 08:34:15,906 | INFO | pergunta='Quero incluir minha esposa no odontológico' top5=[PO002:65.65,PO001:50.58,PS001:32.78,SV002:24.63,PS003:24.21] escolhido=PO002 openai=False cache=False fonte=rag tempo_ms=280.83
+2026-07-20 08:34:16,203 | INFO | pergunta='Como funciona o seguro de vida?' top5=[SV001:54.66,SV002:54.61,PO001:31.15,PS002:28.08,PS001:26.49] escolhido=SV001 openai=False cache=False fonte=rag tempo_ms=296.99
+2026-07-20 08:34:16,520 | INFO | pergunta='Como indico um beneficiário no seguro?' top5=[SV002:63.15,SV001:52.16,PS001:28.83,RH002:27.20,PO002:26.41] escolhido=SV002 openai=False cache=False fonte=rag tempo_ms=316.48
+2026-07-20 08:34:16,847 | INFO | pergunta='Como atualizo meu endereço?' top5=[RH001:57.87,VT003:41.36,VA004:25.75,VT002:24.69,VA003:23.57] escolhido=RH001 openai=False cache=False fonte=rag tempo_ms=325.76
+2026-07-20 08:34:17,145 | INFO | pergunta='Mudei de endereço, como atualizo no sistema?' top5=[RH001:62.07,VT003:45.43,VA004:26.01,VT002:24.78,PS001:24.10] escolhido=RH001 openai=False cache=False fonte=rag tempo_ms=297.81
+2026-07-20 08:34:17,534 | INFO | pergunta='Como falo com a equipe de benefícios?' top5=[RH002:100.00,PS001:26.23,VA004:26.08,SV002:26.08,PO002:25.08] escolhido=RH002 openai=False cache=False fonte=exact tempo_ms=388.81
+2026-07-20 08:34:17,537 | INFO | pergunta='Como chegar na empresa?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=2.06
+2026-07-20 08:34:17,540 | INFO | pergunta='Qual o horário do almoço?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=2.30
+2026-07-20 08:34:17,541 | INFO | pergunta='Onde fica o estacionamento?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=0.98
+2026-07-20 08:34:17,542 | INFO | pergunta='Quem é meu gestor?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=0.80
+2026-07-20 08:34:17,544 | INFO | pergunta='Como abrir chamado de TI?' top5=[] escolhido=MATCH_REJEITADO openai=False cache=False fonte=rag tempo_ms=1.57
+2026-07-20 08:34:17,960 | INFO | pergunta='vale alimentaçao nao caiu' top5=[VA002:64.71,VA001:54.19,VA004:49.17,VA003:43.63,VT001:37.57] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=415.28
+2026-07-20 08:34:18,346 | INFO | pergunta='val alimentacao nao caiu' top5=[VA002:64.29,VA001:52.04,VA004:48.26,VA003:41.37,VT001:34.91] escolhido=VA002 openai=False cache=False fonte=rag tempo_ms=385.64
+2026-07-20 08:34:18,626 | INFO | pergunta='plno saude como funciona a copartipaçao' top5=[PS002:60.73,PS003:48.06,PS004:46.14,PS001:44.60,RH001:27.90] escolhido=PS002 openai=False cache=False fonte=rag tempo_ms=278.74

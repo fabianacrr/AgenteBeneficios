@@ -1,0 +1,8 @@
+.env
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+node/.auth_session/
+node/node_modules/
+data/decision_cache.sqlite3*

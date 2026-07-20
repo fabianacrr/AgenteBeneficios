@@ -1,0 +1,10 @@
+{
+  "_comment": "Padrões simples de extração de entidades (regex) usados pelo entity_extractor. Extensível sem alterar código.",
+  "entities": [
+    {"name": "data", "pattern": "\\b(\\d{1,2}/\\d{1,2}(/\\d{2,4})?)\\b"},
+    {"name": "dia_semana", "pattern": "\\b(segunda|terca|terça|quarta|quinta|sexta|sabado|sábado|domingo)(-feira)?\\b"},
+    {"name": "parentesco", "pattern": "\\b(esposa|esposo|marido|companheira|companheiro|filho|filha|filhos|filhas|bebe|bebê)\\b"},
+    {"name": "beneficio_sigla", "pattern": "\\b(va|vr|vt)\\b"},
+    {"name": "valor_monetario", "pattern": "\\bR?\\$?\\s?\\d+([.,]\\d{2})?\\b"}
+  ]
+}

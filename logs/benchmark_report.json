@@ -1,0 +1,45 @@
+{
+  "total_cases": 38,
+  "correct": 38,
+  "incorrect": 0,
+  "accuracy_percent": 100.0,
+  "avg_response_ms": 267.74,
+  "coverage_by_group": {
+    "VA": {
+      "total": 14,
+      "correct": 14,
+      "accuracy_percent": 100.0
+    },
+    "VT": {
+      "total": 3,
+      "correct": 3,
+      "accuracy_percent": 100.0
+    },
+    "PS": {
+      "total": 9,
+      "correct": 9,
+      "accuracy_percent": 100.0
+    },
+    "PO": {
+      "total": 2,
+      "correct": 2,
+      "accuracy_percent": 100.0
+    },
+    "SV": {
+      "total": 2,
+      "correct": 2,
+      "accuracy_percent": 100.0
+    },
+    "RH": {
+      "total": 3,
+      "correct": 3,
+      "accuracy_percent": 100.0
+    },
+    "REJECT": {
+      "total": 5,
+      "correct": 5,
+      "accuracy_percent": 100.0
+    }
+  },
+  "failures": []
+}
