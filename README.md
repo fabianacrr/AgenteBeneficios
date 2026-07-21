@@ -201,8 +201,17 @@ Após editar, rode `python python/sync_base.py`. Ele:
    gera um relatório completo (`logs/relatorio_sincronizacao.json`).
 3. Reconstrói `data/base_conhecimento.json`.
 4. Reconstrói o índice vetorial.
+   A quantidade de documentos no ChromaDB é sincronizada com a base; registros
+   removidos não permanecem como vetores órfãos.
 5. Linhas com **erro** são excluídas da base (mas reportadas); linhas com
    **aviso** entram na base normalmente.
+
+O comando legado `python python/update_knowledge.py` usa exatamente o mesmo
+pipeline. Cabeçalhos em português ou inglês (`codigo`/`code`,
+`palavras_chave`/`keywords`, `intent_id`/`intent`) são aceitos. Células vazias
+permanecem nulas, nunca viram a string `"nan"`. Quando uma intenção estiver
+vazia, ela só é inferida se houver conceito específico, confiança suficiente e
+categoria compatível; intenções declaradas na planilha sempre têm prioridade.
 
 Depois de sincronizar, rode `python run_tests.py` — o teste de regressão
 (`tests/test_regression.py`) detecta automaticamente se a mudança fez
@@ -221,6 +230,13 @@ matches aproximados, os pesos somam 100:
 | categoria | 7 | desempate de benefício |
 | contexto da conversa | 5 | continuidade do assunto |
 | palavras-chave | 9 | apoio lexical, nunca critério principal |
+
+O roteador pontua a frase completa: expressões específicas e sinais de contexto
+(`vale transporte`, `ônibus`, `passagem`) valem mais que termos isolados e
+ambíguos (`vale`, `cartão`, `plano`). Sem margem segura, nenhuma categoria é
+imposta e a recuperação vetorial permanece global. Um resultado de outra
+categoria só é respondido localmente com confiança mínima de `0.65`; abaixo
+disso ele segue para OpenAI/fallback humano.
 
 A OpenAI não é chamada em match exato nem quando a confiança é pelo menos
 `0.90` e a vantagem sobre o segundo colocado é pelo menos `0.15`. Nos casos
@@ -269,6 +285,8 @@ legível em `logs/motor_decisoes.log`. Os principais campos são:
 | `query` | pergunta recebida |
 | `top_5_candidates` | códigos, perguntas, scores e similaridade vetorial |
 | `top_candidate_code` | candidato efetivamente escolhido |
+| `routing_category` | categoria escolhida pelo contexto amplo, ou nula se ambígua |
+| `category_scores` | evidências ponderadas para todas as categorias detectadas |
 | `decision_status` | `MATCH_EXATO`, `MATCH_APROXIMADO` ou `MATCH_REJEITADO` |
 | `decision_source` | `exact`, `rag`, `rag_high_confidence`, `openai`, `openai_cache` ou fallback da API |
 | `openai_used` | houve tentativa real de chamada nessa decisão |
@@ -285,6 +303,9 @@ documenta a configuração de timeouts, retries e exceções no
 ```bash
 # Sincronizar Google Sheets/planilha local para a base e o ChromaDB
 python python/sync_base.py
+
+# Alias compatível: também sincroniza JSON + ChromaDB + metadados
+python python/update_knowledge.py
 
 # Reconstruir apenas o índice vetorial
 python python/build_vector.py
