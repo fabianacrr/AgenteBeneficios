@@ -4,5 +4,35 @@
 __pycache__/
 *.py[cod]
 node/.auth_session/
+node/auth_info_baileys/
 node/node_modules/
 data/decision_cache.sqlite3*
+data/semantic_cache.sqlite3*
+data/metrics.sqlite3*
+data/vector_index_manifest.json
+data/human_handoffs.json
+data/human_handoffs.json.tmp
+data/jid_aliases.json
+data/jid_aliases.json.tmp
+data/bot_outbound_messages.json
+data/bot_outbound_messages.json.tmp
+data/off_hours_queue.json
+data/off_hours_queue.json.tmp
+data/agente_beneficios.pid
+
+# Estado local e potencialmente sensível das conversas. Mantém apenas a pasta.
+data/conversations/*
+!data/conversations/.gitkeep
+
+# Índice vetorial local reconstruível; pode conter metadados da base e binários.
+data/chroma_store/
+
+logs/node_operational.jsonl
+logs/pm2-out.log
+logs/pm2-error.log
+logs/metrics.jsonl
+logs/metrics.prom
+logs/shadow_decisions.jsonl
+learning/sugestoes_atendimento.jsonl
+learning/faqs_sugeridos.json
+learning/faqs_auditoria.jsonl

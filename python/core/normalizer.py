@@ -26,26 +26,36 @@ class Normalizer:
         return basic_clean(text)
 
     def strip_greetings(self, text: str) -> tuple[str, bool]:
-        """Remove saudações do texto. Retorna (texto_sem_saudacao, houve_saudacao)."""
+        """Remove blocos consecutivos de saudação do texto consolidado."""
         cleaned = basic_clean(text)
         found = False
         result = cleaned
-        for greeting in self.greetings:
-            if not greeting:
-                continue
-            if result == greeting:
-                result = ""
-                found = True
-                continue
-            # remove como prefixo/sufixo/isolado, preservando o restante da frase
-            if result.startswith(greeting + " "):
-                result = result[len(greeting):].strip()
-                found = True
-            elif result.endswith(" " + greeting):
-                result = result[: -len(greeting)].strip()
-                found = True
+        changed = True
+        while result and changed:
+            changed = False
+            for greeting in self.greetings:
+                if not greeting:
+                    continue
+                if result == greeting:
+                    result = ""
+                    found = True
+                    changed = True
+                    break
+                # As mensagens do buffer são consolidadas na ordem de envio.
+                # Removemos cada saudação das extremidades e repetimos até que
+                # reste somente a pergunta efetiva.
+                if result.startswith(greeting + " "):
+                    result = result[len(greeting):].strip()
+                    found = True
+                    changed = True
+                    break
+                if result.endswith(" " + greeting):
+                    result = result[: -len(greeting)].strip()
+                    found = True
+                    changed = True
+                    break
         return result.strip(), found
 
     def is_pure_greeting(self, text: str) -> bool:
-        cleaned = basic_clean(text)
-        return cleaned in self.greetings
+        remaining, found = self.strip_greetings(text)
+        return found and not remaining

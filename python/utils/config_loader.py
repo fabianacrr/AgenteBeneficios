@@ -69,6 +69,14 @@ class ConfigLoader:
     def all(self) -> dict:
         return self._settings
 
+    @property
+    def environment(self) -> str:
+        """Ambiente efetivo, sobrescrevível sem editar settings.json."""
+        value = os.getenv("AGENTE_ENV", self.get("app.env", "development"))
+        normalized = str(value).strip().lower()
+        aliases = {"dev": "development", "prod": "production", "testing": "test"}
+        return aliases.get(normalized, normalized)
+
 
 def get_config(project_root: str | None = None) -> ConfigLoader:
     return ConfigLoader(project_root)

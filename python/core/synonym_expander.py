@@ -61,18 +61,29 @@ class SynonymExpander:
         contra o texto completo (sem consumir/remover trechos já casados),
         evitando que uma frase mais longa "roube" palavras necessárias para
         outra frase válida e mais curta que se sobrepõe a ela."""
-        found: set[str] = set()
+        return set(self.matched_terms(normalized_text))
+
+    def matched_terms(self, normalized_text: str) -> dict[str, set[str]]:
+        """Retorna conceito -> termos efetivamente encontrados.
+
+        Além do conjunto de conceitos, o roteador de categorias precisa saber
+        se a evidência veio de uma expressão específica (``vale transporte``)
+        ou de uma palavra genérica (``vale``). Manter essa informação evita
+        decisões precipitadas por um único token ambíguo.
+        """
+        found: dict[str, set[str]] = {}
         clean = self._strip_stopwords(basic_clean(normalized_text))
         padded = f" {clean} "
 
         for phrase in self._multiword_terms:
             if f" {phrase} " in padded:
-                found.add(self._term_to_concept[phrase])
+                concept = self._term_to_concept[phrase]
+                found.setdefault(concept, set()).add(phrase)
 
         for token in clean.split():
             concept = self._term_to_concept.get(token)
             if concept:
-                found.add(concept)
+                found.setdefault(concept, set()).add(token)
 
         return found
 
@@ -82,4 +93,3 @@ class SynonymExpander:
 
     def concept_of(self, term: str) -> str | None:
         return self._term_to_concept.get(self._strip_stopwords(basic_clean(term)))
-

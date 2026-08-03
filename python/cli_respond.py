@@ -16,12 +16,14 @@ Saída (stdout, uma única linha JSON):
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from python.responder import BenefitsEngine  # noqa: E402
+from python.services.conversation_store import ConversationStore  # noqa: E402
 
 _engine: BenefitsEngine | None = None
 
@@ -34,6 +36,16 @@ def get_engine() -> BenefitsEngine:
 
 
 def main() -> int:
+    if len(sys.argv) == 3 and sys.argv[1] == "--reset-conversation":
+        user_id = sys.argv[2]
+        try:
+            ConversationStore().reset(user_id)
+            print(json.dumps({"reset": True, "user_id": user_id}, ensure_ascii=False))
+            return 0
+        except Exception as exc:
+            print(json.dumps({"reset": False, "error": str(exc)}, ensure_ascii=False))
+            return 1
+
     if len(sys.argv) < 3:
         print(json.dumps({"error": "uso: cli_respond.py <user_id> <mensagem>"}), file=sys.stderr)
         return 1
@@ -43,17 +55,30 @@ def main() -> int:
 
     try:
         engine = get_engine()
-        resp = engine.process(user_id, message)
+        resp = engine.process(
+            user_id,
+            message,
+            correlation_id=os.getenv("AGENTE_CORRELATION_ID") or None,
+        )
         output = {
             "text": resp.text,
             "matched": resp.matched,
             "confidence": resp.confidence,
             "category": resp.category,
             "intent_id": resp.intent_id,
+            "candidate_code": resp.top_candidate.code if resp.top_candidate else None,
             "fallback": resp.fallback,
             "urgent": resp.urgent,
             "domain_valid": resp.domain_valid,
+            "suppress_response": resp.suppress_response,
             "processing_ms": resp.processing_ms,
+            "correlation_id": resp.correlation_id,
+            "decision_source": resp.decision_source,
+            "cache_hit": resp.cache_hit,
+            "semantic_cache_hit": resp.semantic_cache_hit,
+            "shadow_selected_code": resp.shadow_selected_code,
+            "shadow_agreement": resp.shadow_agreement,
+            "metrics": resp.metrics,
         }
         print(json.dumps(output, ensure_ascii=False))
         return 0

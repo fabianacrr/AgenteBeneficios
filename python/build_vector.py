@@ -25,7 +25,10 @@ def main() -> int:
         print("Nenhum item encontrado em base_conhecimento.json. Rode sync_base.py primeiro.")
         return 1
 
-    docs = {item["code"]: f"{item['question']} {' '.join(item.get('keywords', []))}" for item in items}
+    docs = {
+        item["code"]: VectorService._document_text(item)
+        for item in items
+    }
     vector_service = VectorService()
     vector_service.rebuild_index(docs)
 

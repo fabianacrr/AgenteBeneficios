@@ -1,0 +1,16 @@
+services:
+  agente-beneficios:
+    build: .
+    restart: unless-stopped
+    environment:
+      AGENTE_ENV: production
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes:
+      - ./node/auth_info_baileys:/app/node/auth_info_baileys
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./learning:/app/learning
+    deploy:
+      replicas: 1
+    stop_grace_period: 20s
+

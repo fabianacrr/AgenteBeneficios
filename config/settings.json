@@ -17,29 +17,125 @@
     "perguntas_nao_encontradas_file": "learning/perguntas_nao_encontradas.json",
     "fila_revisao_file": "learning/fila_revisao.json",
     "perguntas_aprovadas_file": "learning/perguntas_aprovadas.json",
-    "sync_report_file": "logs/relatorio_sincronizacao.json"
+    "sync_report_file": "logs/relatorio_sincronizacao.json",
+    "node_operational_log_file": "logs/node_operational.jsonl",
+    "bot_lock_file": "data/agente_beneficios.pid",
+    "human_handoffs_file": "data/human_handoffs.json",
+    "jid_aliases_file": "data/jid_aliases.json",
+    "outbound_messages_file": "data/bot_outbound_messages.json",
+    "off_hours_queue_file": "data/off_hours_queue.json",
+    "metrics_file": "logs/metrics.jsonl",
+    "metrics_prometheus_file": "logs/metrics.prom",
+    "metrics_db_file": "data/metrics.sqlite3",
+    "shadow_decisions_file": "logs/shadow_decisions.jsonl",
+    "supervised_suggestions_file": "learning/sugestoes_atendimento.jsonl",
+    "faq_suggestions_file": "learning/faqs_sugeridos.json",
+    "faq_audit_file": "learning/faqs_auditoria.jsonl",
+    "vector_manifest_file": "data/vector_index_manifest.json"
   },
   "message_buffer": {
     "wait_seconds": 6,
-    "max_messages_per_buffer": 8
+    "max_messages_per_buffer": 8,
+    "stale_after_seconds": 30,
+    "max_merges_during_processing": 3
+  },
+  "whatsapp": {
+    "connect_timeout_seconds": 20,
+    "send_timeout_seconds": 65,
+    "duplicate_response_window_seconds": 90,
+    "manual_message_max_age_seconds": 1800,
+    "heartbeat_timeout_seconds": 10,
+    "heartbeat_failure_threshold": 2,
+    "history_reconciliation_timeout_seconds": 75,
+    "reconnect_initial_delay_seconds": 2,
+    "reconnect_max_delay_seconds": 60,
+    "reconnect_backoff_factor": 2,
+    "connection_stale_after_seconds": 90,
+    "sync_full_history": true
+  },
+  "python_bridge": {
+    "timeout_seconds": 30,
+    "reset_timeout_seconds": 10,
+    "kill_grace_seconds": 2,
+    "max_concurrent_processes": 4,
+    "max_output_bytes": 1048576
+  },
+  "health_monitor": {
+    "enabled": true,
+    "interval_seconds": 60,
+    "stale_processing_seconds": 90,
+    "normal_session_retention_minutes": 120
   },
   "conversation": {
     "inactivity_reset_minutes": 30,
+    "followup_context_ttl_minutes": 15,
+    "reset_on_local_day_change": true,
+    "timezone": "America/Recife",
+    "persisted_retention_days": 30,
+    "history_max_turns": 5,
+    "rrf_k": 60,
+    "image_marker": "[imagem_enviada]",
+    "image_without_caption_message": "Recebi sua imagem! Me conta um pouquinho: qual é a sua dúvida ou o que você precisa de ajuda em relação a ela?",
+    "image_success_message": "Que ótimo! Fico muito feliz que deu certo! 🎉 Se precisar de ajuda com seus benefícios no futuro, é só me chamar. Tenha um ótimo dia!",
+    "clarification_message": "Quero entender direitinho para te ajudar melhor. Você pode me contar um pouco mais sobre qual benefício e qual problema você está enfrentando?",
+    "topic_clarification_template": "Qual é a sua dúvida específica sobre {topic}?",
+    "max_clarification_turns": 1,
     "states": ["NORMAL", "BOT_RESPONDENDO", "AGUARDANDO_ANALISTA", "EM_ATENDIMENTO", "FINALIZADO"]
+  },
+  "human_handoff": {
+    "pause_hours": 24,
+    "resume_commands": ["#fechar", "#voltarbot"],
+    "completion_reactions": ["✅"],
+    "outbound_tracking_seconds": 3600,
+    "candidate_codes": ["RH002"],
+    "request_phrases": [
+      "atendente",
+      "atendimento humano",
+      "falar com humano",
+      "falar com uma pessoa",
+      "falar com alguem",
+      "falar com a equipe de beneficios",
+      "falar com o rh",
+      "quero falar com voces"
+    ]
+  },
+  "human_attendance": {
+    "auto_finalize_after_minutes": 30,
+    "acknowledgement_finalize_after_minutes": 3,
+    "acknowledgement_phrases": [
+      "obrigado",
+      "obrigada",
+      "muito obrigado",
+      "muito obrigada",
+      "valeu",
+      "perfeito",
+      "resolvido",
+      "resolvida",
+      "era isso mesmo"
+    ]
+  },
+  "business_hours": {
+    "enabled": true,
+    "timezone": "America/Recife",
+    "weekdays": [1, 2, 3, 4, 5],
+    "start_time": "08:00",
+    "end_time": "18:00",
+    "pending_max_age_hours": 24,
+    "queue_check_seconds": 60,
+    "notice_message": "Olá! Nosso atendimento funciona de segunda a sexta, das 08h às 18h. Sua mensagem foi recebida e responderemos assim que retornarmos!"
   },
   "ranking": {
     "weights": {
       "exact_match": 100,
-      "semantic_match": 55,
-      "intent_match": 14,
-      "synonym_match": 10,
-      "category_match": 7,
-      "context_bonus": 5,
-      "keyword_match": 9
+      "semantic_match": 78,
+      "intent_support": 12,
+      "concept_support": 7,
+      "keyword_support": 3
     },
-    "min_confidence_to_answer": 0.4,
+    "min_confidence_to_answer": 0.29,
     "min_confidence_high": 0.75,
-    "top_k_candidates": 5,
+    "min_vector_similarity": 0.12,
+    "top_k_candidates": 8,
     "confidence_normalizer": 100
   },
   "vector_search": {
@@ -47,8 +143,54 @@
     "backend": "chromadb",
     "fallback_backend": "tfidf",
     "collection_name": "beneficios_kb",
-    "embedding_function": "default",
-    "top_k": 5
+    "collections_by_environment": {
+      "development": "beneficios_kb",
+      "test": "beneficios_test",
+      "production": "beneficios_prod"
+    },
+    "embedding_provider": "openai",
+    "embedding_model": "text-embedding-3-small",
+    "embedding_dimensions": 1536,
+    "embedding_timeout_seconds": 10,
+    "embedding_max_retries": 1,
+    "top_k": 8
+  },
+  "feature_flags": {
+    "shadow": true,
+    "semantic_cache": true,
+    "lexical_retrieval": true,
+    "reranker": true,
+    "metrics": true,
+    "supervised_learning": true,
+    "faq_discovery": true
+  },
+  "hybrid_search": {
+    "enabled": true,
+    "rrf_k": 60,
+    "lexical_top_k": 8,
+    "lexical_similarity_floor": 0.05
+  },
+  "semantic_cache": {
+    "enabled": true,
+    "ttl_minutes": 10,
+    "minimum_rank_overlap": 0.72,
+    "max_entries": 5000
+  },
+  "observability": {
+    "enabled": true,
+    "prometheus_snapshot_enabled": true
+  },
+  "supervised_learning": {
+    "enabled": true,
+    "retention_days": 90,
+    "faq_window_days": 30,
+    "faq_min_frequency": 5,
+    "faq_similarity_threshold": 0.72,
+    "max_answer_examples": 5
+  },
+  "startup_diagnostics": {
+    "enabled": true,
+    "fail_on_stale_index": false
   },
   "spell_correction": {
     "enabled": true,
@@ -57,19 +199,57 @@
   "domain_classifier": {
     "min_score_threshold": 1
   },
+  "temporary_health_transition": {
+    "enabled": true,
+    "min_intent_score": 0.5,
+    "semantic_policy_confidence": 0.9,
+    "deterministic_policy_confidence": 0.75,
+    "exclusion_ttl_minutes": 15,
+    "terms": [
+      "plano de saude",
+      "convenio saude",
+      "troca de plano",
+      "mudanca de plano"
+    ],
+    "exclusion_phrases": [
+      "nao e sobre mudanca de plano",
+      "nao estou falando de mudanca de plano",
+      "nao se trata de mudanca de plano",
+      "nao tem relacao com a mudanca de plano",
+      "minha unidade nao e afetada",
+      "minha unidade nao foi afetada",
+      "minha unidade nao participa da mudanca",
+      "nao fui afetado pela mudanca",
+      "nao fomos afetados pela mudanca"
+    ],
+    "message": "Olá! Sou o Agente de Benefícios e vou te ajudar com essa dúvida.\n\nEstamos em período de transição e mudança no nosso Plano de Saúde! Para garantir um atendimento rápido e adequado para o seu caso, todas as dúvidas sobre a MUDANÇA DE PLANO devem ser enviadas UNICAMENTE por e-mail ou whatsapp para:\n\n📧 planodesaude@magnumtires.com.br\n\n📱 +55 (81) 979048293\n\nCaso ainda tenha dúvidas ou precise de mais detalhes, basta aguardar que em alguns instantes a nossa Equipe de Benefícios entrará em contato com você!"
+  },
   "openai": {
     "enabled": true,
+    "decision_mode": "active",
     "model": "gpt-4o-mini",
     "api_key_env_var": "OPENAI_API_KEY",
     "timeout_seconds": 5,
     "max_retries": 0,
-    "max_output_tokens": 30,
+    "max_output_tokens": 300,
+    "conversation_understanding_enabled": true,
+    "conversation_understanding_model": "gpt-4o-mini",
+    "conversation_understanding_timeout_seconds": 5,
+    "conversation_understanding_max_retries": 0,
+    "conversation_understanding_max_output_tokens": 220,
+    "conversation_understanding_max_queries": 3,
+    "humanization_enabled": true,
+    "humanization_model": "gpt-4o-mini",
+    "humanization_timeout_seconds": 7,
+    "humanization_max_retries": 1,
+    "humanization_max_output_tokens": 500,
     "cache_ttl_minutes": 5,
+    "reranker_min_similarity": 0.1,
     "high_confidence_threshold": 0.9,
     "ambiguity_margin": 0.15
   },
   "fallback": {
-    "message": "Não encontrei uma resposta para essa dúvida.\n\nSua solicitação será encaminhada para a Equipe de Benefícios.\n\nPor favor, aguarde o retorno da equipe e evite enviar mensagens consecutivas. Novas mensagens fazem sua solicitação retornar ao final da fila de atendimento, aumentando o tempo de resposta."
+    "message": "Para garantir que você receba a resposta mais precisa para a sua dúvida, vou transferir o seu atendimento para um especialista da nossa Equipe de Benefícios.\n\nEm breve um de nossos analistas continuará por aqui! Para não perder sua posição na fila, tente não enviar muitas mensagens em sequência."
   },
   "logging": {
     "level": "INFO",

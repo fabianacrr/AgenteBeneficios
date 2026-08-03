@@ -11,4 +11,5 @@ class KnowledgeQuestion:
     category: str
     keywords: list[str] = field(default_factory=list)
     intent_id: str | None = None
+    intent_inferred: bool = False
     row_number: int | None = None

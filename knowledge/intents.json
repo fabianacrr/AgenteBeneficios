@@ -58,6 +58,17 @@
       "concept_tags": ["cartao_extraviado"]
     },
     {
+      "intent_id": "cartao_bloqueado",
+      "category": "vale_transporte",
+      "description": "Usuário relata bloqueio, falha ou erro de leitura no cartão de Vale-Transporte",
+      "trigger_phrases": [
+        "meu cartao vale transporte foi bloqueado", "cartao vt bloqueado",
+        "erro de leitura no onibus", "cartao transporte nao funciona",
+        "como desbloquear meu cartao transporte", "falha no cartao do onibus"
+      ],
+      "concept_tags": ["vale_transporte", "cartao_bloqueado"]
+    },
+    {
       "intent_id": "consultar_data_pagamento",
       "category": "vale_alimentacao",
       "description": "Usuário quer saber a data em que o benefício é creditado",
@@ -75,7 +86,7 @@
         "como consultar rede credenciada", "quais medicos atendem",
         "rede credenciada", "medicos conveniados", "clinicas credenciadas"
       ],
-      "concept_tags": ["plano_saude"]
+      "concept_tags": ["plano_saude", "consultar_rede_credenciada"]
     },
     {
       "intent_id": "duvida_coparticipacao",
@@ -85,7 +96,7 @@
         "como funciona coparticipacao", "o que e coparticipacao",
         "vou pagar coparticipacao", "valor da coparticipacao"
       ],
-      "concept_tags": ["plano_saude"]
+      "concept_tags": ["plano_saude", "duvida_coparticipacao"]
     }
   ]
 }

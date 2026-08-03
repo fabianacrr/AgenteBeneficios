@@ -1,13 +1,5 @@
-/**
- * login_wpp.js
- * ------------
- * Responsável exclusivamente pela autenticação com o WhatsApp via Baileys:
- * carrega/persiste as credenciais de sessão (multi-file auth state) e expõe
- * um helper para criar o socket já conectado. Mantido separado de bot.js
- * para que a lógica de autenticação possa evoluir (ex.: trocar para Postgres
- * auth state) sem tocar na lógica de conversa.
- */
 const path = require("path");
+const fs = require("fs");
 const {
   default: makeWASocket,
   useMultiFileAuthState,
@@ -17,56 +9,371 @@ const {
 const qrcode = require("qrcode-terminal");
 const pino = require("pino");
 const config = require("./config");
+const { operationalLogger } = require("./operational_logger");
 
-const AUTH_DIR = path.join(config.PROJECT_ROOT, "node", ".auth_session");
+const AUTH_DIR = path.join(config.PROJECT_ROOT, "node", "auth_info_baileys");
 
-/**
- * Cria e conecta um socket Baileys, exibindo o QR Code no terminal na
- * primeira execução. Reconecta automaticamente em caso de queda, exceto
- * quando o usuário faz logout explícito pelo próprio WhatsApp.
- *
- * @param {(sock: import("@whiskeysockets/baileys").WASocket) => void} onReady
- *   Callback chamado toda vez que o socket termina de (re)conectar.
- */
-async function connectToWhatsApp(onReady) {
-  const { state, saveCreds } = await useMultiFileAuthState(AUTH_DIR);
-  const { version } = await fetchLatestBaileysVersion();
-
-  const sock = makeWASocket({
-    version,
-    auth: state,
-    logger: pino({ level: "silent" }),
-    printQRInTerminal: false, // exibimos manualmente via qrcode-terminal abaixo
-  });
-
-  sock.ev.on("creds.update", saveCreds);
-
-  sock.ev.on("connection.update", (update) => {
-    const { connection, lastDisconnect, qr } = update;
-
-    if (qr) {
-      console.log("\n[AgenteBeneficios] Escaneie o QR Code abaixo com o WhatsApp:\n");
-      qrcode.generate(qr, { small: true });
-    }
-
-    if (connection === "open") {
-      console.log("[AgenteBeneficios] Conectado ao WhatsApp com sucesso.");
-      onReady(sock);
-    }
-
-    if (connection === "close") {
-      const statusCode = lastDisconnect?.error?.output?.statusCode;
-      const shouldReconnect = statusCode !== DisconnectReason.loggedOut;
-      console.log(`[AgenteBeneficios] Conexão encerrada (código ${statusCode}). Reconectar? ${shouldReconnect}`);
-      if (shouldReconnect) {
-        connectToWhatsApp(onReady);
-      } else {
-        console.log("[AgenteBeneficios] Sessão encerrada (logout). Apague node/.auth_session para gerar um novo QR Code.");
-      }
-    }
-  });
-
-  return sock;
+function disconnectStatusCode(lastDisconnect) {
+  const error = lastDisconnect?.error;
+  return error?.output?.statusCode
+    ?? error?.data?.statusCode
+    ?? error?.statusCode
+    ?? null;
 }
 
-module.exports = { connectToWhatsApp };
+function disconnectReasonName(statusCode) {
+  return DisconnectReason[statusCode] || "unknown";
+}
+
+function promiseWithTimeout(promise, timeoutMs, label) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label} após ${timeoutMs}ms.`)), timeoutMs);
+    timer.unref?.();
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
+class WhatsAppConnectionManager {
+  constructor(options = {}) {
+    this.makeSocket = options.makeSocket || makeWASocket;
+    this.loadAuth = options.loadAuth || useMultiFileAuthState;
+    this.fetchVersion = options.fetchVersion || fetchLatestBaileysVersion;
+    this.removeAuth = options.removeAuth
+      || (() => fs.promises.rm(AUTH_DIR, { recursive: true, force: true }));
+    this.logger = options.logger || operationalLogger;
+    this.initialDelayMs = (options.initialDelaySeconds
+      || config.get("whatsapp.reconnect_initial_delay_seconds")) * 1000;
+    this.maxDelayMs = (options.maxDelaySeconds
+      || config.get("whatsapp.reconnect_max_delay_seconds")) * 1000;
+    this.backoffFactor = options.backoffFactor
+      || config.get("whatsapp.reconnect_backoff_factor");
+    this.connectTimeoutMs = (options.connectTimeoutSeconds
+      || config.get("whatsapp.connect_timeout_seconds")) * 1000;
+    this.heartbeatTimeoutMs = (options.heartbeatTimeoutSeconds
+      || config.get("whatsapp.heartbeat_timeout_seconds", 10)) * 1000;
+    this.heartbeatFailureThreshold = options.heartbeatFailureThreshold
+      || config.get("whatsapp.heartbeat_failure_threshold", 2);
+    this.socket = null;
+    this.socketCleanup = null;
+    this.onSocket = null;
+    this.status = "idle";
+    this.generation = 0;
+    this.reconnectAttempts = 0;
+    this.reconnectTimer = null;
+    this.connecting = null;
+    this.lastConnectionUpdateAt = null;
+    this.lastOpenAt = null;
+    this.lastDisconnect = null;
+    this.stopped = false;
+    this.listenerCounts = {};
+    this.listenerCountProvider = null;
+    this.cachedVersion = null;
+    this.heartbeatPromise = null;
+    this.lastHeartbeatAt = null;
+    this.lastHeartbeatOkAt = null;
+    this.heartbeatFailures = 0;
+  }
+
+  async start(onSocket) {
+    this.onSocket = onSocket;
+    this.stopped = false;
+    await this._connect();
+    return this;
+  }
+
+  async _connect() {
+    if (this.stopped || this.connecting) return this.connecting;
+    if (this.reconnectTimer) {
+      clearTimeout(this.reconnectTimer);
+      this.reconnectTimer = null;
+    }
+    this.status = "connecting";
+    this.lastConnectionUpdateAt = Date.now();
+    this.connecting = this._createSocket()
+      .catch((error) => {
+        this.status = "disconnected";
+        this.logger.error("whatsapp_connect_failed", {
+          attempt: this.reconnectAttempts + 1,
+          error,
+        });
+        this._scheduleReconnect("connect_failed");
+      })
+      .finally(() => {
+        this.connecting = null;
+      });
+    return this.connecting;
+  }
+
+  async _createSocket() {
+    const { state, saveCreds } = await this.loadAuth(AUTH_DIR);
+    if (!this.cachedVersion) {
+      try {
+        const versionResult = await this.fetchVersion();
+        this.cachedVersion = versionResult?.version || null;
+      } catch (error) {
+        this.logger.warn("whatsapp_version_lookup_failed", { error });
+      }
+    }
+
+    const socketOptions = {
+      auth: state,
+      logger: pino({ level: "silent" }),
+      printQRInTerminal: false,
+      connectTimeoutMs: this.connectTimeoutMs,
+      syncFullHistory: config.get("whatsapp.sync_full_history", true) === true,
+    };
+    if (this.cachedVersion) socketOptions.version = this.cachedVersion;
+
+    const sock = this.makeSocket(socketOptions);
+    const generation = ++this.generation;
+    this._disposeCurrentSocket(false);
+    this.socket = sock;
+
+    const credentialsHandler = () => Promise.resolve(saveCreds()).catch((error) => {
+      this.logger.error("whatsapp_credentials_save_failed", { generation, error });
+    });
+    const connectionHandler = (update) => {
+      Promise.resolve(this._handleConnectionUpdate(sock, generation, update)).catch((error) => {
+        this.logger.error("whatsapp_connection_handler_failed", { generation, error });
+        this.requestReconnect("connection_handler_failed");
+      });
+    };
+    sock.ev.on("creds.update", credentialsHandler);
+    sock.ev.on("connection.update", connectionHandler);
+
+    let registration = null;
+    try {
+      registration = this.onSocket?.(sock, generation) || null;
+    } catch (error) {
+      sock.ev.off("creds.update", credentialsHandler);
+      sock.ev.off("connection.update", connectionHandler);
+      try {
+        sock.end?.(error);
+        sock.ev.removeAllListeners?.();
+      } catch {
+        // A falha original de registro é a informação relevante.
+      }
+      if (this.socket === sock) this.socket = null;
+      throw error;
+    }
+    const applicationCleanup = typeof registration === "function"
+      ? registration
+      : registration?.cleanup;
+    this.listenerCounts = registration?.listenerCounts || {};
+    this.listenerCountProvider = registration?.getListenerCounts || null;
+    this.socketCleanup = () => {
+      applicationCleanup?.();
+      sock.ev.off("creds.update", credentialsHandler);
+      sock.ev.off("connection.update", connectionHandler);
+    };
+
+    this.logger.info("whatsapp_socket_created", {
+      generation,
+      reconnectAttempt: this.reconnectAttempts,
+      listenerCounts: this.listenerCounts,
+    });
+  }
+
+  async _handleConnectionUpdate(sock, generation, update) {
+    if (generation !== this.generation || sock !== this.socket) return;
+    const { connection, lastDisconnect, qr } = update;
+    this.lastConnectionUpdateAt = Date.now();
+    this.logger.info("whatsapp_connection_update", {
+      generation,
+      connection: connection || null,
+      hasQr: Boolean(qr),
+      statusCode: disconnectStatusCode(lastDisconnect),
+    });
+
+    if (qr) {
+      this.status = "qr";
+      console.log("\n[WhatsApp] QR Code gerado. Abra Aparelhos conectados:");
+      qrcode.generate(qr, { small: true });
+      console.log(`[WhatsApp] Sessão será salva em: ${AUTH_DIR}`);
+    }
+
+    if (connection === "connecting") this.status = "connecting";
+    if (connection === "open") {
+      this.status = "open";
+      this.lastOpenAt = Date.now();
+      this.lastHeartbeatOkAt = this.lastOpenAt;
+      this.heartbeatFailures = 0;
+      this.reconnectAttempts = 0;
+      this.lastDisconnect = null;
+      this.logger.info("whatsapp_open", { generation });
+      return;
+    }
+
+    if (connection !== "close") return;
+    const statusCode = disconnectStatusCode(lastDisconnect);
+    const reason = disconnectReasonName(statusCode);
+    this.status = "closed";
+    this.lastDisconnect = { statusCode, reason, at: Date.now() };
+    this.logger.warn("whatsapp_closed", {
+      generation,
+      statusCode,
+      reason,
+      error: lastDisconnect?.error,
+    });
+
+    this._disposeCurrentSocket(false);
+    if (statusCode === DisconnectReason.loggedOut || statusCode === 401) {
+      try {
+        await this.removeAuth();
+        this.logger.warn("whatsapp_auth_removed", { reason });
+      } catch (error) {
+        this.logger.error("whatsapp_auth_remove_failed", { error });
+      }
+    }
+    this._scheduleReconnect(reason);
+  }
+
+  _scheduleReconnect(reason) {
+    if (this.stopped || this.reconnectTimer) return;
+    const delay = Math.min(
+      this.initialDelayMs * (this.backoffFactor ** this.reconnectAttempts),
+      this.maxDelayMs
+    );
+    this.reconnectAttempts += 1;
+    this.status = "reconnecting";
+    this.logger.warn("whatsapp_reconnect_scheduled", {
+      reason,
+      attempt: this.reconnectAttempts,
+      delayMs: delay,
+    });
+    this.reconnectTimer = setTimeout(() => {
+      this.reconnectTimer = null;
+      this._connect();
+    }, delay);
+  }
+
+  requestReconnect(reason = "health_recovery") {
+    if (this.stopped || this.status === "reconnecting" || this.connecting) return false;
+    this.logger.warn("whatsapp_reconnect_requested", { reason, status: this.status });
+    const oldSocket = this.socket;
+    this._disposeCurrentSocket(false);
+    try {
+      oldSocket?.end?.(new Error(`Reconexão solicitada: ${reason}`));
+    } catch (error) {
+      this.logger.warn("whatsapp_socket_end_failed", { reason, error });
+    }
+    this._scheduleReconnect(reason);
+    return true;
+  }
+
+  probeLiveness() {
+    if (this.status !== "open" || !this.socket) {
+      return Promise.resolve({ ok: false, skipped: true, reason: "socket_not_open" });
+    }
+    if (this.heartbeatPromise) return this.heartbeatPromise;
+
+    const sock = this.socket;
+    const generation = this.generation;
+    this.lastHeartbeatAt = Date.now();
+    this.heartbeatPromise = (async () => {
+      try {
+        if (typeof sock.query !== "function") {
+          return { ok: true, skipped: true, reason: "query_not_supported" };
+        }
+        await promiseWithTimeout(
+          sock.query({
+            tag: "iq",
+            attrs: { to: "s.whatsapp.net", type: "get", xmlns: "w:p" },
+            content: [{ tag: "ping", attrs: {} }],
+          }),
+          this.heartbeatTimeoutMs,
+          "Timeout do heartbeat do WhatsApp"
+        );
+        if (sock !== this.socket || generation !== this.generation) {
+          return { ok: false, skipped: true, reason: "socket_replaced" };
+        }
+        this.lastHeartbeatOkAt = Date.now();
+        this.heartbeatFailures = 0;
+        this.logger.info("whatsapp_heartbeat_ok", { generation });
+        return { ok: true };
+      } catch (error) {
+        if (sock !== this.socket || generation !== this.generation) {
+          return { ok: false, skipped: true, reason: "socket_replaced" };
+        }
+        this.heartbeatFailures += 1;
+        this.logger.warn("whatsapp_heartbeat_failed", {
+          generation,
+          failures: this.heartbeatFailures,
+          threshold: this.heartbeatFailureThreshold,
+          error,
+        });
+        let reconnectRequested = false;
+        if (this.heartbeatFailures >= this.heartbeatFailureThreshold) {
+          reconnectRequested = this.requestReconnect("heartbeat_failed");
+        }
+        return { ok: false, reconnectRequested, error };
+      }
+    })().finally(() => {
+      this.heartbeatPromise = null;
+    });
+    return this.heartbeatPromise;
+  }
+
+  _disposeCurrentSocket(endSocket) {
+    if (!this.socket) return;
+    const oldSocket = this.socket;
+    try {
+      this.socketCleanup?.();
+      if (endSocket) oldSocket.end?.(new Error("Socket substituído"));
+      oldSocket.ev.removeAllListeners?.();
+    } catch (error) {
+      this.logger.warn("whatsapp_socket_cleanup_failed", { error });
+    }
+    this.socketCleanup = null;
+    this.socket = null;
+    this.listenerCounts = {};
+    this.listenerCountProvider = null;
+  }
+
+  getSocket() {
+    return this.socket;
+  }
+
+  getStats() {
+    const listenerCounts = this.listenerCountProvider?.() || this.listenerCounts;
+    return {
+      status: this.status,
+      generation: this.generation,
+      reconnectAttempts: this.reconnectAttempts,
+      reconnectScheduled: Boolean(this.reconnectTimer),
+      timerCount: this.reconnectTimer ? 1 : 0,
+      connecting: Boolean(this.connecting),
+      listenerCounts,
+      lastConnectionUpdateAt: this.lastConnectionUpdateAt,
+      lastOpenAt: this.lastOpenAt,
+      lastDisconnect: this.lastDisconnect,
+      lastHeartbeatAt: this.lastHeartbeatAt,
+      lastHeartbeatOkAt: this.lastHeartbeatOkAt,
+      heartbeatFailures: this.heartbeatFailures,
+    };
+  }
+
+  stop() {
+    this.stopped = true;
+    if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
+    this.reconnectTimer = null;
+    this._disposeCurrentSocket(true);
+    this.heartbeatPromise = null;
+    this.status = "stopped";
+  }
+}
+
+async function connectToWhatsApp(onSocket, options = {}) {
+  const manager = new WhatsAppConnectionManager(options);
+  await manager.start(onSocket);
+  return manager;
+}
+
+module.exports = {
+  AUTH_DIR,
+  WhatsAppConnectionManager,
+  connectToWhatsApp,
+  disconnectReasonName,
+  disconnectStatusCode,
+};

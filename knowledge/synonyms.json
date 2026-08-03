@@ -57,6 +57,21 @@
     "perdi cartao", "perdi minha carteirinha", "perdi carteirinha",
     "carteirinha perdida", "extraviei carteirinha", "extraviei minha carteirinha"
   ],
+  "cartao_bloqueado": [
+    "cartao bloqueado", "cartão bloqueado", "foi bloqueado", "esta bloqueado",
+    "está bloqueado", "erro de leitura", "erro leitura", "cartao nao funciona",
+    "cartão não funciona", "falha no cartao", "falha no cartão", "desbloquear cartao",
+    "desbloquear cartão"
+  ],
+  "consultar_rede_credenciada": [
+    "rede credenciada", "medicos credenciados", "médicos credenciados",
+    "medicos atendem", "médicos atendem", "hospitais credenciados",
+    "clinicas credenciadas", "clínicas credenciadas"
+  ],
+  "duvida_coparticipacao": [
+    "coparticipacao", "coparticipação", "copartipacao", "copartipaçao",
+    "coparticipaçao"
+  ],
   "saldo_nao_creditado": [
     "nao caiu", "não caiu", "nao entrou", "não entrou", "nao recebeu credito",
     "não recebeu crédito", "cade meu vale", "cadê meu vale", "saldo sumiu",

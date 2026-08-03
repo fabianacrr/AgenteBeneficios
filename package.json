@@ -1,0 +1,20 @@
+{
+  "name": "agente-beneficios",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "web": "node node/server.js",
+    "bot": "node node/bot.js",
+    "bot:pm2:start": "pm2 start ecosystem.config.cjs --only agente-beneficios",
+    "bot:pm2:restart": "pm2 restart agente-beneficios --update-env",
+    "bot:pm2:stop": "pm2 stop agente-beneficios",
+    "bot:pm2:status": "pm2 describe agente-beneficios",
+    "bot:pm2:logs": "pm2 logs agente-beneficios",
+    "bot:pm2:save": "pm2 save",
+    "diagnose": "node node/scripts/preflight.js",
+    "test": ".venv/bin/python -m pytest -q && npm --prefix node test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

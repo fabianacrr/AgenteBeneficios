@@ -1,9 +1,9 @@
 {
   "total_cases": 38,
-  "correct": 38,
-  "incorrect": 0,
-  "accuracy_percent": 100.0,
-  "avg_response_ms": 267.74,
+  "correct": 35,
+  "incorrect": 3,
+  "accuracy_percent": 92.11,
+  "avg_response_ms": 98.97,
   "coverage_by_group": {
     "VA": {
       "total": 14,
@@ -27,13 +27,13 @@
     },
     "SV": {
       "total": 2,
-      "correct": 2,
-      "accuracy_percent": 100.0
+      "correct": 1,
+      "accuracy_percent": 50.0
     },
     "RH": {
       "total": 3,
-      "correct": 3,
-      "accuracy_percent": 100.0
+      "correct": 1,
+      "accuracy_percent": 33.33
     },
     "REJECT": {
       "total": 5,
@@ -41,5 +41,24 @@
       "accuracy_percent": 100.0
     }
   },
-  "failures": []
+  "failures": [
+    {
+      "query": "Como funciona o seguro de vida?",
+      "expected": "SV001",
+      "got": "SV003",
+      "confidence": 0.4948
+    },
+    {
+      "query": "Como atualizo meu endereço?",
+      "expected": "RH001",
+      "got": "NONE",
+      "confidence": 0.2499
+    },
+    {
+      "query": "Mudei de endereço, como atualizo no sistema?",
+      "expected": "RH001",
+      "got": "NONE",
+      "confidence": 0.2545
+    }
+  ]
 }

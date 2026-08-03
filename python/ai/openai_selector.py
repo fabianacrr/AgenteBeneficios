@@ -1,7 +1,7 @@
 """Seleção restrita de um candidato oficial por meio da OpenAI.
 
 O modelo nunca produz a resposta ao usuário. A saída aceita pelo sistema é
-somente um dos códigos enviados no Top 5 ou ``MATCH_REJEITADO``.
+somente um dos códigos enviados pela busca global ou ``MATCH_REJEITADO``.
 """
 from __future__ import annotations
 
@@ -16,11 +16,24 @@ from python.utils.config_loader import get_config
 
 MATCH_REJEITADO = "MATCH_REJEITADO"
 
-SYSTEM_PROMPT = """Você é um classificador de intenções.
-Sua única função é escolher qual dos candidatos retornados pelo mecanismo
-vetorial representa melhor a dúvida do usuário.
+SYSTEM_PROMPT = """Você é um reranker e classificador de intenções.
+Sua única função é ler a dúvida completa e escolher qual candidato retornado
+pelo mecanismo vetorial atende melhor ao significado real da pergunta.
 Nunca invente informações. Nunca utilize conhecimento externo. Nunca escreva
 uma resposta própria. Escolha apenas um candidato fornecido.
+Considere pergunta, resposta oficial, categoria, palavras-chave e código de
+cada candidato. Não escolha por uma palavra isolada: avalie o contexto total.
+Quando CONVERSATION_CONTEXT estiver presente, a pergunta atual é uma
+continuação confirmada. Use somente esse último turno oficial para resolver
+referências curtas como "e se", "e para dependente?" ou "nesse caso".
+O contexto anterior ajuda a interpretar a pergunta, mas a escolha final ainda
+deve ser exclusivamente um dos candidatos fornecidos.
+Priorize o candidato que explica a causa específica relatada, e não um texto
+genérico que apenas repete um sintoma como "desconto" ou "erro".
+Quando houver atendimento médico, consulta, exame, internação, emergência ou
+pronto-socorro seguido de cobrança/desconto, diferencie coparticipação por uso,
+mensalidade do plano e desconto desconhecido no holerite. Escolha o candidato
+cuja resposta descreve a mesma relação causal e temporal da dúvida.
 Caso nenhum candidato seja adequado, escolha MATCH_REJEITADO."""
 
 
@@ -60,7 +73,12 @@ class OpenAICandidateSelector:
     def available(self) -> bool:
         return bool(self.enabled and self.api_key and self.client is not None)
 
-    def select(self, user_query: str, candidates: list[RankedCandidate]) -> SelectionResult:
+    def select(
+        self,
+        user_query: str,
+        candidates: list[RankedCandidate],
+        conversation_context: dict[str, Any] | None = None,
+    ) -> SelectionResult:
         if not self.available or not candidates:
             return SelectionResult(selected_code=None)
 
@@ -70,14 +88,23 @@ class OpenAICandidateSelector:
             {
                 "code": candidate.code,
                 "question": candidate.question,
+                "answer": candidate.answer,
                 "category": candidate.category,
+                "intent_id": candidate.intent_id,
+                "keywords": candidate.keywords,
+                "vector_score": round(
+                    float(candidate.details.get("semantic_score", 0.0)), 6
+                ),
             }
             for candidate in candidates
         ]
-        payload = json.dumps(
-            {"user_question": user_query, "candidates": candidate_payload},
-            ensure_ascii=False,
-        )
+        request_payload: dict[str, Any] = {
+            "user_question": user_query,
+            "candidates": candidate_payload,
+        }
+        if conversation_context:
+            request_payload["conversation_context"] = conversation_context
+        payload = json.dumps(request_payload, ensure_ascii=False)
 
         try:
             response = self.client.chat.completions.create(

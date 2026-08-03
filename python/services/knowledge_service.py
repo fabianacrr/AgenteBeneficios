@@ -35,6 +35,7 @@ class KnowledgeService:
         self._by_category: dict[str, set[str]] = defaultdict(set)
         self._by_intent: dict[str, set[str]] = defaultdict(set)
         self._item_concepts: dict[str, set[str]] = {}
+        self._by_exact_question: dict[str, str] = {}
 
         self.load()
 
@@ -46,6 +47,7 @@ class KnowledgeService:
         self._by_category.clear()
         self._by_intent.clear()
         self._item_concepts.clear()
+        self._by_exact_question.clear()
 
         for row in raw.get("items", []):
             item = KnowledgeQuestion(
@@ -55,12 +57,14 @@ class KnowledgeService:
                 category=row["category"],
                 keywords=row.get("keywords", []),
                 intent_id=row.get("intent_id"),
+                intent_inferred=bool(row.get("intent_inferred", False)),
                 row_number=row.get("row_number"),
             )
             self.items[item.code] = item
             self._index_item(item)
 
     def _index_item(self, item: KnowledgeQuestion) -> None:
+        self._by_exact_question[basic_clean(item.question)] = item.code
         for kw in item.keywords:
             self._by_keyword[basic_clean(kw)].add(item.code)
         for tok in basic_clean(item.question).split(" "):
@@ -102,6 +106,10 @@ class KnowledgeService:
 
     def get(self, code: str) -> KnowledgeQuestion | None:
         return self.items.get(code)
+
+    def exact_match(self, normalized_question: str) -> KnowledgeQuestion | None:
+        code = self._by_exact_question.get(basic_clean(normalized_question))
+        return self.items.get(code) if code else None
 
     def all_items(self) -> list[KnowledgeQuestion]:
         return list(self.items.values())

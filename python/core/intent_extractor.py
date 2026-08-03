@@ -58,17 +58,18 @@ class IntentExtractor:
         for intent, trigger_tokens_list in self._precomputed:
             concept_tags = set(intent.get("concept_tags", []))
             concept_overlap = len(concept_tags & query_concepts)
+            strong_concept_match = intent.get("intent_id") in query_concepts
 
             best_phrase_score = 0.0
             for trigger_tokens in trigger_tokens_list:
                 sim = jaccard_similarity(query_tokens, trigger_tokens)
                 best_phrase_score = max(best_phrase_score, sim)
 
-            if best_phrase_score < self._MIN_PHRASE_SIMILARITY:
+            if best_phrase_score < self._MIN_PHRASE_SIMILARITY and not strong_concept_match:
                 continue
 
             # score combinado: similaridade textual + bônus por conceito canônico
-            raw_score = best_phrase_score + (0.25 * concept_overlap)
+            raw_score = best_phrase_score + (0.25 * concept_overlap) + (0.25 if strong_concept_match else 0.0)
             if raw_score <= 0:
                 continue
             if best is None or raw_score > best_raw_score:

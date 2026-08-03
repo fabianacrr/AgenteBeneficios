@@ -1,11 +1,37 @@
 {
-  "total_rows": 17,
-  "valid_rows": 17,
-  "total_issues": 0,
+  "total_rows": 54,
+  "valid_rows": 54,
+  "total_issues": 4,
   "errors": 0,
-  "warnings": 0,
-  "issues": [],
-  "generated_at": "2026-07-14T13:59:00.816411+00:00",
-  "items_written_to_base": 17,
-  "vector_backend_used": "chromadb"
+  "warnings": 4,
+  "issues": [
+    {
+      "severity": "warning",
+      "rule": "palavra_chave_duplicada",
+      "row": 30,
+      "message": "Palavras-chave duplicadas na mesma linha: ['tirar']."
+    },
+    {
+      "severity": "warning",
+      "rule": "resposta_conflitante",
+      "row": null,
+      "message": "A mesma resposta aparece em 3 códigos diferentes (linhas 5, 43, 44). Verifique possível copy/paste indevido."
+    },
+    {
+      "severity": "warning",
+      "rule": "resposta_conflitante",
+      "row": null,
+      "message": "A mesma resposta aparece em 3 códigos diferentes (linhas 7, 17, 48). Verifique possível copy/paste indevido."
+    },
+    {
+      "severity": "warning",
+      "rule": "pergunta_muito_parecida",
+      "row": 29,
+      "message": "Pergunta muito parecida (similaridade 0.88) com a linha 9."
+    }
+  ],
+  "generated_at": "2026-07-22T13:16:22.147160+00:00",
+  "items_written_to_base": 54,
+  "vector_backend_used": "chromadb_openai",
+  "inferred_intent_ids": 0
 }

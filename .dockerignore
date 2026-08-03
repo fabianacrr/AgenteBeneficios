@@ -1,0 +1,11 @@
+.git
+.venv
+node/node_modules
+node/auth_info_baileys
+.env
+logs
+data/conversations
+data/chroma_store
+__pycache__
+.pytest_cache
+

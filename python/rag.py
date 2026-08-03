@@ -19,7 +19,7 @@ from python.services.vector_service import VectorService  # noqa: E402
 from python.services.knowledge_service import KnowledgeService  # noqa: E402
 
 
-def semantic_search(query: str, top_k: int = 5):
+def semantic_search(query: str, top_k: int = 8):
     vector_service = VectorService()
     knowledge = KnowledgeService()
     scores = vector_service.semantic_scores(query)

@@ -46,6 +46,25 @@ def test_no_regression_against_baseline():
     baseline = json.loads(BASELINE_PATH.read_text(encoding="utf-8"))
     baseline_passing = set(baseline["passing_queries"])
 
+    # Um baseline não pode exigir que o motor devolva códigos removidos da
+    # base oficial: isso incentivaria a fabricação de respostas. Mantemos os
+    # casos no benchmark, mas a trava de regressão cobre somente documentos
+    # que existem na versão atual da planilha sincronizada.
+    cfg = get_config()
+    from python.utils.file_utils import read_json
+    benchmark_cases = read_json(
+        cfg.path("paths.benchmark_dir") / "benchmark_questions.json",
+        {"cases": []},
+    )["cases"]
+    expected_by_query = {case["query"]: case["expected_code"] for case in benchmark_cases}
+    base = read_json(cfg.path("paths.base_conhecimento_file"), {"items": []})
+    available_codes = {item["code"] for item in base["items"]}
+    baseline_passing = {
+        query for query in baseline_passing
+        if expected_by_query.get(query) in available_codes
+        or expected_by_query.get(query) in {"REJECT", "FALLBACK"}
+    }
+
     report = run_benchmark(verbose=False)
     current_passing = _current_pass_set(report)
 

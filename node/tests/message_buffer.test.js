@@ -27,7 +27,7 @@ async function testJoinsConsecutiveMessages() {
     const buffer = new MessageBuffer(async (userId, joinedText) => {
       assert(userId === "user_1", "userId deve ser preservado no flush");
       assert(
-        joinedText === "Oi. Meu ticket. Não caiu. Esse mês",
+        joinedText === "Oi\nMeu ticket\nNão caiu\nEsse mês",
         `mensagens devem ser unidas na ordem correta (obtido: "${joinedText}")`
       );
       resolve();
@@ -44,7 +44,7 @@ async function testJoinsConsecutiveMessages() {
 async function testMaxMessagesForcesFlush() {
   return new Promise((resolve) => {
     const buffer = new MessageBuffer(async (userId, joinedText) => {
-      assert(joinedText.split(".").length >= 3, "deve fazer flush ao atingir o máximo de mensagens do buffer");
+      assert(joinedText.split("\n").length >= 3, "deve fazer flush ao atingir o máximo de mensagens do buffer");
       resolve();
     });
     buffer.waitMs = 5000; // não deve ser necessário esperar
@@ -55,9 +55,40 @@ async function testMaxMessagesForcesFlush() {
   });
 }
 
+async function testTakesMessagesThatArriveDuringProcessing() {
+  const processed = [];
+  let releaseFirst;
+  const firstStarted = new Promise((resolve) => {
+    releaseFirst = resolve;
+  });
+  const buffer = new MessageBuffer(async (_userId, joinedText) => {
+    processed.push(joinedText);
+    await firstStarted;
+    const lateText = buffer.takePending("user_late");
+    if (lateText) processed.push(lateText);
+  });
+  buffer.waitMs = 10;
+  buffer.push("user_late", "Não é sobre mudança de plano");
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  buffer.push("user_late", "Minha unidade não é afetada");
+  releaseFirst();
+  await new Promise((resolve) => setTimeout(resolve, 20));
+
+  assert(
+    processed.join("\n").includes("Minha unidade não é afetada"),
+    "mensagem recebida durante o processamento deve ser recolhida antes do envio"
+  );
+  assert(
+    buffer.getStats().pendingBuffers === 0,
+    "buffer tardio recolhido não deve disparar uma segunda rodada"
+  );
+  buffer.stop();
+}
+
 async function main() {
   await testJoinsConsecutiveMessages();
   await testMaxMessagesForcesFlush();
+  await testTakesMessagesThatArriveDuringProcessing();
   console.log("\nTestes de message_buffer concluídos.");
 }
 

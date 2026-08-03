@@ -36,7 +36,11 @@ class FakeClient:
 def make_selector(monkeypatch, selected_code: str = "VA002", error: Exception | None = None):
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     client = FakeClient(selected_code, error)
-    return OpenAICandidateSelector(client=client), client
+    selector = OpenAICandidateSelector(client=client)
+    # O seletor mantém a chave simulada internamente. As demais camadas ficam
+    # offline neste teste e nunca tentam acessar a rede.
+    monkeypatch.setenv("OPENAI_API_KEY", "")
+    return selector, client
 
 
 def make_cache(tmp_path, name: str = "cache.sqlite3") -> DecisionCache:
@@ -56,7 +60,7 @@ def test_match_exato_does_not_call_openai(monkeypatch, tmp_path):
     assert client.completions.calls == []
 
 
-def test_match_aproximado_with_openai_on_uses_only_top_five(monkeypatch, tmp_path):
+def test_match_aproximado_with_openai_on_uses_only_global_top_eight(monkeypatch, tmp_path):
     selector, client = make_selector(monkeypatch, "VA002")
     engine = BenefitsEngine(openai_selector=selector, decision_cache=make_cache(tmp_path))
 
@@ -67,14 +71,14 @@ def test_match_aproximado_with_openai_on_uses_only_top_five(monkeypatch, tmp_pat
     assert response.openai_used is True
     assert response.top_candidate.code == "VA002"
     assert response.text == engine.knowledge_service.get("VA002").answer
-    assert len(response.ranked_candidates) <= 5
+    assert len(response.ranked_candidates) <= 8
     sent = json.loads(client.completions.calls[0]["messages"][1]["content"])
-    assert len(sent["candidates"]) <= 5
-    assert all("answer" not in candidate for candidate in sent["candidates"])
+    assert len(sent["candidates"]) <= 8
+    assert all("answer" in candidate for candidate in sent["candidates"])
 
 
 def test_match_rejeitado_by_openai_never_returns_candidate_answer(monkeypatch, tmp_path):
-    selector, _ = make_selector(monkeypatch, MATCH_REJEITADO)
+    selector, client = make_selector(monkeypatch, MATCH_REJEITADO)
     engine = BenefitsEngine(openai_selector=selector, decision_cache=make_cache(tmp_path))
 
     response = engine.process("reject-user", "Quero informação sobre meu benefício")
@@ -83,6 +87,75 @@ def test_match_rejeitado_by_openai_never_returns_candidate_answer(monkeypatch, t
     assert response.matched is False
     assert response.fallback is True
     assert response.top_candidate is None
+    assert response.decision_source == "openai"
+    assert len(client.completions.calls) == 1
+
+
+def test_confirmed_followup_sends_last_official_turn_to_reranker(
+    monkeypatch,
+    tmp_path,
+):
+    selector, client = make_selector(monkeypatch, "VA001")
+    engine = BenefitsEngine(
+        openai_selector=selector,
+        decision_cache=make_cache(tmp_path),
+    )
+    context = engine.get_context("followup-openai-user")
+    item = engine.knowledge_service.get("VA001")
+    context.last_category = item.category
+    context.last_intent_id = item.intent_id
+    context.last_candidate_code = item.code
+    context.last_user_question = item.question
+    context.last_resolved_at = engine._now()
+    context.history.append({
+        "question": item.question,
+        "official_answer": item.answer,
+        "candidate_code": item.code,
+        "category": item.category,
+        "intent_id": item.intent_id,
+        "matched": True,
+    })
+
+    monkeypatch.setattr(
+        engine.vector_service,
+        "semantic_scores",
+        lambda _query: {"VA001": 0.42, "VT001": 0.31},
+    )
+
+    response = engine.process(
+        "followup-openai-user",
+        "E se cair no sábado?",
+    )
+
+    assert response.matched is True
+    assert response.top_candidate.code == "VA001"
+    assert response.decision_source == "openai"
+    assert response.domain_valid is True
+    sent = json.loads(client.completions.calls[0]["messages"][1]["content"])
+    assert sent["conversation_context"] == {
+        "previous_user_question": item.question,
+        "previous_official_answer": item.answer,
+        "previous_candidate_code": item.code,
+        "previous_category": item.category,
+        "previous_intent_id": item.intent_id,
+    }
+
+
+def test_extremely_high_confidence_skips_reranker(monkeypatch, tmp_path):
+    selector, client = make_selector(monkeypatch, "VA002")
+    engine = BenefitsEngine(
+        openai_selector=selector,
+        decision_cache=make_cache(tmp_path),
+    )
+    monkeypatch.setattr(engine.confidence_engine, "compute", lambda *_args: 0.95)
+    engine.openai_ambiguity_margin = 0.0
+
+    response = engine.process("high-confidence-user", "Meu VA não caiu")
+
+    assert response.matched is True
+    assert response.decision_source == "rag_high_confidence"
+    assert response.reranker_used is False
+    assert client.completions.calls == []
 
 
 def test_openai_off_uses_rag_without_api_call(monkeypatch, tmp_path):

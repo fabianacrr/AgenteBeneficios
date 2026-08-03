@@ -10,6 +10,8 @@ class RankedCandidate:
     category: str
     score: float
     match_type: str  # exact | synonym | intent | semantic | category | context | keyword
+    keywords: list[str] = field(default_factory=list)
+    intent_id: str | None = None
     details: dict = field(default_factory=dict)
 
 
@@ -29,4 +31,17 @@ class EngineResponse:
     decision_status: str = "MATCH_REJEITADO"
     decision_source: str = "rag"
     openai_used: bool = False
+    reranker_used: bool = False
+    humanization_used: bool = False
+    humanization_reason: str = "not_requested"
+    humanization_cache_hit: bool = False
     cache_hit: bool = False
+    suppress_response: bool = False
+    routing_category: str | None = None
+    category_scores: dict[str, float] = field(default_factory=dict)
+    correlation_id: str | None = None
+    semantic_cache_hit: bool = False
+    shadow_selected_code: str | None = None
+    shadow_agreement: bool | None = None
+    shadow_reason: str | None = None
+    metrics: dict[str, float | bool] = field(default_factory=dict)

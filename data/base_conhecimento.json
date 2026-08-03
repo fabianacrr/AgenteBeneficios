@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-07-14T13:59:00.816411+00:00",
+  "generated_at": "2026-07-22T13:16:22.147160+00:00",
   "source_spreadsheet": "planilha_beneficios.xlsx",
-  "total_items": 17,
+  "total_items": 54,
   "items": [
     {
       "code": "VA001",
@@ -16,6 +16,7 @@
         "quando cai"
       ],
       "intent_id": "consultar_data_pagamento",
+      "intent_inferred": false,
       "row_number": 2
     },
     {
@@ -31,6 +32,7 @@
         "valor errado"
       ],
       "intent_id": "saldo_nao_creditado",
+      "intent_inferred": false,
       "row_number": 3
     },
     {
@@ -46,6 +48,7 @@
         "segunda via"
       ],
       "intent_id": "cartao_extraviado",
+      "intent_inferred": false,
       "row_number": 4
     },
     {
@@ -60,12 +63,13 @@
         "valor errado"
       ],
       "intent_id": "saldo_divergente",
+      "intent_inferred": false,
       "row_number": 5
     },
     {
       "code": "VT001",
       "question": "Como funciona o Vale Transporte?",
-      "answer": "O Vale Transporte é creditado no cartão até o 5º dia útil do mês, com base no cadastro de trajeto informado por você no sistema de RH.",
+      "answer": "O Vale-Transporte é um benefício legal que cobre os custos de deslocamento entre a residência e o local de trabalho, utilizando transporte público. O colaborador informa o trajeto e a empresa realiza a recarga do valor necessário, com desconto em folha limitado a 6% do salário bruto.",
       "category": "vale_transporte",
       "keywords": [
         "vale transporte",
@@ -73,13 +77,14 @@
         "credito",
         "funcionamento"
       ],
-      "intent_id": null,
+      "intent_id": "vt_funcionamento_regras",
+      "intent_inferred": false,
       "row_number": 6
     },
     {
       "code": "VT002",
       "question": "Meu Vale Transporte veio com valor errado",
-      "answer": "Caso o valor do Vale Transporte esteja incorreto, verifique se seu cadastro de trajeto está atualizado. Se estiver correto e o valor ainda divergir, abra um chamado com a Equipe de Benefícios.",
+      "answer": "Verifique se o cadastro do seu cartão está correto junto a equipe de benefícios. Confira também se há pendência de documentação. Caso tudo esteja regularizado e a recarga não tenha sido realizada, escreva aqui para o setor de Benefícios informando o mês de referência e valor divergente ou se veio zerado.",
       "category": "vale_transporte",
       "keywords": [
         "vale transporte",
@@ -88,12 +93,13 @@
         "divergencia"
       ],
       "intent_id": "saldo_divergente",
+      "intent_inferred": false,
       "row_number": 7
     },
     {
       "code": "VT003",
       "question": "Como altero meu trajeto do Vale Transporte após mudança de endereço?",
-      "answer": "Após atualizar seu endereço no sistema de RH, o trajeto do Vale Transporte é recalculado automaticamente a partir do próximo ciclo de crédito. Caso não seja atualizado em até 2 ciclos, contate a Equipe de Benefícios.",
+      "answer": "Para solicitar a alteração do Vale-Transporte, informe na sua mensagem:\n• O motivo da alteração (mudança de endereço, mudança de trajeto, nova linha de ônibus, etc.);\n• O valor da nova passagem;\n• A quantidade de passagens utilizadas por dia.\nSua solicitação será encaminhada para a Equipe de Benefícios, que irá analisar as informações e conduzir as próximas etapas do atendimento. Após enviar as informações, aguarde o retorno da equipe. Evite enviar mensagens consecutivas, pois isso pode aumentar o tempo de atendimento e prejudicar a organização da fila.",
       "category": "vale_transporte",
       "keywords": [
         "vale transporte",
@@ -103,6 +109,7 @@
         "mudanca"
       ],
       "intent_id": "alterar_endereco",
+      "intent_inferred": false,
       "row_number": 8
     },
     {
@@ -119,6 +126,7 @@
         "casamento"
       ],
       "intent_id": "incluir_dependente",
+      "intent_inferred": false,
       "row_number": 9
     },
     {
@@ -133,6 +141,7 @@
         "como funciona"
       ],
       "intent_id": "duvida_coparticipacao",
+      "intent_inferred": false,
       "row_number": 10
     },
     {
@@ -147,6 +156,7 @@
         "consultar"
       ],
       "intent_id": "consultar_rede_credenciada",
+      "intent_inferred": false,
       "row_number": 11
     },
     {
@@ -160,7 +170,8 @@
         "segunda via",
         "plano saude"
       ],
-      "intent_id": null,
+      "intent_id": "plano_saude_segunda_via_carteirinha",
+      "intent_inferred": false,
       "row_number": 12
     },
     {
@@ -174,7 +185,8 @@
         "cobertura",
         "funcionamento"
       ],
-      "intent_id": null,
+      "intent_id": "odonto_cobertura_procedimentos",
+      "intent_inferred": false,
       "row_number": 13
     },
     {
@@ -191,21 +203,8 @@
         "filho"
       ],
       "intent_id": "incluir_dependente",
+      "intent_inferred": false,
       "row_number": 14
-    },
-    {
-      "code": "SV001",
-      "question": "Como funciona o Seguro de Vida oferecido pela empresa?",
-      "answer": "O Seguro de Vida em grupo cobre morte natural, morte acidental e invalidez permanente, com indenização proporcional à apólice contratada pela empresa.",
-      "category": "seguro_vida",
-      "keywords": [
-        "seguro de vida",
-        "cobertura",
-        "apolice",
-        "indenizacao"
-      ],
-      "intent_id": null,
-      "row_number": 15
     },
     {
       "code": "SV002",
@@ -218,22 +217,9 @@
         "seguro de vida",
         "formulario"
       ],
-      "intent_id": null,
-      "row_number": 16
-    },
-    {
-      "code": "RH001",
-      "question": "Como atualizo meu endereço cadastrado na empresa?",
-      "answer": "Você pode atualizar seu endereço diretamente no portal do colaborador, na seção 'Dados Cadastrais'. A alteração impacta automaticamente o cálculo do Vale Transporte.",
-      "category": "recursos_humanos",
-      "keywords": [
-        "endereco",
-        "atualizar",
-        "mudanca",
-        "portal"
-      ],
-      "intent_id": "alterar_endereco",
-      "row_number": 17
+      "intent_id": "seguro_vida_indicar_beneficiario",
+      "intent_inferred": false,
+      "row_number": 15
     },
     {
       "code": "RH002",
@@ -247,7 +233,686 @@
         "rh"
       ],
       "intent_id": null,
+      "intent_inferred": false,
+      "row_number": 16
+    },
+    {
+      "code": "VT004",
+      "question": "Não recebi a recarga do meu Vale-Transporte. O que fazer?",
+      "answer": "Verifique se o cadastro do seu cartão está correto junto a equipe de benefícios. Confira também se há pendência de documentação. Caso tudo esteja regularizado e a recarga não tenha sido realizada, escreva aqui para o setor de Benefícios informando o mês de referência e valor divergente ou se veio zerado.",
+      "category": "vale_transporte",
+      "keywords": [
+        "vale transporte nao caiu",
+        "recarga",
+        "atrasado",
+        "sem saldo",
+        "passe",
+        "ônibus",
+        "bilhete"
+      ],
+      "intent_id": "vt_nao_recebido",
+      "intent_inferred": false,
+      "row_number": 17
+    },
+    {
+      "code": "VT005",
+      "question": "Qual é o desconto do Vale-Transporte na minha folha?",
+      "answer": "O desconto do Vale-Transporte é limitado a 6% do salário bruto mensal, conforme a Lei nº 7.418/1985. Caso o valor das passagens seja inferior a 6% do salário, o desconto será apenas o valor das passagens. Verifique no seu holerite o valor exato descontado.",
+      "category": "vale_transporte",
+      "keywords": [
+        "desconto",
+        "folha",
+        "salário",
+        "porcentagem",
+        "6%",
+        "contra-cheque",
+        "holerite"
+      ],
+      "intent_id": "vt_desconto_folha",
+      "intent_inferred": false,
       "row_number": 18
+    },
+    {
+      "code": "VT006",
+      "question": "Estou em home office. Tenho direito ao Vale-Transporte?",
+      "answer": "Colaboradores em regime de trabalho remoto integral não têm direito ao Vale-Transporte, pois o benefício é destinado ao deslocamento ao local de trabalho. Em regime híbrido, o benefício pode ser proporcional aos dias presenciais, conforme política da empresa.",
+      "category": "vale_transporte",
+      "keywords": [
+        "home office",
+        "remoto",
+        "de casa",
+        "hibrido",
+        "auxilio",
+        "suspenso",
+        "direito"
+      ],
+      "intent_id": "vt_home_office",
+      "intent_inferred": false,
+      "row_number": 19
+    },
+    {
+      "code": "VT007",
+      "question": "Recebo Vale-Transporte durante as férias?",
+      "answer": "O Vale-Transporte não é pago durante o período de férias, pois o benefício tem caráter compensatório ao deslocamento para o trabalho. Portanto, no mês que inclui o período de gozo das férias, a recarga pode ser proporcional aos dias trabalhados.",
+      "category": "vale_transporte",
+      "keywords": [
+        "férias",
+        "suspenso",
+        "desconto",
+        "proporcional",
+        "recesso",
+        "descanso"
+      ],
+      "intent_id": "vt_ferias",
+      "intent_inferred": false,
+      "row_number": 20
+    },
+    {
+      "code": "VT008",
+      "question": "Preciso da segunda via do cartão de Vale-Transporte. Como solicitar?",
+      "answer": "Para solicitar a segunda via, entre em contato com o setor de Benefícios. Pode haver cobrança de taxa pela emissão do novo cartão, conforme política da operadora. O prazo de entrega costuma ser de 7 a 15 dias úteis.",
+      "category": "vale_transporte",
+      "keywords": [
+        "segunda via",
+        "perdi",
+        "roubado",
+        "extraviado",
+        "novo cartao",
+        "solicitar"
+      ],
+      "intent_id": "vt_segunda_via",
+      "intent_inferred": false,
+      "row_number": 21
+    },
+    {
+      "code": "VT009",
+      "question": "Posso usar o Vale-Transporte para fins pessoais?",
+      "answer": "O Vale-Transporte é um benefício destinado exclusivamente ao deslocamento residência-trabalho e trabalho-residência. O uso para fins pessoais é vedado por lei e pode resultar em penalidades. O benefício não pode ser convertido em dinheiro.",
+      "category": "vale_transporte",
+      "keywords": [
+        "fins pessoais",
+        "fim de semana",
+        "passear",
+        "regras",
+        "uso indevido"
+      ],
+      "intent_id": "vt_uso_pessoal",
+      "intent_inferred": false,
+      "row_number": 22
+    },
+    {
+      "code": "VT010",
+      "question": "Uso mais de um meio de transporte. Como funciona?",
+      "answer": "Sim, é possível cadastrar múltiplas conduções no trajeto, desde que sejam transporte público regularmente tarifado. Informe todas as linhas e valores ao RH para que o cálculo do benefício contemple o trajeto completo.",
+      "category": "vale_transporte",
+      "keywords": [
+        "mais de um",
+        "integração",
+        "metrô e ônibus",
+        "trajetos",
+        "duas conduções"
+      ],
+      "intent_id": "vt_multiplos_transportes",
+      "intent_inferred": false,
+      "row_number": 23
+    },
+    {
+      "code": "VT011",
+      "question": "Em caso de afastamento por doença, recebo Vale-Transporte?",
+      "answer": "Durante o afastamento por doença, o colaborador não realiza o deslocamento ao trabalho, portanto o Vale-Transporte pode ser suspenso ou descontado proporcionalmente. A regra pode variar. Consulte o RH para verificar o tratamento no seu caso.",
+      "category": "vale_transporte",
+      "keywords": [
+        "afastamento",
+        "doença",
+        "atestado",
+        "inss",
+        "licença médica",
+        "suspenso"
+      ],
+      "intent_id": "vt_afastamento",
+      "intent_inferred": false,
+      "row_number": 24
+    },
+    {
+      "code": "VT012",
+      "question": "Meu cartão de Vale-Transporte foi bloqueado. O que devo fazer?",
+      "answer": "Entre em contato com a operadora do cartão para verificar o motivo do bloqueio e solicitar o desbloqueio. Caso o bloqueio tenha sido solicitado pelo RH, entre em contato com o setor de Benefícios para esclarecimentos.",
+      "category": "vale_transporte",
+      "keywords": [
+        "bloqueado",
+        "travado",
+        "não passa",
+        "erro leitura",
+        "cancelado",
+        "suspensao"
+      ],
+      "intent_id": "vt_bloqueado",
+      "intent_inferred": false,
+      "row_number": 25
+    },
+    {
+      "code": "VT013",
+      "question": "Fui desligado. O que acontece com meu saldo de Vale-Transporte?",
+      "answer": "O saldo remanescente no cartão de Vale-Transporte no momento do desligamento pode ser utilizado conforme as regras da operadora. A empresa não tem obrigação de reembolsar o saldo. Verifique as condições junto ao RH no momento da rescisão.",
+      "category": "vale_transporte",
+      "keywords": [
+        "desligado",
+        "demitido",
+        "rescisao",
+        "saldo restante",
+        "devolucao",
+        "demissao"
+      ],
+      "intent_id": "vt_desligamento",
+      "intent_inferred": false,
+      "row_number": 26
+    },
+    {
+      "code": "PS005",
+      "question": "Como funciona o Plano de Saúde da empresa?",
+      "answer": "O Plano de Saúde é um benefício oferecido pela empresa que garante cobertura médica e hospitalar ao colaborador e, mediante solicitação, aos seus dependentes. O custo é compartilhado entre empresa e colaborador, com desconto mensal em folha de pagamento.",
+      "category": "plano_saude",
+      "keywords": [
+        "como funciona",
+        "regras",
+        "cobertura",
+        "convenio",
+        "empresa",
+        "contratado"
+      ],
+      "intent_id": "plano_saude_funcionamento",
+      "intent_inferred": false,
+      "row_number": 27
+    },
+    {
+      "code": "PS006",
+      "question": "O que é coparticipação no Plano de Saúde?",
+      "answer": "Coparticipação é uma forma de compartilhamento de custos entre o beneficiário e a operadora do plano. Ao utilizar determinados serviços (consultas, exames, internações), o colaborador paga um percentual ou valor fixo pelo atendimento, além da mensalidade já descontada em folha.",
+      "category": "plano_saude",
+      "keywords": [
+        "coparticipacao",
+        "taxa",
+        "consulta",
+        "exame",
+        "desconto",
+        "percentual"
+      ],
+      "intent_id": "plano_saude_coparticipacao",
+      "intent_inferred": false,
+      "row_number": 28
+    },
+    {
+      "code": "PS007",
+      "question": "Como incluir um dependente no Plano de Saúde?",
+      "answer": "Para incluir um dependente, solicite ao RH o formulário de inclusão. São necessários documentos como certidão de nascimento, certidão de casamento ou comprovante de união estável, conforme o tipo de dependente. Além de cartão SUS. O prazo para inclusão é até o dia 05 de cada mês.",
+      "category": "plano_saude",
+      "keywords": [
+        "incluir",
+        "inclusao",
+        "colocar",
+        "botar",
+        "dependente",
+        "filho",
+        "esposa",
+        "marido",
+        "certidao",
+        "casamento"
+      ],
+      "intent_id": "plano_saude_incluir_dependente",
+      "intent_inferred": false,
+      "row_number": 29
+    },
+    {
+      "code": "PS008",
+      "question": "Como excluir um dependente do Plano de Saúde?",
+      "answer": "A exclusão de dependente deve ser solicitada ao RH mediante preenchimento de formulário específico, especialmente em casos de desligamento do dependente ou separação. A alteração tem efeito no mês seguinte à solicitação. Documentação pode ser exigida conforme o motivo da exclusão.",
+      "category": "plano_saude",
+      "keywords": [
+        "excluir",
+        "exclusão",
+        "tirar",
+        "retirar",
+        "remover",
+        "tirar",
+        "divorcio",
+        "desligar",
+        "dependente"
+      ],
+      "intent_id": "plano_saude_excluir_dependente",
+      "intent_inferred": false,
+      "row_number": 30
+    },
+    {
+      "code": "PS009",
+      "question": "Como verifico os médicos e hospitais credenciados ao meu plano?",
+      "answer": "Acesse o site ou aplicativo da operadora do plano de saúde para consultar a rede credenciada por especialidade, cidade e tipo de estabelecimento. Você também pode ligar para a central de atendimento da operadora. O número e o nome da operadora constam na sua carteirinha.",
+      "category": "plano_saude",
+      "keywords": [
+        "medicos",
+        "hospitais",
+        "clinicas",
+        "credenciados",
+        "rede",
+        "onde ir",
+        "doutor"
+      ],
+      "intent_id": "plano_saude_rede_credenciada",
+      "intent_inferred": false,
+      "row_number": 31
+    },
+    {
+      "code": "PS010",
+      "question": "Como obtenho minha carteirinha do Plano de Saúde?",
+      "answer": "A carteirinha digital está disponível no aplicativo, no portal da operadora do plano, e também pode ser enviad apelo time de benefícios após a ativação do benefício.",
+      "category": "plano_saude",
+      "keywords": [
+        "carteirinha",
+        "digital",
+        "aplicativo",
+        "app",
+        "plastico",
+        "numero carteira"
+      ],
+      "intent_id": "plano_saude_carteirinha",
+      "intent_inferred": false,
+      "row_number": 32
+    },
+    {
+      "code": "PS011",
+      "question": "Como marcar consultas e exames pelo Plano de Saúde?",
+      "answer": "Para marcar consultas e exames, acesse a rede credenciada pelo portal ou app da operadora, escolha o especialista e agende diretamente com a operadora. Para exames e procedimentos considerados complexos, algumas operadoras exigem guia de autorização prévia emitida pelo médico solicitante.",
+      "category": "plano_saude",
+      "keywords": [
+        "marcar",
+        "agendar",
+        "consulta",
+        "exame",
+        "consulta medica",
+        "ligar"
+      ],
+      "intent_id": "plano_saude_marcar_consulta",
+      "intent_inferred": false,
+      "row_number": 33
+    },
+    {
+      "code": "PS012",
+      "question": "O que o Plano de Saúde cobre?",
+      "answer": "O plano de saúde segue as coberturas mínimas obrigatórias definidas pela ANS (Agência Nacional de Saúde Suplementar), que incluem consultas médicas, exames, internações, cirurgias e urgências. Para verificar coberturas específicas, consulte com o atendimento da operadora.",
+      "category": "plano_saude",
+      "keywords": [
+        "cobre",
+        "cobertura",
+        "cirurgia",
+        "internacao",
+        "ans",
+        "parto",
+        "terapia"
+      ],
+      "intent_id": "plano_saude_cobertura",
+      "intent_inferred": false,
+      "row_number": 34
+    },
+    {
+      "code": "PS013",
+      "question": "Qual é o desconto do Plano de Saúde no meu salário?",
+      "answer": "O desconto do plano de saúde varia conforme os percentuais da faixa salarial, operadora, produto, acomodação escolhida e o número de dependentes (se houver). O valor exato está descrito no seu contracheque e pode ser consultado no portal do colaborador.",
+      "category": "plano_saude",
+      "keywords": [
+        "desconto",
+        "valor",
+        "salario",
+        "contra-cheque",
+        "holerite",
+        "mensalidade"
+      ],
+      "intent_id": "plano_saude_desconto_salario",
+      "intent_inferred": false,
+      "row_number": 35
+    },
+    {
+      "code": "PS014",
+      "question": "Quais são os prazos de carência do Plano de Saúde?",
+      "answer": "Os prazos de carência variam conforme o tipo de cobertura: 24 horas - urgência e emergência, 30 dias - consultas medicas e exames simples, 06 meses - Fisioterapia, exames especiais, internações cirurgias e terapias, 10 meses - Parto a termo. A isenção de carência será concedida nos seguintes casos: admissão de colaborador (recém-admitido), nascimento ou adoção de filho (recém-nascido), casamento (recém-casado) inclusão de dependente cônjuge. Desde que seja solicitado em até 30 dias a contar a data do fato.",
+      "category": "plano_saude",
+      "keywords": [
+        "carencia",
+        "tempo",
+        "esperar",
+        "parto",
+        "urgencia",
+        "emergencia",
+        "prazo"
+      ],
+      "intent_id": "plano_saude_carencia",
+      "intent_inferred": false,
+      "row_number": 36
+    },
+    {
+      "code": "PS015",
+      "question": "Meu filho está completando 21 anos. Pode continuar no plano?",
+      "answer": "A cobertura de filhos como dependentes vai até os 21 anos (ou 24 anos se estiver cursando ensino superior, conforme contrato). Após esse limite, é possível manter o filho como agregado mediante pagamento integral. Consulte as condições com o RH antes do vencimento.",
+      "category": "plano_saude",
+      "keywords": [
+        "filho",
+        "21 anos",
+        "maioridade",
+        "dependente",
+        "faculdade",
+        "cortado",
+        "idade"
+      ],
+      "intent_id": "plano_saude_filho_",
+      "intent_inferred": false,
+      "row_number": 37
+    },
+    {
+      "code": "PO003",
+      "question": "A empresa oferece plano odontológico?",
+      "answer": "O plano odontológico segue um processo de inclusão e utilização semelhante ao plano de saúde. Verifique com o RH se esse benefício está disponível em sua unidade e quais são os procedimentos necessários para sua ativação. As solicitações de inclusão, alteração ou esclarecimento de dúvidas devem ser encaminhadas para: beneficios@magnumtires.com.br",
+      "category": "plano_odontologico",
+      "keywords": [
+        "odontologico",
+        "dentista",
+        "odonto",
+        "dente",
+        "aparelho",
+        "canal"
+      ],
+      "intent_id": "odonto_oferece",
+      "intent_inferred": false,
+      "row_number": 38
+    },
+    {
+      "code": "RH003",
+      "question": "Por que há descontos que não reconheço no meu holerite?",
+      "answer": "Os descontos em folha podem incluir: INSS, IRRF, vale-transporte, vale-alimentação, plano de saúde, plano odontológico, entre outros benefícios. Verifique o detalhamento no holerite. Se ainda houver dúvida sobre algum desconto específico, entre em contato com o setor de Folha de Pagamento. Segue o contato: Evania, Gisele ou Fernanda (81 9266-4748)",
+      "category": "recursos_humanos",
+      "keywords": [
+        "descontos",
+        "estranho",
+        "errado",
+        "holerite",
+        "inss",
+        "irrf",
+        "nao reconheco"
+      ],
+      "intent_id": "holerite_desconto_desconhecido",
+      "intent_inferred": false,
+      "row_number": 39
+    },
+    {
+      "code": "RH004",
+      "question": "Quais são os benefícios oferecidos pela empresa?",
+      "answer": "Os benefícios oferecidos podem incluir: Vale-Alimentação, Vale-Transporte, Plano de Saúde, Plano Odontológico, Seguro de Vida, entre outros. Para consultar o pacote completo de benefícios da sua função, acesse o portal do colaborador ou entre em contato com o RH.",
+      "category": "recursos_humanos",
+      "keywords": [
+        "beneficios",
+        "quais sao",
+        "pacote",
+        "empresa",
+        "direito",
+        "lista"
+      ],
+      "intent_id": "beneficios_lista_geral",
+      "intent_inferred": false,
+      "row_number": 40
+    },
+    {
+      "code": "RH005",
+      "question": "Como devo entregar um atestado médico?",
+      "answer": "O atestado médico deve ser entregue ao RH em até 48 horas após o retorno ao trabalho, em formato original ou conforme orientação da empresa. Atestados de até 2 dias são registrados como falta abonada; acima disso, segue as regras de afastamento. Guarde sempre uma cópia para si.",
+      "category": "recursos_humanos",
+      "keywords": [
+        "atestado",
+        "doente",
+        "entregar",
+        "rh",
+        "prazo",
+        "48 horas",
+        "justificativa"
+      ],
+      "intent_id": "atestado_entrega",
+      "intent_inferred": false,
+      "row_number": 41
+    },
+    {
+      "code": "SV003",
+      "question": "Como funciona o Seguro de Vida oferecido pela empresa?",
+      "answer": "O Seguro de Vida coletivo é contratado pela empresa e cobre situações de morte (natural ou acidental) e, em alguns casos, invalidez. Para verificar a cobertura, valor segurado e beneficiários cadastrados, acesse o portal do colaborador ou entre em contato com o RH.",
+      "category": "seguro_vida",
+      "keywords": [
+        "seguro de vida",
+        "morte",
+        "acidente",
+        "invalidez",
+        "beneficiario",
+        "apolice"
+      ],
+      "intent_id": "seguro_vida_funcionamento",
+      "intent_inferred": false,
+      "row_number": 42
+    },
+    {
+      "code": "VA005",
+      "question": "Não recebi meu VA/ ticket",
+      "answer": "Divergências de valor podem ocorrer por descontos proporcionais a afastamentos ou admissão/desligamento no mês. Verifique o extrato detalhado no aplicativo ou site da operadora para identificar possíveis transações não reconhecidas. Verifique também se você se ausentou, tirou férias, 02 meses anterior ao mês da recarga. Se após a verificação o saldo ainda estiver divergente, o setor de Benefícios irá entrar e contato pra slucionar o problema.",
+      "category": "vale_alimentacao",
+      "keywords": [
+        "nao recebi",
+        "ticket",
+        "vr",
+        "va",
+        "recarga",
+        "atrasado",
+        "alimentação"
+      ],
+      "intent_id": "va_nao_recebido",
+      "intent_inferred": false,
+      "row_number": 43
+    },
+    {
+      "code": "VA006",
+      "question": "Meu Vale-Alimentação veio com valor menor. O que devo fazer?",
+      "answer": "Divergências de valor podem ocorrer por descontos proporcionais a afastamentos ou admissão/desligamento no mês. Verifique o extrato detalhado no aplicativo ou site da operadora para identificar possíveis transações não reconhecidas. Verifique também se você se ausentou, tirou férias, 02 meses anterior ao mês da recarga. Se após a verificação o saldo ainda estiver divergente, o setor de Benefícios irá entrar e contato pra slucionar o problema.",
+      "category": "vale_alimentacao",
+      "keywords": [
+        "nao recebi",
+        "ticket",
+        "vr",
+        "va",
+        "recarga",
+        "atrasado",
+        "alimentação"
+      ],
+      "intent_id": "va_nao_recebido",
+      "intent_inferred": false,
+      "row_number": 44
+    },
+    {
+      "code": "PS016",
+      "question": "Preciso de autorização para realizar exames?",
+      "answer": "Alguns exames e procedimentos exigem autorização prévia da operadora. Consulte a rede credenciada.",
+      "category": "plano_saude",
+      "keywords": [
+        "autorizacao",
+        "guia",
+        "senha",
+        "liberar exame",
+        "procedimento",
+        "complexo"
+      ],
+      "intent_id": "plano_saude_autorizacao_exame",
+      "intent_inferred": false,
+      "row_number": 45
+    },
+    {
+      "code": "PO004",
+      "question": "Como consultar a rede credenciada do plano odontológico?",
+      "answer": "A rede credenciada pode ser consultada pelo aplicativo, site ou central de atendimento da operadora.",
+      "category": "plano_odontologico",
+      "keywords": [
+        "rede",
+        "dentistas",
+        "clinicas",
+        "odonto",
+        "credenciados",
+        "onde tem"
+      ],
+      "intent_id": "odonto_rede_credenciada",
+      "intent_inferred": false,
+      "row_number": 46
+    },
+    {
+      "code": "VT014",
+      "question": "Preciso alterar meu Vale-Transporte.",
+      "answer": "Para solicitar a alteração do Vale-Transporte, informe na sua mensagem:\n• O motivo da alteração (mudança de endereço, mudança de trajeto, nova linha de ônibus, etc.);\n• O valor da nova passagem;\n• A quantidade de passagens utilizadas por dia.\nSua solicitação será encaminhada para a Equipe de Benefícios, que irá analisar as informações e conduzir as próximas etapas do atendimento. Após enviar as informações, aguarde o retorno da equipe. Evite enviar mensagens consecutivas, pois isso pode aumentar o tempo de atendimento e prejudicar a organização da fila.",
+      "category": "vale_transporte",
+      "keywords": [
+        "alterar",
+        "mudar",
+        "endereço",
+        "trajeto",
+        "linha",
+        "mudar rota",
+        "atualizar"
+      ],
+      "intent_id": "vt_alterar_trajeto",
+      "intent_inferred": false,
+      "row_number": 47
+    },
+    {
+      "code": "VT015",
+      "question": "Meu vale transporte não caiu",
+      "answer": "Verifique se o cadastro do seu cartão está correto junto a equipe de benefícios. Confira também se há pendência de documentação. Caso tudo esteja regularizado e a recarga não tenha sido realizada, escreva aqui para o setor de Benefícios informando o mês de referência e valor divergente ou se veio zerado.",
+      "category": "vale_transporte",
+      "keywords": [
+        "nao caiu",
+        "sumiu",
+        "saldo zerado",
+        "conta",
+        "pendencia",
+        "documento"
+      ],
+      "intent_id": "vt_nao_caiu",
+      "intent_inferred": false,
+      "row_number": 48
+    },
+    {
+      "code": "VA007",
+      "question": "Durante as férias recebo o Vale-Alimentação/refeição normalmente?",
+      "answer": "Não! O Vale-Alimentação/Refeição não é creditado durante o período de férias, conforme política vigente da empresa.",
+      "category": "vale_alimentacao",
+      "keywords": [
+        "ferias",
+        "recesso",
+        "alimentacao",
+        "refeicao",
+        "proporcional",
+        "recebe"
+      ],
+      "intent_id": "va_ferias",
+      "intent_inferred": false,
+      "row_number": 49
+    },
+    {
+      "code": "VA008",
+      "question": "Onde posso usar meu Vale-Alimentação / Refeição?",
+      "answer": "Se o cartão for alimentação ele pode ser utilizado em supermercados, hipermercados, mercearias e demais estabelecimentos alimentícios credenciados pela operadora. Se for cartão refeição pode ser utilizado em , restaurantes e demais estabelecimentos credenciados. Consulte a rede credenciada diretamente no aplicativo.",
+      "category": "vale_alimentacao",
+      "keywords": [
+        "onde usar",
+        "estabelecimentos",
+        "supermercado",
+        "restaurante",
+        "credenciada"
+      ],
+      "intent_id": "onde_usar_beneficio",
+      "intent_inferred": false,
+      "row_number": 50
+    },
+    {
+      "code": "VA009",
+      "question": "Meu cartão foi recusado em um estabelecimento credenciado. O que fazer?",
+      "answer": "Verifique primeiro se há saldo suficiente e se o cartão está desbloqueado. Caso tudo esteja regular, o problema pode ser de comunicação entre o terminal e a operadora. Tente novamente ou entre em contato com a central da operadora para suporte técnico.",
+      "category": "vale_alimentacao",
+      "keywords": [
+        "recusado",
+        "nao passa",
+        "cartao",
+        "erro",
+        "problema",
+        "estabelecimento"
+      ],
+      "intent_id": "cartao_recusado",
+      "intent_inferred": false,
+      "row_number": 51
+    },
+    {
+      "code": "VA010",
+      "question": "Fiquei afastado do trabalho. Isso impacta no Vale-Alimentação/refeição?",
+      "answer": "No mês do afastamento, o benefício é pago de forma proporcional aos dias trabalhados, conforme política interna. Caso você tenha usado todo o saldo do mês, o proporcional aos dias não trabalhados será descontado no pagamento do próximo benefício.",
+      "category": "vale_alimentacao",
+      "keywords": [
+        "afastado",
+        "afastamento",
+        "licenca",
+        "inss",
+        "desconto",
+        "vale"
+      ],
+      "intent_id": "afastamento_impacto",
+      "intent_inferred": false,
+      "row_number": 52
+    },
+    {
+      "code": "VA011",
+      "question": "Tive desconto no Vale-Alimentação/Refeição mesmo apresentando atestado médico. Isso é correto?",
+      "answer": "O atestado abona o dia de trabalho quanto ao salário. No caso do Vale-Alimentação/Refeição poderá sofrer descontos proporcionais em casos de ausências, como jornada inferior a 4h50, atestados médicos, faltas e férias, conforme a política da empresa.\nImportante: os descontos são aplicados duas recargas após o mês da ausência, pois é necessário aguardar o fechamento do período de ponto para a contabilização correta. Exemplo: se houver uma ausência em julho/2026, o desconto correspondente será realizado na recarga de setembro/2026.",
+      "category": "vale_alimentacao",
+      "keywords": [
+        "desconto",
+        "atestado",
+        "medico",
+        "ausencia",
+        "vale",
+        "refeicao"
+      ],
+      "intent_id": "desconto_atestado",
+      "intent_inferred": false,
+      "row_number": 53
+    },
+    {
+      "code": "PS017",
+      "question": "Fui desligado. Posso manter o Plano de Saúde?",
+      "answer": "A legislação prevê o direito à manutenção do plano de saúde por um período após o desligamento (plano de continuidade), desde que o colaborador tenha contribuído durante a vigência. O prazo e as condições dependem do tempo de contribuição. Consulte o DP para orientações específicas. Segue o contato: Evania, Gisele ou Fernanda (81 9266-4748)",
+      "category": "plano_saude",
+      "keywords": [
+        "desligamento",
+        "demissao",
+        "manter",
+        "plano de saude",
+        "continuidade"
+      ],
+      "intent_id": "manutencao_plano_desligado",
+      "intent_inferred": false,
+      "row_number": 54
+    },
+    {
+      "code": "PS018",
+      "question": "Posso trocar de modalidade de plano?",
+      "answer": "A troca de plano pode ser solicitada nos períodos de janela definidos pela empresa, geralmente uma vez ao ano. Fora desse período, mudanças são permitidas apenas em casos de eventos específicos (nascimento de filho, casamento, etc.). Consulte o RH para verificar o próximo período de janela.",
+      "category": "plano_saude",
+      "keywords": [
+        "trocar",
+        "troca",
+        "mudanca",
+        "modalidade",
+        "plano de saude",
+        "janela"
+      ],
+      "intent_id": "troca_modalidade_plano",
+      "intent_inferred": false,
+      "row_number": 55
     }
   ]
 }
