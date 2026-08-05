@@ -68,6 +68,27 @@ function isHumanAttendanceAcknowledgement(text) {
     ));
 }
 
+function isStandaloneConversationAcknowledgement(text) {
+  const phrases = new Set(
+    config.get("conversation.acknowledgement_phrases", [])
+      .map((phrase) => normalizeForComparison(phrase)
+        .replace(/[^\p{L}\p{N}\s]/gu, "")
+        .trim())
+      .filter(Boolean)
+  );
+  if (!phrases.size) return false;
+
+  // Cada linha deve ser somente uma confirmação/agradecimento. Assim,
+  // "obrigada, mas meu VA não caiu" continua seguindo para o RAG.
+  const parts = String(text || "")
+    .split(/\n+/)
+    .map((part) => normalizeForComparison(part)
+      .replace(/[^\p{L}\p{N}\s]/gu, "")
+      .trim())
+    .filter(Boolean);
+  return parts.length > 0 && parts.every((part) => phrases.has(part));
+}
+
 function humanHandoffReason(engineResponse, originalText) {
   if (isDirectHumanRequest(originalText)) return "explicit_request";
   if (engineResponse?.fallback === true) return "fallback_flag";
@@ -114,6 +135,21 @@ async function resolveBufferedMessage(
         matched: false,
         fallback: true,
         human_handoff: true,
+      };
+    } else if (isStandaloneConversationAcknowledgement(joinedText)) {
+      // Não consulta o RAG nem reaproveita a intenção anterior para mensagens
+      // sociais puras. A resposta fixa também permite que o deduplicador do
+      // WhatsApp suprima um segundo agradecimento enviado logo em seguida.
+      engineResponse = {
+        text: config.get(
+          "conversation.acknowledgement_message",
+          "Por nada! 😊 Se precisar de outra ajuda com seus benefícios, é só me chamar."
+        ),
+        matched: true,
+        confidence: 1,
+        category: "conversation",
+        intent_id: "acknowledgement",
+        fallback: false,
       };
     } else {
       engineResponse = await engine(userId, joinedText, metadata);
@@ -768,6 +804,12 @@ async function main() {
   operationalLogger.info("startup_diagnostics", startupDiagnostics);
   if (!startupDiagnostics.ok) {
     operationalLogger.warn("startup_diagnostics_degraded", startupDiagnostics);
+    if (startupDiagnostics.environment === "production") {
+      releaseInstanceLock();
+      throw new Error(
+        "Inicialização de produção bloqueada: corrija as falhas do preflight antes de iniciar."
+      );
+    }
   }
   const conversationManager = new ConversationManager({
     onAutoFinalize: resetEngineConversation,
@@ -1161,6 +1203,7 @@ module.exports = {
   humanHandoffReason,
   isDirectHumanRequest,
   isHumanAttendanceAcknowledgement,
+  isStandaloneConversationAcknowledgement,
   isHumanAuthoredMessage,
   isFreshManualMessage,
   main,

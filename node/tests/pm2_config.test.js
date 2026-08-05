@@ -17,5 +17,10 @@ assert.strictEqual(app.autorestart, true);
 assert.strictEqual(app.watch, false);
 assert(app.kill_timeout >= 10000, "encerramento deve permitir limpeza graciosa");
 assert(app.max_memory_restart, "deve haver proteção contra crescimento de memória");
+assert.strictEqual(
+  app.env?.AGENTE_ENV,
+  "production",
+  "PM2 deve selecionar explicitamente o ambiente e a coleção de produção"
+);
 
 console.log("OK: configuração PM2 usa uma instância, autorestart e shutdown gracioso");

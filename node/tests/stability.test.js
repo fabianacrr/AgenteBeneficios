@@ -157,6 +157,40 @@ async function testHeartbeatRecoversZombieSocket() {
   manager.stop();
 }
 
+async function testConnection405RefreshesCachedVersion() {
+  let versionFetches = 0;
+  const sockets = [];
+  const manager = new WhatsAppConnectionManager({
+    initialDelaySeconds: 0.01,
+    maxDelaySeconds: 0.01,
+    backoffFactor: 1,
+    versionRefreshCooldownSeconds: 60,
+    logger: silentLogger,
+    loadAuth: async () => ({ state: {}, saveCreds: async () => {} }),
+    fetchVersion: async () => {
+      versionFetches += 1;
+      return { version: [2, 3000, versionFetches] };
+    },
+    makeSocket: () => {
+      const socket = fakeSocket();
+      sockets.push(socket);
+      return socket;
+    },
+  });
+  await manager.start(() => ({ cleanup: () => {}, listenerCounts: {} }));
+  assert(versionFetches === 1, "primeiro socket consulta a versão do WhatsApp");
+  sockets[0].ev.emit("connection.update", {
+    connection: "close",
+    lastDisconnect: { error: { output: { statusCode: 405 } } },
+  });
+  await wait(30);
+  assert(
+    versionFetches === 2,
+    "falha 405 invalida a versão em cache antes da reconexão"
+  );
+  manager.stop();
+}
+
 async function testHistoryReconciliationGate() {
   const processed = [];
   const gate = new HistoryReconciliationGate(
@@ -274,6 +308,7 @@ async function main() {
   await testSerializedBuffer();
   await testReconnectAfterFailedAttempt();
   await testHeartbeatRecoversZombieSocket();
+  await testConnection405RefreshesCachedVersion();
   await testHistoryReconciliationGate();
   testBotEchoCanBeRecognizedAgainAfterHistorySync();
   await testPythonTimeoutAndQueue();

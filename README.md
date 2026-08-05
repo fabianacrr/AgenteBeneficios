@@ -197,6 +197,19 @@ fosse regra geral.
 | `test` | `beneficios_test` |
 | `production` | `beneficios_prod` |
 
+Em produção, um manifesto vetorial ausente ou incompatível bloqueia a
+inicialização do bot. Reconstrua e valide o índice usando o mesmo ambiente
+antes de iniciar o PM2:
+
+```bash
+AGENTE_ENV=production .venv/bin/python python/build_vector.py
+AGENTE_ENV=production npm run diagnose
+```
+
+O diagnóstico precisa informar `vector_fingerprint: up_to_date`. O PM2 define
+`AGENTE_ENV=production` e não reutiliza silenciosamente a coleção de
+desenvolvimento.
+
 O nome do modelo de embedding continua sendo acrescentado à coleção quando
 necessário. Todo rebuild grava `data/vector_index_manifest.json` com hashes da
 planilha/base, ambiente, coleção, backend, modelo e quantidade de documentos.
@@ -722,6 +735,7 @@ A reconexão usa backoff exponencial:
     "reconnect_initial_delay_seconds": 2,
     "reconnect_max_delay_seconds": 60,
     "reconnect_backoff_factor": 2,
+    "version_refresh_cooldown_seconds": 300,
     "connection_stale_after_seconds": 90
   }
 }
@@ -731,6 +745,12 @@ Eventos de fechamento como `restartRequired`, `timedOut`, `connectionLost` e
 outros motivos do Baileys entram no mesmo ciclo controlado de reconexão. Em
 caso de logout/401, a pasta de autenticação é removida e um novo QR Code é
 gerado.
+
+Quando o servidor responde com status 405, a versão do protocolo armazenada
+em cache é invalidada e consultada novamente antes da reconexão. O cooldown
+evita consultas excessivas durante uma indisponibilidade prolongada e elimina
+a dependência de reiniciar manualmente o processo apenas para atualizar essa
+versão.
 
 O arquivo `data/agente_beneficios.pid` impede duas instâncias simultâneas, que
 poderiam causar `connectionReplaced` e duplicação de listeners.

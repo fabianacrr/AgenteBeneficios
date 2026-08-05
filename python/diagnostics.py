@@ -46,7 +46,16 @@ def run_diagnostics() -> dict:
             backend=vector.backend_name,
             embedding_model=cfg.get("vector_search.embedding_model"),
         )
-        add("vector_fingerprint", manifest["valid"], manifest["reason"], "warning")
+        # Em desenvolvimento o índice desatualizado permite diagnóstico e
+        # fallback local. Em produção, usar coleção errada ou vazia não pode
+        # degradar silenciosamente todas as respostas.
+        fingerprint_severity = "error" if cfg.environment == "production" else "warning"
+        add(
+            "vector_fingerprint",
+            manifest["valid"],
+            manifest["reason"],
+            fingerprint_severity,
+        )
     except Exception as exc:
         add("vector_backend", False, f"{type(exc).__name__}: {exc}")
 

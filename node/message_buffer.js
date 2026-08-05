@@ -63,6 +63,21 @@ class MessageBuffer {
     const entry = this.buffers.get(userId);
     if (!entry) return;
 
+    // Se já existe uma resposta sendo calculada para este usuário, a janela
+    // que acabou de vencer pertence à mesma conversa. Mantemos o conteúdo
+    // visível para takePending(), em vez de criar uma segunda execução na
+    // cadeia. Sem esta proteção, o timer podia retirar a mensagem do Map
+    // milissegundos antes de o pipeline procurar complementos tardios.
+    if (this.activeFlushes.has(userId)) {
+      entry.timer = null;
+      this.logger.info("buffer_flush_deferred_during_processing", {
+        userId,
+        messageCount: entry.messages.length,
+        waitMs: this.clock() - entry.startedAt,
+      });
+      return;
+    }
+
     this.buffers.delete(userId);
     // Preserva os limites naturais das mensagens. A classificação só ocorre
     // depois deste flush, no Python; o buffer não tenta interpretar saudações.
@@ -90,6 +105,13 @@ class MessageBuffer {
           this.logger.error("buffer_processing_error", { userId, error });
         } finally {
           this.activeFlushes.delete(userId);
+          // Se o callback terminou sem consumir um buffer cujo timer venceu
+          // durante o processamento (por erro ou limite de merges), ele não
+          // pode ficar órfão. Nesse caso, inicia uma nova rodada normalmente.
+          const pending = this.buffers.get(userId);
+          if (pending && pending.timer === null) {
+            this._flush(userId);
+          }
         }
       })
       .finally(() => {

@@ -54,6 +54,8 @@ class WhatsAppConnectionManager {
       || config.get("whatsapp.heartbeat_timeout_seconds", 10)) * 1000;
     this.heartbeatFailureThreshold = options.heartbeatFailureThreshold
       || config.get("whatsapp.heartbeat_failure_threshold", 2);
+    this.versionRefreshCooldownMs = (options.versionRefreshCooldownSeconds
+      || config.get("whatsapp.version_refresh_cooldown_seconds", 300)) * 1000;
     this.socket = null;
     this.socketCleanup = null;
     this.onSocket = null;
@@ -69,6 +71,7 @@ class WhatsAppConnectionManager {
     this.listenerCounts = {};
     this.listenerCountProvider = null;
     this.cachedVersion = null;
+    this.lastVersionInvalidationAt = 0;
     this.heartbeatPromise = null;
     this.lastHeartbeatAt = null;
     this.lastHeartbeatOkAt = null;
@@ -218,6 +221,24 @@ class WhatsAppConnectionManager {
     });
 
     this._disposeCurrentSocket(false);
+    // O status 405 pode ocorrer quando o processo longevo continua tentando
+    // reconectar com uma versão do WhatsApp obtida horas antes. Um restart
+    // funcionava porque limpava este cache. Agora a própria reconexão força
+    // uma consulta de versão, limitada por cooldown para não sobrecarregar o
+    // endpoint durante uma indisponibilidade prolongada.
+    const now = Date.now();
+    if (
+      statusCode === 405
+      && now - this.lastVersionInvalidationAt >= this.versionRefreshCooldownMs
+    ) {
+      this.cachedVersion = null;
+      this.lastVersionInvalidationAt = now;
+      this.logger.warn("whatsapp_version_cache_invalidated", {
+        generation,
+        statusCode,
+        cooldownMs: this.versionRefreshCooldownMs,
+      });
+    }
     if (statusCode === DisconnectReason.loggedOut || statusCode === 401) {
       try {
         await this.removeAuth();

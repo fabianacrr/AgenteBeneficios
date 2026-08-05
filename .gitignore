@@ -36,3 +36,7 @@ logs/shadow_decisions.jsonl
 learning/sugestoes_atendimento.jsonl
 learning/faqs_sugeridos.json
 learning/faqs_auditoria.jsonl
+learning/perguntas_nao_encontradas.json
+logs/decisoes.jsonl
+logs/motor_decisoes.log
+logs/respostas_aprendizado.json

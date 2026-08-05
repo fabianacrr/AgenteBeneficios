@@ -85,10 +85,46 @@ async function testTakesMessagesThatArriveDuringProcessing() {
   buffer.stop();
 }
 
+async function testExpiredLateBufferDoesNotStartSecondPipeline() {
+  const processed = [];
+  let notifyStarted;
+  let releaseProcessing;
+  const started = new Promise((resolve) => { notifyStarted = resolve; });
+  const release = new Promise((resolve) => { releaseProcessing = resolve; });
+  const buffer = new MessageBuffer(async (userId, joinedText) => {
+    processed.push(joinedText);
+    if (processed.length !== 1) return;
+    notifyStarted();
+    await release;
+    const lateText = buffer.takePending(userId);
+    if (lateText) processed[0] = `${processed[0]}\n${lateText}`;
+  });
+  buffer.waitMs = 10;
+
+  buffer.push("user_timer_race", "Entendido");
+  await started;
+  buffer.push("user_timer_race", "Obrigada!");
+  // Deixa o segundo timer vencer enquanto o primeiro callback continua ativo.
+  await new Promise((resolve) => setTimeout(resolve, 25));
+  releaseProcessing();
+  await new Promise((resolve) => setTimeout(resolve, 25));
+
+  assert(
+    processed.length === 1,
+    "buffer tardio vencido durante processamento não deve abrir um segundo pipeline"
+  );
+  assert(
+    processed[0] === "Entendido\nObrigada!",
+    "mensagem tardia vencida deve continuar disponível para consolidação"
+  );
+  buffer.stop();
+}
+
 async function main() {
   await testJoinsConsecutiveMessages();
   await testMaxMessagesForcesFlush();
   await testTakesMessagesThatArriveDuringProcessing();
+  await testExpiredLateBufferDoesNotStartSecondPipeline();
   console.log("\nTestes de message_buffer concluídos.");
 }
 

@@ -25,6 +25,7 @@ module.exports = {
       error_file: path.join(projectRoot, "logs", "pm2-error.log"),
       env: {
         NODE_ENV: "production",
+        AGENTE_ENV: "production",
       },
     },
   ],

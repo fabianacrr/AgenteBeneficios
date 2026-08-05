@@ -9,6 +9,7 @@ const {
   extractText,
   humanHandoffReason,
   isDirectHumanRequest,
+  isStandaloneConversationAcknowledgement,
   resolveBufferedMessage,
   shouldSuppressEngineResponse,
 } = require("../bot");
@@ -98,6 +99,33 @@ async function main() {
   assert(
     !shouldSuppressEngineResponse({ text: "Resposta oficial", suppress_response: false }),
     "resposta oficial normal continua sendo enviada"
+  );
+
+  assert(
+    isStandaloneConversationAcknowledgement("Entendido\nObrigada!"),
+    "confirmações e agradecimentos puros são reconhecidos após consolidação"
+  );
+  assert(
+    !isStandaloneConversationAcknowledgement("Obrigada, mas meu VA não caiu"),
+    "agradecimento acompanhado de dúvida continua seguindo para o RAG"
+  );
+  let acknowledgementEngineCalls = 0;
+  const acknowledgement = await resolveBufferedMessage(
+    "ack-conversation@s.whatsapp.net",
+    "Entendido\nObrigada!",
+    { takePending: () => "" },
+    async () => {
+      acknowledgementEngineCalls += 1;
+      return { text: "resposta antiga indevida", matched: true };
+    }
+  );
+  assert(
+    acknowledgementEngineCalls === 0,
+    "agradecimento puro não consulta o Python/RAG nem repete a intenção anterior"
+  );
+  assert(
+    acknowledgement.engineResponse.intent_id === "acknowledgement",
+    "agradecimento puro produz somente a resposta social configurada"
   );
 
   assert(
