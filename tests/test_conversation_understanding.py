@@ -8,6 +8,7 @@ from python.ai.conversation_understanding import (
 from python.ai.openai_selector import SelectionResult
 from python.responder import BenefitsEngine
 from python.services.decision_cache import DecisionCache
+from python.models.conversation_state import ConversationStatus
 
 
 class FakeUnderstanding:
@@ -76,6 +77,129 @@ class FakeOpenAIClient:
                 )
             ]
         )
+
+
+def test_requested_vt_details_handoff_instead_of_repeating_official_answer():
+    """Reproduz o caso real: a pessoa informa os meses pedidos no turno anterior."""
+    understanding = FakeUnderstanding(
+        UnderstandingResult(
+            action="SEARCH_RAG",
+            resolved_query="Não recebi a recarga do meu Vale-Transporte. O que fazer?",
+            search_queries=(
+                "Não recebi a recarga do meu Vale-Transporte. O que fazer?",
+            ),
+            context_topic="Vale-Transporte",
+            participated=True,
+            reason="model_classified",
+        )
+    )
+    engine = BenefitsEngine(conversation_understanding=understanding)
+
+    first = engine.process(
+        "vt-details-user",
+        "Não recebi a recarga do meu Vale-Transporte. O que fazer?",
+    )
+    second = engine.process(
+        "vt-details-user",
+        "Os meses são junho e julho; o crédito veio zerado.",
+    )
+    context = engine.get_context("vt-details-user")
+
+    assert first.matched is True
+    assert first.top_candidate is not None
+    assert first.top_candidate.code == "VT004"
+    assert second.fallback is True
+    assert second.decision_source == "collected_details_handoff"
+    assert second.text != first.text
+    assert context.status == ConversationStatus.AGUARDANDO_ANALISTA
+    assert context.pending_handoff_candidate_code is None
+    assert context.history[-1]["question"] == (
+        "Os meses são junho e julho; o crédito veio zerado."
+    )
+
+
+def test_openai_completes_handoff_for_any_official_candidate_with_context():
+    understanding = FakeUnderstanding(
+        UnderstandingResult(
+            action="COMPLETE_HANDOFF",
+            resolved_query="",
+            context_topic="Vale-Alimentação",
+            participated=True,
+            reason="model_classified",
+        )
+    )
+    engine = BenefitsEngine(conversation_understanding=understanding)
+
+    first = engine.process(
+        "generic-collection-user",
+        "Meu Vale Alimentação veio com valor menor. O que devo fazer?",
+    )
+    second = engine.process(
+        "generic-collection-user",
+        "Já conferi o extrato. O mês é julho e eu esperava 600 reais.",
+    )
+
+    assert first.top_candidate is not None
+    assert first.top_candidate.code not in engine.collect_then_handoff_codes
+    assert second.fallback is True
+    assert second.decision_source == "conversation_complete_handoff"
+    assert engine.get_context("generic-collection-user").status == (
+        ConversationStatus.AGUARDANDO_ANALISTA
+    )
+
+
+def test_openai_understanding_receives_official_turn_for_cross_message_intent(
+    monkeypatch,
+):
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    client = FakeOpenAIClient({
+        "action": "COMPLETE_HANDOFF",
+        "resolved_query": "",
+        "search_queries": [],
+        "multi_intent": False,
+        "clarification_question": "",
+        "context_topic": "Vale-Alimentação",
+        "health_transition_relation": "UNRELATED",
+    })
+    layer = ConversationUnderstandingLayer(client=client)
+
+    result = layer.interpret_message(
+        "O mês é julho e o valor esperado era 600 reais",
+        [{
+            "question": "Meu VA veio errado",
+            "delivered_answer": "Informe o mês e o valor esperado.",
+            "official_answer": "Informe o mês e o valor esperado.",
+            "candidate_code": "VA002",
+            "category": "vale_alimentacao",
+            "intent_id": "saldo_divergente",
+        }],
+    )
+
+    sent_payload = json.loads(client.calls[0]["messages"][1]["content"])
+    assert result.action == "COMPLETE_HANDOFF"
+    assert sent_payload["recent_conversation"][0]["candidate_code"] == "VA002"
+    assert "mês e o valor" in (
+        sent_payload["recent_conversation"][0]["official_answer"]
+    )
+
+
+def test_openai_cannot_complete_handoff_without_recent_official_turn():
+    understanding = FakeUnderstanding(
+        UnderstandingResult(
+            action="COMPLETE_HANDOFF",
+            resolved_query="",
+            participated=True,
+            reason="model_classified",
+        )
+    )
+    engine = BenefitsEngine(conversation_understanding=understanding)
+
+    response = engine.process(
+        "no-official-context",
+        "O mês é julho e o valor esperado era 600 reais.",
+    )
+
+    assert response.decision_source != "conversation_complete_handoff"
 
 
 def test_openai_planner_receives_recent_dialogue_and_returns_structured_queries(

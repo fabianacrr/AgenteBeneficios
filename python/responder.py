@@ -38,8 +38,6 @@ from python.services.vector_service import VectorService
 from python.services.logging_service import LoggingService
 from python.services.learning_service import LearningService
 from python.services.decision_cache import DecisionCache
-from python.services.semantic_cache import SemanticDecisionCache
-from python.services.feature_flags import FeatureFlags
 from python.ai.openai_selector import MATCH_REJEITADO, OpenAICandidateSelector
 from python.ai.generative_layer import GenerativeLayer
 from python.ai.conversation_understanding import ConversationUnderstandingLayer
@@ -48,7 +46,6 @@ from python.models.answer import EngineResponse, RankedCandidate
 from python.models.conversation_state import ConversationContext, ConversationStatus
 from python.utils.file_utils import read_json
 from python.utils.config_loader import get_config
-from python.utils.file_utils import append_jsonl
 from python.utils.request_context import correlation_id_var
 
 
@@ -62,7 +59,6 @@ class BenefitsEngine:
         generative_layer: GenerativeLayer | None = None,
         conversation_understanding: ConversationUnderstandingLayer | None = None,
         decision_cache: DecisionCache | None = None,
-        semantic_cache: SemanticDecisionCache | None = None,
         clock: Callable[[], datetime] | None = None,
         conversation_store=None,
     ):
@@ -92,15 +88,6 @@ class BenefitsEngine:
             conversation_understanding or ConversationUnderstandingLayer()
         )
         self.decision_cache = decision_cache or DecisionCache()
-        self.semantic_cache = semantic_cache or SemanticDecisionCache()
-        # Quem injeta um cache de decisão está assumindo explicitamente o
-        # controle dessa política (testes e integrações customizadas). Evita
-        # que o cache semântico global contamine ambientes isolados.
-        if decision_cache is not None and semantic_cache is None:
-            self.semantic_cache.enabled = False
-        self.feature_flags = FeatureFlags()
-        self.decision_mode = self.feature_flags.decision_mode
-        self.shadow_log_path = self.cfg.path("paths.shadow_decisions_file")
         self.openai_high_confidence = float(
             self.cfg.get("openai.high_confidence_threshold", 0.9)
         )
@@ -138,6 +125,14 @@ class BenefitsEngine:
         self.followup_ttl_minutes = float(
             self.cfg.get("conversation.followup_context_ttl_minutes", 15)
         )
+        self.collect_then_handoff_codes = {
+            str(code).strip()
+            for code in self.cfg.get(
+                "human_handoff.collect_then_handoff_candidate_codes",
+                [],
+            )
+            if str(code).strip()
+        }
         self.reset_on_local_day_change = bool(
             self.cfg.get("conversation.reset_on_local_day_change", True)
         )
@@ -288,10 +283,10 @@ class BenefitsEngine:
         corrected_text: str,
         ctx: ConversationContext,
     ) -> tuple[dict[str, float], list[str], ContextDecision]:
-        current_scores, current_codes = self.vector_service.retrieve(normalized)
+        current_scores = self.vector_service.semantic_scores(normalized)
         no_context = ContextDecision(False, False, None, None)
         if not self._followup_context_is_fresh(ctx):
-            return current_scores, current_codes, no_context
+            return current_scores, list(current_scores)[:self.vector_service.top_k], no_context
 
         own_category = self.category_classifier.best_category(corrected_text)
         decision = self.context_engine.evaluate(
@@ -300,13 +295,13 @@ class BenefitsEngine:
             has_own_category=own_category is not None,
         )
         if not decision.is_continuation:
-            return current_scores, current_codes, decision
+            return current_scores, list(current_scores)[:self.vector_service.top_k], decision
 
-        context_scores, context_codes = self.vector_service.retrieve(
+        context_scores = self.vector_service.semantic_scores(
             self._contextual_query(normalized, ctx)
         )
         fused_codes = self.reciprocal_rank_fusion(
-            [current_codes, context_codes],
+            [list(current_scores), list(context_scores)],
             self.vector_service.top_k,
             self.rrf_k,
         )
@@ -351,6 +346,105 @@ class BenefitsEngine:
         ctx.pending_topic = None
         ctx.pending_question = None
         ctx.clarification_turns = 0
+
+    @staticmethod
+    def _clear_pending_handoff(ctx: ConversationContext) -> None:
+        ctx.pending_handoff_candidate_code = None
+        ctx.pending_handoff_at = None
+
+    def _pending_handoff_is_fresh(
+        self,
+        ctx: ConversationContext,
+        now: datetime,
+    ) -> bool:
+        if (
+            not ctx.pending_handoff_candidate_code
+            or ctx.pending_handoff_at is None
+        ):
+            return False
+        pending_at = self._as_aware(ctx.pending_handoff_at)
+        elapsed = (now - pending_at).total_seconds() / 60
+        same_local_day = (
+            pending_at.astimezone(self.conversation_timezone).date()
+            == now.astimezone(self.conversation_timezone).date()
+        )
+        return 0 <= elapsed <= self.followup_ttl_minutes and same_local_day
+
+    def _collected_details_handoff_response(
+        self,
+        ctx: ConversationContext,
+        *,
+        user_id: str,
+        question: str,
+        received_at: datetime,
+        start: float,
+        top: RankedCandidate,
+        ranked: list[RankedCandidate],
+        confidence: float,
+        openai_used: bool,
+        decision_source: str = "collected_details_handoff",
+    ) -> EngineResponse:
+        """Conclui uma coleta solicitada pela resposta oficial sem repeti-la."""
+        message = self.fallback_engine.build_message()
+        resp = EngineResponse(
+            text=message,
+            matched=False,
+            confidence=confidence,
+            category=top.category,
+            intent_id=top.intent_id,
+            top_candidate=top,
+            ranked_candidates=ranked,
+            fallback=True,
+            domain_valid=True,
+            openai_used=openai_used,
+            decision_status="MATCH_REJEITADO",
+            decision_source=decision_source,
+        )
+        ctx.status = ConversationStatus.AGUARDANDO_ANALISTA
+        ctx.last_user_activity_at = received_at
+        self._clear_pending_clarification(ctx)
+        self._clear_pending_handoff(ctx)
+        self._append_turn(
+            ctx,
+            question=question,
+            delivered_answer=message,
+            official_answer=None,
+            candidate_code=top.code,
+            category=top.category,
+            intent_id=top.intent_id,
+            matched=False,
+            at=received_at,
+        )
+        resp.processing_ms = (time.perf_counter() - start) * 1000
+        self.logging_service.log_decision(user_id, question, resp)
+        return resp
+
+    def _validated_conversation_handoff_candidate(
+        self,
+        ctx: ConversationContext,
+        now: datetime,
+    ) -> RankedCandidate | None:
+        """Autoriza a decisão semântica somente com contexto oficial recente."""
+        if not self._followup_context_is_fresh(ctx, now):
+            return None
+        last_turn = self._last_official_turn(ctx)
+        if not last_turn:
+            return None
+        code = str(last_turn.get("candidate_code") or "").strip()
+        item = self.knowledge_service.get(code)
+        if item is None:
+            return None
+        return RankedCandidate(
+            code=item.code,
+            question=item.question,
+            answer=item.answer,
+            category=item.category,
+            score=100.0,
+            match_type="context",
+            keywords=item.keywords,
+            intent_id=item.intent_id,
+            details={"conversation_handoff": True},
+        )
 
     def _clarification_message(self, topic: str | None) -> str:
         """Monta esclarecimentos apenas com tópicos controlados pela aplicação."""
@@ -419,45 +513,12 @@ class BenefitsEngine:
         raw_text: str,
         ctx: ConversationContext,
         now: datetime,
-        understanding=None,
     ) -> bool:
         if self.cfg.get("temporary_health_transition.enabled", True) is not True:
             return False
 
         normalized = self.normalizer.clean(raw_text)
         if not normalized or self.normalizer.is_pure_greeting(raw_text):
-            return False
-
-        exclusion_phrases = [
-            self.normalizer.clean(phrase)
-            for phrase in self.cfg.get(
-                "temporary_health_transition.exclusion_phrases",
-                [],
-            )
-        ]
-        semantic_relation = str(
-            getattr(understanding, "health_transition_relation", "UNCLEAR")
-        ).upper()
-        semantic_result_is_valid = bool(
-            understanding is not None
-            and getattr(understanding, "reason", "") == "model_classified"
-        )
-        semantically_excludes_transition = bool(
-            semantic_result_is_valid
-            and semantic_relation == "EXCLUDED"
-        )
-        explicitly_excludes_transition = any(
-            phrase and phrase in normalized
-            for phrase in exclusion_phrases
-        )
-        if semantically_excludes_transition or explicitly_excludes_transition:
-            # A correção explícita do colaborador sempre vence a política
-            # temporária e o contexto do turno anterior.
-            ctx.health_transition_excluded_at = now
-            if ctx.last_intent_id == "transicao_plano_saude":
-                ctx.last_intent_id = None
-                ctx.last_candidate_code = None
-                ctx.last_resolved_at = None
             return False
 
         completion_phrases = {
@@ -484,36 +545,6 @@ class BenefitsEngine:
             term and term in normalized
             for term in configured_terms
         )
-        if semantic_result_is_valid and semantic_relation == "APPLIES":
-            ctx.health_transition_excluded_at = None
-            return True
-
-        excluded_at = ctx.health_transition_excluded_at
-        if excluded_at is not None:
-            excluded_at = self._as_aware(excluded_at)
-            exclusion_elapsed = (now - excluded_at).total_seconds() / 60
-            exclusion_ttl = float(
-                self.cfg.get(
-                    "temporary_health_transition.exclusion_ttl_minutes",
-                    self.followup_ttl_minutes,
-                )
-            )
-            same_local_day = (
-                excluded_at.astimezone(self.conversation_timezone).date()
-                == now.astimezone(self.conversation_timezone).date()
-            )
-            exclusion_is_fresh = (
-                0 <= exclusion_elapsed <= exclusion_ttl and same_local_day
-            )
-            explicitly_returns_to_transition = any(
-                term in normalized
-                for term in ("mudanca de plano", "troca de plano")
-            )
-            if exclusion_is_fresh and not explicitly_returns_to_transition:
-                return False
-            if not exclusion_is_fresh or explicitly_returns_to_transition:
-                ctx.health_transition_excluded_at = None
-
         current_category = self.category_classifier.best_category(normalized)
         early_intent = self.intent_extractor.extract(normalized)
         intent_identifies_health = bool(
@@ -560,68 +591,24 @@ class BenefitsEngine:
         )
         return decision.is_continuation
 
-    def _needs_semantic_health_transition_check(
-        self,
-        raw_text: str,
-        ctx: ConversationContext,
-    ) -> bool:
-        """Encaminha todo possível contexto de saúde à compreensão semântica.
-
-        Não tentamos adivinhar localmente se existe uma negação: isso apenas
-        deslocaria o mesmo problema para outra lista de frases. Quando a API
-        não está disponível, o resultado local mantém a política determinística
-        e as exclusões configuradas continuam sendo a contingência.
-        """
-        normalized = self.normalizer.clean(raw_text)
-        if not normalized:
-            return False
-        configured_terms = [
-            self.normalizer.clean(term)
-            for term in self.cfg.get("temporary_health_transition.terms", [])
-        ]
-        mentions_health = any(
-            term and term in normalized for term in configured_terms
-        )
-        has_transition_context = bool(
-            ctx.last_intent_id == "transicao_plano_saude"
-            or ctx.last_category == "plano_saude"
-            or ctx.health_transition_excluded_at is not None
-        )
-        return mentions_health or has_transition_context
-
     def _temporary_health_transition_response(
         self,
         ctx: ConversationContext,
         raw_text: str,
         received_at: datetime,
         start: float,
-        *,
-        openai_used: bool = False,
-        semantic_policy: bool = False,
     ) -> EngineResponse:
         message = self.cfg.get("temporary_health_transition.message", "")
         resp = EngineResponse(
             text=message,
             matched=True,
-            confidence=float(
-                self.cfg.get(
-                    "temporary_health_transition.semantic_policy_confidence"
-                    if semantic_policy
-                    else "temporary_health_transition.deterministic_policy_confidence",
-                    0.9 if semantic_policy else 0.75,
-                )
-            ),
+            confidence=1.0,
             category="plano_saude",
             intent_id="transicao_plano_saude",
             top_candidate=None,
             domain_valid=True,
-            decision_status="POLICY_APPLIED",
-            decision_source=(
-                "temporary_health_transition_semantic"
-                if semantic_policy
-                else "temporary_health_transition"
-            ),
-            openai_used=openai_used,
+            decision_status="MATCH_EXATO",
+            decision_source="temporary_health_transition",
         )
         ctx.status = ConversationStatus.NORMAL
         ctx.last_category = "plano_saude"
@@ -629,7 +616,6 @@ class BenefitsEngine:
         ctx.last_candidate_code = None
         ctx.last_user_question = raw_text
         ctx.last_resolved_at = received_at
-        ctx.health_transition_excluded_at = None
         self._clear_pending_clarification(ctx)
         self._append_turn(
             ctx,
@@ -655,6 +641,9 @@ class BenefitsEngine:
         raw_text: str,
         correlation_id: str | None = None,
     ) -> EngineResponse:
+        # A ponte Node envia o mesmo correlation_id usado nos logs do buffer.
+        # Manter esse argumento compatível impede que toda pergunta caia no
+        # fallback genérico antes mesmo de o pipeline RAG ser executado.
         correlation_id = correlation_id or str(uuid.uuid4())
         token = correlation_id_var.set(correlation_id)
         try:
@@ -676,12 +665,17 @@ class BenefitsEngine:
         skip_understanding: bool = False,
     ) -> EngineResponse:
         start = time.perf_counter()
+        original_user_text = raw_text
         ctx = self.get_context(user_id)
         received_at = self._now()
         ctx.last_user_activity_at = received_at
+        if (
+            ctx.pending_handoff_candidate_code
+            and not self._pending_handoff_is_fresh(ctx, received_at)
+        ):
+            self._clear_pending_handoff(ctx)
         understanding_openai_used = False
         understanding_applied = False
-        transition_understanding = None
         planned_queries: tuple[str, ...] = ()
 
         if ctx.status == ConversationStatus.AGUARDANDO_ANALISTA:
@@ -732,25 +726,6 @@ class BenefitsEngine:
         if callable(informational_detector) and informational_detector(raw_text):
             return self._informational_no_response(start)
 
-        if self._needs_semantic_health_transition_check(raw_text, ctx):
-            transition_understanding = (
-                self.conversation_understanding.interpret_message(
-                    raw_text,
-                    ctx.history,
-                    has_image=False,
-                )
-            )
-            understanding_openai_used = transition_understanding.participated
-            self.logging_service.log_policy_evaluation(
-                user_id=user_id,
-                policy="temporary_health_transition",
-                relation=transition_understanding.health_transition_relation,
-                model_used=bool(
-                    transition_understanding.reason == "model_classified"
-                ),
-                reason=transition_understanding.reason,
-            )
-
         # Política temporária de negócio: qualquer dúvida identificável como
         # Plano de Saúde deve receber o contato de transição antes de RAG,
         # compreensão OpenAI, decomposição multi-intent ou humanização.
@@ -758,20 +733,12 @@ class BenefitsEngine:
             raw_text,
             ctx,
             received_at,
-            transition_understanding,
         ):
-            semantic_policy = bool(
-                transition_understanding is not None
-                and transition_understanding.reason == "model_classified"
-                and transition_understanding.health_transition_relation == "APPLIES"
-            )
             return self._temporary_health_transition_response(
                 ctx,
                 raw_text,
                 received_at,
                 start,
-                openai_used=semantic_policy,
-                semantic_policy=semantic_policy,
             )
 
         # =========================================================================
@@ -786,7 +753,7 @@ class BenefitsEngine:
             if not image_caption or self.normalizer.is_pure_greeting(image_caption):
                 message = self.cfg.get(
                     "conversation.image_without_caption_message",
-                    "Recebi sua imagem! Me conta um pouquinho: qual é a sua dúvida "
+                    "Recebi sua imagem! Me conta um pouco: qual é a sua dúvida "
                     "ou o que você precisa de ajuda em relação a ela?",
                 )
                 resp = EngineResponse(
@@ -819,6 +786,34 @@ class BenefitsEngine:
             understanding_openai_used = understanding.participated
             understanding_applied = True
 
+            if understanding.action == "COMPLETE_HANDOFF":
+                contextual_candidate = (
+                    self._validated_conversation_handoff_candidate(
+                        ctx,
+                        received_at,
+                    )
+                    if (
+                        understanding.participated
+                        and understanding.reason == "model_classified"
+                    )
+                    else None
+                )
+                if contextual_candidate is not None:
+                    return self._collected_details_handoff_response(
+                        ctx,
+                        user_id=user_id,
+                        question=original_user_text,
+                        received_at=received_at,
+                        start=start,
+                        top=contextual_candidate,
+                        ranked=[contextual_candidate],
+                        confidence=0.9,
+                        openai_used=True,
+                        decision_source="conversation_complete_handoff",
+                    )
+                # Saída inválida ou sem um turno oficial recente: nunca deixe
+                # a IA alterar o estado operacional. A mensagem segue ao RAG.
+
             if understanding.action == "NO_RESPONSE":
                 return self._informational_no_response(
                     start,
@@ -828,7 +823,7 @@ class BenefitsEngine:
             if understanding.action == "SOCIAL_SUCCESS":
                 message = self.cfg.get(
                     "conversation.image_success_message",
-                    "Que ótimo! Fico muito feliz que deu certo! 🎉 Se precisar "
+                    "Que ótimo! Fico feliz que deu certo! Se precisar "
                     "de ajuda com seus benefícios no futuro, é só me chamar.",
                 )
                 resp = EngineResponse(
@@ -853,8 +848,7 @@ class BenefitsEngine:
                     matched=True,
                     at=received_at,
                 )
-                # A conversa foi concluída; não deixe o último assunto induzir
-                # uma futura mensagem curta a herdar contexto já encerrado.
+
                 ctx.last_category = None
                 ctx.last_intent_id = None
                 ctx.last_candidate_code = None
@@ -969,16 +963,41 @@ class BenefitsEngine:
             and not understanding_applied
             and exact_before_understanding is None
         ):
-            understanding = (
-                transition_understanding
-                or self.conversation_understanding.interpret_message(
-                    raw_text,
-                    ctx.history,
-                    has_image=False,
-                )
+            understanding = self.conversation_understanding.interpret_message(
+                raw_text,
+                ctx.history,
+                has_image=False,
             )
             understanding_openai_used = understanding.participated
             understanding_applied = True
+
+            if understanding.action == "COMPLETE_HANDOFF":
+                contextual_candidate = (
+                    self._validated_conversation_handoff_candidate(
+                        ctx,
+                        received_at,
+                    )
+                    if (
+                        understanding.participated
+                        and understanding.reason == "model_classified"
+                    )
+                    else None
+                )
+                if contextual_candidate is not None:
+                    return self._collected_details_handoff_response(
+                        ctx,
+                        user_id=user_id,
+                        question=original_user_text,
+                        received_at=received_at,
+                        start=start,
+                        top=contextual_candidate,
+                        ranked=[contextual_candidate],
+                        confidence=0.9,
+                        openai_used=True,
+                        decision_source="conversation_complete_handoff",
+                    )
+                # Sem contexto oficial recente, a classificação não ganha
+                # autoridade para pausar o atendimento e o texto segue ao RAG.
 
             if understanding.action == "NO_RESPONSE":
                 return self._informational_no_response(
@@ -989,7 +1008,7 @@ class BenefitsEngine:
             if understanding.action == "SOCIAL_SUCCESS":
                 message = self.cfg.get(
                     "conversation.image_success_message",
-                    "Que ótimo! Fico muito feliz que deu certo! 🎉 Se precisar "
+                    "Que ótimo! Fico feliz que deu certo! Se precisar "
                     "de ajuda com seus benefícios no futuro, é só me chamar.",
                 )
                 resp = EngineResponse(
@@ -1125,6 +1144,20 @@ class BenefitsEngine:
                     planned_queries = (raw_text,)
                 else:
                     raw_text = understanding.resolved_query or raw_text
+                    # Uma reescrita contextual nunca pode apagar os dados do
+                    # turno atual. Isso é especialmente importante quando a
+                    # resposta anterior pediu mês, valor ou outra informação
+                    # para encaminhamento humano.
+                    if (
+                        ctx.pending_handoff_candidate_code
+                        and self.normalizer.clean(original_user_text)
+                        not in self.normalizer.clean(raw_text)
+                    ):
+                        raw_text = (
+                            f"{raw_text}. Dados informados agora pelo usuário: "
+                            f"{original_user_text}"
+                        )
+                        planned_queries = (raw_text,)
                 text_no_greeting, had_greeting = self.normalizer.strip_greetings(raw_text)
                 normalized = self.normalizer.clean(text_no_greeting)
 
@@ -1256,13 +1289,6 @@ class BenefitsEngine:
         openai_used = understanding_openai_used
         reranker_used = False
         cache_hit = False
-        semantic_cache_hit = False
-        shadow_selected_code = None
-        shadow_agreement = None
-        shadow_reason = None
-        pipeline_metrics = dict(self.vector_service.last_retrieval_metrics)
-        reranker_ms = 0.0
-        humanization_ms = 0.0
         reranker_context = self._reranker_context(ctx, context_decision)
         effective_domain_valid = bool(
             domain_result.is_valid or context_decision.is_continuation
@@ -1290,8 +1316,6 @@ class BenefitsEngine:
                 or top_intent_support >= 0.8
             )
             and self.openai_selector.available
-            and self.feature_flags.enabled("reranker", True)
-            and self.decision_mode == "active"
         ):
             candidate_codes_for_cache = [candidate.code for candidate in ranked]
             cache_query = normalized
@@ -1307,17 +1331,9 @@ class BenefitsEngine:
                 candidate_codes_for_cache,
                 self.openai_selector.model,
             )
-            if cached_decision is None:
-                cached_decision = self.semantic_cache.get(
-                    candidate_codes_for_cache,
-                    self.openai_selector.model,
-                )
-                semantic_cache_hit = cached_decision is not None
             if cached_decision is not None:
                 cache_hit = True
-                decision_source = (
-                    "semantic_cache" if semantic_cache_hit else "openai_cache"
-                )
+                decision_source = "openai_cache"
                 if cached_decision == MATCH_REJEITADO:
                     top = None
                     should_answer = False
@@ -1330,14 +1346,12 @@ class BenefitsEngine:
                         top = cached_candidate
                         should_answer = True
             else:
-                reranker_started = time.perf_counter()
                 selection = self.openai_selector.select(
                     raw_text,
                     ranked,
                     conversation_context=reranker_context,
                 )
-                reranker_ms = (time.perf_counter() - reranker_started) * 1000
-                openai_used = openai_used or selection.participated
+                openai_used = selection.participated
                 reranker_used = selection.participated
                 if selection.rejected:
                     top = None
@@ -1367,12 +1381,6 @@ class BenefitsEngine:
                             self.openai_selector.model,
                             selected.code,
                         )
-                        self.semantic_cache.set(
-                            cache_query,
-                            candidate_codes_for_cache,
-                            self.openai_selector.model,
-                            selected.code,
-                        )
                 elif selection.participated:
                     # Falha/timeout/saída inválida: preserva automaticamente a
                     # decisão original do RAG, sem propagar exceção.
@@ -1395,54 +1403,38 @@ class BenefitsEngine:
             and intent_match.score >= 0.55
             and explicit_category is None
             and top.category != intent_match.category
-            and decision_source not in {"openai", "openai_cache", "semantic_cache"}
+            and decision_source not in {"openai", "openai_cache"}
         ):
             should_answer = False
             decision_source = "rag_intent_conflict"
 
-        shadow_eligible = bool(
-            self.decision_mode == "shadow"
-            and self.feature_flags.enabled("shadow", True)
-            and self.openai_selector.available
-            and ranked
-            and effective_domain_valid
-            and not is_exact
-        )
-        if shadow_eligible:
-            shadow_started = time.perf_counter()
-            shadow = self.openai_selector.select(
-                raw_text,
-                ranked,
-                conversation_context=reranker_context,
-            )
-            shadow_duration_ms = (time.perf_counter() - shadow_started) * 1000
-            reranker_ms += shadow_duration_ms
-            shadow_selected_code = (
-                MATCH_REJEITADO if shadow.rejected else shadow.selected_code
-            )
-            pipeline_selected_code = (
-                top.code if should_answer and top is not None else MATCH_REJEITADO
-            )
-            shadow_agreement = shadow_selected_code == pipeline_selected_code
-            shadow_reason = shadow.reason
-            openai_used = openai_used or shadow.participated
-            reranker_used = reranker_used or shadow.participated
-            append_jsonl(self.shadow_log_path, {
-                "timestamp": datetime.now(timezone.utc).isoformat(),
-                "correlation_id": correlation_id_var.get(),
-                "user_id": user_id,
-                "query": raw_text,
-                "pipeline_selected_code": pipeline_selected_code,
-                "openai_selected_code": shadow_selected_code,
-                "agreement": shadow_agreement,
-                "confidence": confidence,
-                "duration_ms": round(shadow_duration_ms, 3),
-                "reason": shadow.reason,
-                "candidate_codes": [candidate.code for candidate in ranked],
-            })
-
         is_urgent = any(term in corrected_text for term in self.urgent_terms)
         resolved_intent_id = top.intent_id if top else None
+
+        # Algumas respostas oficiais pedem dados para a Equipe de Benefícios
+        # concluir a tratativa. Se o turno seguinte retorna ao mesmo documento,
+        # esses dados já são uma continuação útil: repetir a orientação cria um
+        # loop. Concluímos a coleta e deixamos o Node assumir o transbordo.
+        repeated_collection_candidate = bool(
+            should_answer
+            and top is not None
+            and self._pending_handoff_is_fresh(ctx, received_at)
+            and top.code in self.collect_then_handoff_codes
+            and self.normalizer.clean(original_user_text)
+            != self.normalizer.clean(ctx.last_user_question or "")
+        )
+        if repeated_collection_candidate:
+            return self._collected_details_handoff_response(
+                ctx,
+                user_id=user_id,
+                question=original_user_text,
+                received_at=received_at,
+                start=start,
+                top=top,
+                ranked=ranked,
+                confidence=confidence,
+                openai_used=openai_used,
+            )
 
         if should_answer:
             assert top is not None
@@ -1464,9 +1456,10 @@ class BenefitsEngine:
                 humanization_cache_hit = True
                 humanization_reason = "cache"
             else:
-                humanization_started = time.perf_counter()
-                humanization = self.generative_layer.humanize(top.answer, raw_text)
-                humanization_ms = (time.perf_counter() - humanization_started) * 1000
+                humanization = self.generative_layer.humanize(
+                    top.answer,
+                    original_user_text,
+                )
                 answer_text = humanization.text
                 humanization_used = humanization.used
                 humanization_reason = humanization.reason
@@ -1496,10 +1489,6 @@ class BenefitsEngine:
                 humanization_reason=humanization_reason,
                 humanization_cache_hit=humanization_cache_hit,
                 cache_hit=cache_hit,
-                semantic_cache_hit=semantic_cache_hit,
-                shadow_selected_code=shadow_selected_code,
-                shadow_agreement=shadow_agreement,
-                shadow_reason=shadow_reason,
                 routing_category=None,
                 category_scores={},
                 domain_valid=effective_domain_valid,
@@ -1508,10 +1497,19 @@ class BenefitsEngine:
             ctx.last_category = top.category
             ctx.last_intent_id = resolved_intent_id
             ctx.last_candidate_code = top.code
-            ctx.last_user_question = raw_text
+            ctx.last_user_question = original_user_text
             ctx.last_resolved_at = received_at
             self._clear_pending_clarification(ctx)
-            self.learning_service.register_answered(user_id, raw_text, resp)
+            if top.code in self.collect_then_handoff_codes:
+                ctx.pending_handoff_candidate_code = top.code
+                ctx.pending_handoff_at = received_at
+            else:
+                self._clear_pending_handoff(ctx)
+            self.learning_service.register_answered(
+                user_id,
+                original_user_text,
+                resp,
+            )
         else:
             resp = EngineResponse(
                 text=self.fallback_engine.build_message(),
@@ -1527,21 +1525,23 @@ class BenefitsEngine:
                 decision_source=decision_source,
                 openai_used=openai_used,
                 cache_hit=cache_hit,
-                semantic_cache_hit=semantic_cache_hit,
-                shadow_selected_code=shadow_selected_code,
-                shadow_agreement=shadow_agreement,
-                shadow_reason=shadow_reason,
                 routing_category=None,
                 category_scores={},
                 domain_valid=effective_domain_valid,
             )
             ctx.status = ConversationStatus.AGUARDANDO_ANALISTA
             self._clear_pending_clarification(ctx)
-            self.learning_service.register_unanswered(user_id, raw_text, corrected_text, ranked)
+            self._clear_pending_handoff(ctx)
+            self.learning_service.register_unanswered(
+                user_id,
+                original_user_text,
+                corrected_text,
+                ranked,
+            )
 
         self._append_turn(
             ctx,
-            question=raw_text,
+            question=original_user_text,
             delivered_answer=resp.text,
             official_answer=top.answer if should_answer and top is not None else None,
             candidate_code=top.code if should_answer and top is not None else None,
@@ -1552,14 +1552,7 @@ class BenefitsEngine:
         )
 
         resp.processing_ms = (time.perf_counter() - start) * 1000
-        resp.metrics = {
-            **pipeline_metrics,
-            "reranker_ms": round(reranker_ms, 3),
-            "humanization_ms": round(humanization_ms, 3),
-            "openai_ms": round(reranker_ms + humanization_ms, 3),
-            "python_total_ms": round(resp.processing_ms, 3),
-        }
-        self.logging_service.log_decision(user_id, raw_text, resp)
+        self.logging_service.log_decision(user_id, original_user_text, resp)
         return resp
 
 

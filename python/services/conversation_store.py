@@ -23,6 +23,13 @@ class ConversationStore:
         self.dir = directory or (cfg.project_root / "data" / "conversations")
         self.dir.mkdir(parents=True, exist_ok=True)
         self.history_max_turns = int(cfg.get("conversation.history_max_turns", 5))
+        self.collect_then_handoff_codes = {
+            str(code).strip()
+            for code in cfg.get(
+                "human_handoff.collect_then_handoff_candidate_codes",
+                [],
+            )
+        }
 
     def _path(self, user_id: str):
         safe_id = "".join(c if c.isalnum() or c in "-_." else "_" for c in user_id)
@@ -39,7 +46,21 @@ class ConversationStore:
             else datetime.now(timezone.utc)
         )
         resolved_raw = data.get("last_resolved_at")
+        pending_handoff_raw = data.get("pending_handoff_at")
         transition_excluded_raw = data.get("health_transition_excluded_at")
+        pending_handoff_code = data.get("pending_handoff_candidate_code")
+        if not pending_handoff_code and data.get("status", "NORMAL") == "NORMAL":
+            last_history_code = next(
+                (
+                    str(turn.get("candidate_code") or "")
+                    for turn in reversed(data.get("history", []))
+                    if isinstance(turn, dict) and turn.get("candidate_code")
+                ),
+                "",
+            )
+            if last_history_code in self.collect_then_handoff_codes:
+                pending_handoff_code = last_history_code
+                pending_handoff_raw = resolved_raw
         return ConversationContext(
             user_id=data.get("user_id", user_id),
             status=ConversationStatus(data.get("status", "NORMAL")),
@@ -49,6 +70,12 @@ class ConversationStore:
             last_user_question=data.get("last_user_question"),
             pending_topic=data.get("pending_topic"),
             pending_question=data.get("pending_question"),
+            pending_handoff_candidate_code=pending_handoff_code,
+            pending_handoff_at=(
+                datetime.fromisoformat(pending_handoff_raw)
+                if pending_handoff_raw
+                else None
+            ),
             clarification_turns=int(data.get("clarification_turns", 0)),
             last_user_activity_at=activity_at,
             last_resolved_at=datetime.fromisoformat(resolved_raw) if resolved_raw else None,
@@ -72,6 +99,14 @@ class ConversationStore:
             "last_user_question": ctx.last_user_question,
             "pending_topic": ctx.pending_topic,
             "pending_question": ctx.pending_question,
+            "pending_handoff_candidate_code": (
+                ctx.pending_handoff_candidate_code
+            ),
+            "pending_handoff_at": (
+                ctx.pending_handoff_at.isoformat()
+                if ctx.pending_handoff_at
+                else None
+            ),
             "clarification_turns": ctx.clarification_turns,
             "last_user_activity_at": ctx.last_user_activity_at.isoformat(),
             "last_resolved_at": (

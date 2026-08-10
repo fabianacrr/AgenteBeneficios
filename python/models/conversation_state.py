@@ -22,6 +22,8 @@ class ConversationContext:
     last_user_question: str | None = None
     pending_topic: str | None = None
     pending_question: str | None = None
+    pending_handoff_candidate_code: str | None = None
+    pending_handoff_at: datetime | None = None
     clarification_turns: int = 0
     last_user_activity_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
     last_resolved_at: datetime | None = None

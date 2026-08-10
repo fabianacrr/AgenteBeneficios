@@ -10,7 +10,12 @@ assert.strictEqual(ecosystem.apps.length, 1, "somente uma instância deve ser co
 const app = ecosystem.apps[0];
 assert.strictEqual(app.name, "agente-beneficios");
 assert.strictEqual(app.cwd, projectRoot);
-assert.strictEqual(app.script, path.join(projectRoot, "node", "bot.js"));
+assert.strictEqual(app.script, path.join("node", "bot.js"));
+assert.strictEqual(
+  app.interpreter,
+  process.execPath,
+  "PM2 deve usar explicitamente o mesmo executável Node que carregou a configuração"
+);
 assert.strictEqual(app.instances, 1);
 assert.strictEqual(app.exec_mode, "fork");
 assert.strictEqual(app.autorestart, true);

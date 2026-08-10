@@ -97,7 +97,7 @@ class BusinessHoursService {
     return `open-${calendar.toISOString().slice(0, 10)}`;
   }
 
-  recordUserMessage(userId, text, messageId, date = this.clock()) {
+  recordUserMessage(userId, text, messageId, date = this.clock(), options = {}) {
     const now = date.getTime();
     const entry = this.entries.get(userId) || {
       userId,
@@ -111,7 +111,8 @@ class BusinessHoursService {
     entry.lastSender = "user";
     entry.lastActivityAt = now;
     const openingKey = this.nextOpeningKey(date);
-    const shouldNotify = entry.noticeKey !== openingKey;
+    const requestNotice = options.requestNotice !== false;
+    const shouldNotify = requestNotice && entry.noticeKey !== openingKey;
     if (shouldNotify) entry.noticeKey = openingKey;
     this.entries.set(userId, entry);
     this._persist();
@@ -131,6 +132,50 @@ class BusinessHoursService {
     entry.lastSender = "analyst";
     entry.lastActivityAt = date.getTime();
     this._persist();
+  }
+
+  linkUserAliases(canonicalUserId, aliases = []) {
+    const ids = [canonicalUserId, ...aliases].filter(Boolean);
+    const existing = ids
+      .map((id) => this.entries.get(id))
+      .filter(Boolean);
+    if (!existing.length) return;
+
+    // A entrada mais recente define quem falou por último. Mensagens e a
+    // chave do aviso já enviado são preservadas ao migrar número <-> LID.
+    existing.sort((left, right) => (
+      (right.lastActivityAt || 0) - (left.lastActivityAt || 0)
+    ));
+    const merged = {
+      ...existing[0],
+      userId: canonicalUserId,
+      messages: [],
+      noticeKey: existing.find((entry) => entry.noticeKey)?.noticeKey || null,
+    };
+    const seenMessages = new Set();
+    for (const entry of existing) {
+      for (const message of entry.messages || []) {
+        const key = message.messageId
+          || `${message.receivedAt || 0}|${message.text || ""}`;
+        if (seenMessages.has(key)) continue;
+        seenMessages.add(key);
+        merged.messages.push(message);
+      }
+    }
+    merged.messages.sort((left, right) => (
+      (left.receivedAt || 0) - (right.receivedAt || 0)
+    ));
+    merged.messages = merged.messages.slice(-20);
+
+    for (const id of ids) this.entries.delete(id);
+    this.entries.set(canonicalUserId, merged);
+    this._persist();
+    operationalLogger.info("off_hours_aliases_merged", {
+      canonicalUserId,
+      aliases,
+      messageCount: merged.messages.length,
+      noticeAlreadySent: Boolean(merged.noticeKey),
+    });
   }
 
   _takeEntry(userId, date = this.clock()) {

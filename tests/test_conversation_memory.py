@@ -211,3 +211,42 @@ def test_store_loads_legacy_last_interaction_format(tmp_path):
     assert loaded is not None
     assert loaded.last_user_activity_at == legacy_at
     assert loaded.last_category == "vale_transporte"
+
+
+def test_store_persists_pending_collect_then_handoff_state(tmp_path):
+    now = datetime(2026, 8, 10, 11, 33, tzinfo=timezone.utc)
+    store = ConversationStore(directory=tmp_path)
+    context = ConversationContext(
+        user_id="vt-pending",
+        last_user_activity_at=now,
+        pending_handoff_candidate_code="VT004",
+        pending_handoff_at=now,
+    )
+
+    store.save(context)
+    loaded = store.load("vt-pending")
+
+    assert loaded is not None
+    assert loaded.pending_handoff_candidate_code == "VT004"
+    assert loaded.pending_handoff_at == now
+
+
+def test_store_migrates_active_vt_collection_from_schema_v2_history(tmp_path):
+    from python.utils.file_utils import write_json
+
+    now = datetime(2026, 8, 10, 11, 36, tzinfo=timezone.utc)
+    store = ConversationStore(directory=tmp_path)
+    write_json(store._path("legacy-vt-collection"), {
+        "schema_version": 2,
+        "user_id": "legacy-vt-collection",
+        "status": "NORMAL",
+        "last_user_activity_at": now.isoformat(),
+        "last_resolved_at": now.isoformat(),
+        "history": [{"candidate_code": "VT004", "matched": True}],
+    })
+
+    loaded = store.load("legacy-vt-collection")
+
+    assert loaded is not None
+    assert loaded.pending_handoff_candidate_code == "VT004"
+    assert loaded.pending_handoff_at == now

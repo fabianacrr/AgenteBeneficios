@@ -221,11 +221,7 @@ class WhatsAppConnectionManager {
     });
 
     this._disposeCurrentSocket(false);
-    // O status 405 pode ocorrer quando o processo longevo continua tentando
-    // reconectar com uma versão do WhatsApp obtida horas antes. Um restart
-    // funcionava porque limpava este cache. Agora a própria reconexão força
-    // uma consulta de versão, limitada por cooldown para não sobrecarregar o
-    // endpoint durante uma indisponibilidade prolongada.
+   
     const now = Date.now();
     if (
       statusCode === 405

@@ -220,6 +220,45 @@ async function main() {
   assert(nightNotices.length === 1, "aviso noturno é enviado uma única vez por colaborador");
   assert(!nightManager.isPaused(nightUser, false), "aviso noturno não ativa fallback nem trava humana");
 
+  const replayHours = new BusinessHoursService({
+    persist: false,
+    clock: () => nightNow,
+    timezone: "America/Recife",
+  });
+  const replayNotices = [];
+  const replayHandler = createMessagesUpsertHandler(
+    new ConversationManager({ persist: false }),
+    { push: () => { throw new Error("histórico noturno não deve alcançar o buffer"); } },
+    new BotMessageTracker(),
+    async () => {},
+    replayHours,
+    async (userId, text) => replayNotices.push({ userId, text })
+  );
+  const replayUser = "5511000000001@s.whatsapp.net";
+  await replayHandler({
+    type: "append",
+    messages: [{
+      key: { remoteJid: replayUser, fromMe: false, id: "REPLAY_NIGHT" },
+      messageTimestamp: new Date("2026-07-20T21:30:00Z").getTime() / 1000,
+      message: { conversation: "Mensagem recuperada do histórico" },
+    }],
+  });
+  assert(
+    replayNotices.length === 0,
+    "sincronização de histórico não envia aviso noturno retrospectivo"
+  );
+  await replayHandler({
+    type: "notify",
+    messages: [{
+      key: { remoteJid: replayUser, fromMe: false, id: "LIVE_NIGHT" },
+      message: { conversation: "Nova mensagem ao vivo" },
+    }],
+  });
+  assert(
+    replayNotices.length === 1,
+    "após histórico, primeira mensagem noturna ao vivo ainda recebe um único aviso"
+  );
+
   let morningNow = new Date("2026-07-21T11:00:00Z");
   const startupHours = new BusinessHoursService({
     persist: false,
@@ -289,6 +328,23 @@ async function main() {
   assert(buffered[0].userId === "5511999999999@s.whatsapp.net", "preserva qualquer número individual de teste");
   assert(buffered[0].text === "dúvida", "repassa o texto limpo ao message_buffer");
 
+  const beforeDuplicate = buffered.length;
+  const repeatedMessage = {
+    key: {
+      remoteJid: "5511999999998@s.whatsapp.net",
+      fromMe: false,
+      id: "REDELIVERED_NOTIFY",
+    },
+    message: { conversation: "mensagem retransmitida" },
+  };
+  await handler({ type: "notify", messages: [repeatedMessage] });
+  await handler({ type: "notify", messages: [repeatedMessage] });
+  assert(
+    buffered.length === beforeDuplicate + 1,
+    "retransmissão notify com o mesmo messageId entra uma única vez no buffer"
+  );
+
+  const bufferedBeforeAssistance = buffered.length;
   const assistedUser = "5511888888888@s.whatsapp.net";
   const tracked = tracker.begin(assistedUser, "resposta automática");
   tracker.confirm(tracked, { key: { id: "BOT_MESSAGE_ID" } });
@@ -322,7 +378,10 @@ async function main() {
       message: { conversation: "Obrigado" },
     }],
   });
-  assert(buffered.length === 1, "mensagem do usuário pausado não entra no buffer");
+  assert(
+    buffered.length === bufferedBeforeAssistance,
+    "mensagem do usuário pausado não entra no buffer"
+  );
 
   await handler({
     type: "notify",
@@ -341,7 +400,10 @@ async function main() {
       message: { conversation: "Nova dúvida" },
     }],
   });
-  assert(buffered.length === 2, "mensagem volta ao buffer após reativação");
+  assert(
+    buffered.length === bufferedBeforeAssistance + 1,
+    "mensagem volta ao buffer após reativação"
+  );
 
   const reactionUser = "5511555555555@s.whatsapp.net";
   await handler({

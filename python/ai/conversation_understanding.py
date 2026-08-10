@@ -39,6 +39,12 @@ Escolha exatamente uma ação:
   seguro e não permite acrescentar operadora, produto ou detalhe ausente.
 - HUMAN_HANDOFF: a mensagem possui texto, mas é impossível compreender o pedido
   mesmo considerando o histórico.
+- COMPLETE_HANDOFF: a última resposta oficial pediu informações para concluir
+  uma solicitação ou encaminhá-la à Equipe de Benefícios, e a mensagem atual
+  fornece essas informações ou confirma que as verificações solicitadas já
+  foram feitas. Use o histórico completo para reconhecer respostas distribuídas
+  em dois ou mais turnos. Não use esta ação para uma nova dúvida ou mudança de
+  assunto.
 
 Regras de contexto:
 - Leia também as mensagens do assistente. Se ele apresentou um menu, resolva
@@ -46,6 +52,12 @@ Regras de contexto:
 - "sim", "não", "esse", "ele", "o primeiro" e frases semelhantes só podem
   herdar significado quando o histórico realmente sustentar a referência.
 - Preserve produto, problema, negação, valor e condição escritos pelo usuário.
+- Ao resolver uma continuação, preserve também toda informação nova do turno
+  atual (por exemplo mês, data, valor, unidade ou confirmação). Nunca substitua
+  "junho e julho" apenas pela dúvida anterior; combine assunto anterior e dados
+  atuais na consulta resolvida.
+- Se a última resposta do assistente pediu dados e o usuário os forneceu, trate
+  a mensagem como SEARCH_RAG contextualizado, sem repetir nem apagar os dados.
 - Preencha `context_topic` com o benefício discutido quando ele puder ser
   identificado pela mensagem atual ou pelo histórico. Não peça novamente qual
   é o benefício quando o histórico já informar o tópico.
@@ -98,6 +110,7 @@ class ConversationUnderstandingLayer:
         "SEARCH_RAG",
         "ASK_CLARIFICATION",
         "HUMAN_HANDOFF",
+        "COMPLETE_HANDOFF",
     )
 
     def __init__(self, client: Any = None) -> None:
@@ -303,6 +316,10 @@ class ConversationUnderstandingLayer:
                 "assistant": str(turn.get("delivered_answer") or "")[:1200],
                 "category": turn.get("category"),
                 "intent_id": turn.get("intent_id"),
+                "official_answer": str(
+                    turn.get("official_answer") or ""
+                )[:1200],
+                "candidate_code": turn.get("candidate_code"),
             }
             for turn in (history or [])[-3:]
         ]

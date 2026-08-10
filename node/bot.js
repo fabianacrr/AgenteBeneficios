@@ -143,7 +143,7 @@ async function resolveBufferedMessage(
       engineResponse = {
         text: config.get(
           "conversation.acknowledgement_message",
-          "Por nada! 😊 Se precisar de outra ajuda com seus benefícios, é só me chamar."
+          "Por nada! Se precisar de outra ajuda com seus benefícios, é só me chamar."
         ),
         matched: true,
         confidence: 1,
@@ -576,9 +576,39 @@ function createMessagesUpsertHandler(
     config.get("human_handoff.resume_commands", ["#fechar", "#voltarbot"])
       .map((command) => String(command).trim().toLowerCase())
   );
+  const inboundDedupMs = Math.max(
+    1,
+    Number(config.get("whatsapp.inbound_dedup_seconds", 3600))
+  ) * 1000;
+  const inboundDedupMaxEntries = Math.max(
+    100,
+    Number(config.get("whatsapp.inbound_dedup_max_entries", 10000))
+  );
+  const seenInboundMessageIds = new Map();
+
+  const isDuplicateInbound = (msg) => {
+    const messageId = msg.key?.id;
+    if (!messageId) return false;
+    const now = Date.now();
+    const knownUntil = seenInboundMessageIds.get(messageId) || 0;
+    if (knownUntil > now) return true;
+    seenInboundMessageIds.set(messageId, now + inboundDedupMs);
+    while (seenInboundMessageIds.size > inboundDedupMaxEntries) {
+      const oldest = seenInboundMessageIds.keys().next().value;
+      if (oldest === undefined) break;
+      seenInboundMessageIds.delete(oldest);
+    }
+    return false;
+  };
 
   return async ({ messages = [], type }) => {
     if (type !== "notify" && type !== "append") return;
+
+    if (type === "append" && messages.length) {
+      operationalLogger.info("history_batch_received", {
+        messageCount: messages.length,
+      });
+    }
 
     const orderedMessages = type === "append"
       ? [...messages].sort(
@@ -587,21 +617,31 @@ function createMessagesUpsertHandler(
       : messages;
 
     for (const msg of orderedMessages) {
-      healthMonitor?.recordReceived();
       const rawUserId = extractUserId(msg);
       const userId = identityResolver?.resolveMessage(msg) || rawUserId;
-      if (type === "notify" && userId && msg.key?.fromMe !== true) {
-        correlationRegistry.begin(userId, msg.key?.id || null);
+      if (type === "notify") {
+        if (isDuplicateInbound(msg)) {
+          operationalLogger.warn("duplicate_inbound_suppressed", {
+            userId: userId || null,
+            rawUserId: rawUserId || null,
+            messageId: msg.key?.id || null,
+          });
+          continue;
+        }
+        healthMonitor?.recordReceived();
+        if (userId && msg.key?.fromMe !== true) {
+          correlationRegistry.begin(userId, msg.key?.id || null);
+        }
+        operationalLogger.info("message_received", {
+          userId: userId || null,
+          rawUserId: rawUserId || null,
+          remoteJidAlt: msg.key?.remoteJidAlt || null,
+          messageId: msg.key?.id || null,
+          fromMe: msg.key?.fromMe === true,
+          upsertType: type,
+        });
+        console.log("[WhatsApp] Mensagem recebida de:", userId || "remetente desconhecido");
       }
-      operationalLogger.info("message_received", {
-        userId: userId || null,
-        rawUserId: rawUserId || null,
-        remoteJidAlt: msg.key?.remoteJidAlt || null,
-        messageId: msg.key?.id || null,
-        fromMe: msg.key?.fromMe === true,
-        upsertType: type,
-      });
-      console.log("[WhatsApp] Mensagem recebida de:", userId || "remetente desconhecido");
 
       if (!userId) {
         console.log("[WhatsApp] Mensagem ignorada: remetente não identificado.");
@@ -649,14 +689,16 @@ function createMessagesUpsertHandler(
         if (!businessHours || businessHours.isOpen(eventDate) || !businessHours.isRecent(eventDate)) continue;
         const historicalText = extractText(msg);
         if (!historicalText) continue;
-        const queued = businessHours.recordUserMessage(userId, historicalText, msg.key?.id, eventDate);
-        if (queued.shouldNotify && !businessHours.isOpen()) {
-          try {
-            await sendOffHoursNotice(userId, queued.noticeMessage);
-          } catch (error) {
-            businessHours.allowNoticeRetry(userId);
-          }
-        }
+        // O histórico é analisado como um lote. Não envia aviso retrospectivo
+        // antes de sabermos se a última mensagem do chat foi do colaborador ou
+        // do analista. Uma nova mensagem ao vivo ainda poderá solicitar o aviso.
+        businessHours.recordUserMessage(
+          userId,
+          historicalText,
+          msg.key?.id,
+          eventDate,
+          { requestNotice: false }
+        );
         console.log(`[WhatsApp] Mensagem histórica noturna recuperada para ${userId}.`);
         continue;
       }
@@ -814,14 +856,15 @@ async function main() {
   const conversationManager = new ConversationManager({
     onAutoFinalize: resetEngineConversation,
   });
+  const businessHours = new BusinessHoursService();
   const identityResolver = new JidIdentityResolver({
-    onLinked: (canonical, aliases) => (
-      conversationManager.linkUserAliases(canonical, aliases)
-    ),
+    onLinked: (canonical, aliases) => {
+      conversationManager.linkUserAliases(canonical, aliases);
+      businessHours.linkUserAliases(canonical, aliases);
+    },
   });
   const botMessageTracker = new BotMessageTracker({ persist: true });
   const automaticResponseDeduplicator = new AutomaticResponseDeduplicator();
-  const businessHours = new BusinessHoursService();
   const supervisedLearning = new SupervisedLearningCapture();
 
   let sock;

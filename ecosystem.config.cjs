@@ -7,8 +7,11 @@ module.exports = {
     {
       name: "agente-beneficios",
       cwd: projectRoot,
-      script: path.join(projectRoot, "node", "bot.js"),
-      interpreter: "node",
+      // Caminho relativo evita que o PM2 transforme caminhos contendo espaços
+      // e parênteses em `/usr/bin/bash -c ...` e depois tente interpretar o
+      // binário Bash como JavaScript. O cwd acima continua sendo a raiz.
+      script: path.join("node", "bot.js"),
+      interpreter: process.execPath,
       exec_mode: "fork",
       instances: 1,
       autorestart: true,

@@ -5,6 +5,7 @@ __pycache__/
 *.py[cod]
 node/.auth_session/
 node/auth_info_baileys/
+node/auth_info_baileys_backup_*/
 node/node_modules/
 data/decision_cache.sqlite3*
 data/semantic_cache.sqlite3*

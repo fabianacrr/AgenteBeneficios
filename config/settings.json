@@ -43,6 +43,8 @@
     "connect_timeout_seconds": 20,
     "send_timeout_seconds": 65,
     "duplicate_response_window_seconds": 90,
+    "inbound_dedup_seconds": 3600,
+    "inbound_dedup_max_entries": 10000,
     "manual_message_max_age_seconds": 1800,
     "heartbeat_timeout_seconds": 10,
     "heartbeat_failure_threshold": 2,
@@ -104,6 +106,7 @@
     "completion_reactions": ["✅"],
     "outbound_tracking_seconds": 3600,
     "candidate_codes": ["RH002"],
+    "collect_then_handoff_candidate_codes": ["VT002", "VT003", "VT004", "VT015"],
     "request_phrases": [
       "atendente",
       "atendimento humano",
