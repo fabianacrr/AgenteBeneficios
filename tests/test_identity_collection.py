@@ -53,6 +53,9 @@ def test_question_waits_for_full_name_and_unit_then_resumes_original_rag():
     context = engine.get_context("identified-user")
 
     assert identification.intent_id == "coleta_identificacao"
+    assert identification.text.startswith(
+        "Olá! Sou o Agente de Benefícios"
+    )
     assert "Nome completo" in identification.text
     assert "Unidade" in identification.text
     assert answer.matched is True
@@ -112,6 +115,54 @@ def test_local_identity_fallback_accepts_the_requested_labeled_format():
 
     assert result.full_name == "Ana Beatriz Souza"
     assert result.unit == "Maracanaú"
+
+
+def test_greeting_addressed_to_analyst_name_waits_silently_for_human():
+    engine = enabled_engine()
+
+    response = engine.process(
+        "addressed-greeting",
+        "Priscylla, bom dia! Tudo bem?",
+    )
+    context = engine.get_context("addressed-greeting")
+
+    assert response.suppress_response is True
+    assert response.fallback is True
+    assert response.intent_id == "mensagem_direcionada_analista"
+    assert context.status == ConversationStatus.AGUARDANDO_ANALISTA
+    assert context.awaiting_identity is False
+    assert context.pending_identity_question is None
+
+
+def test_confirmation_addressed_to_analyst_is_silent_and_restores_handoff():
+    understanding = IdentityAwareUnderstanding([], action="WAIT_ANALYST")
+    engine = enabled_engine(understanding)
+
+    response = engine.process(
+        "reply-to-priscila",
+        "Bom dia Priscila\nFoi sim",
+    )
+    context = engine.get_context("reply-to-priscila")
+
+    assert response.suppress_response is True
+    assert response.human_handoff is True
+    assert response.fallback is True
+    assert response.intent_id == "mensagem_direcionada_analista"
+    assert context.status == ConversationStatus.AGUARDANDO_ANALISTA
+    assert context.awaiting_identity is False
+
+
+def test_analyst_name_inside_real_question_does_not_force_silence_when_model_rejects():
+    understanding = IdentityAwareUnderstanding([], action="SEARCH_RAG")
+    engine = enabled_engine(understanding)
+
+    response = engine.process(
+        "analyst-mentioned-in-question",
+        "Priscila comentou do VT, mas meu cartão continua sem crédito. O que faço?",
+    )
+
+    assert response.suppress_response is False
+    assert response.intent_id == "coleta_identificacao"
 
 
 def test_identity_and_pending_question_survive_python_process_restart(tmp_path):

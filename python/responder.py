@@ -17,6 +17,7 @@ import time
 import hashlib
 import re
 import uuid
+from difflib import SequenceMatcher
 from collections.abc import Callable
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
@@ -508,6 +509,42 @@ class BenefitsEngine:
         resp.processing_ms = (time.perf_counter() - start) * 1000
         return resp
 
+    def _welcome_response(
+        self,
+        ctx: ConversationContext,
+        *,
+        question: str,
+        received_at: datetime,
+        start: float,
+    ) -> EngineResponse:
+        greetings_data = read_json(
+            self.cfg.knowledge_file("greetings.json"),
+            {},
+        )
+        message = str(greetings_data.get("welcome_message", ""))
+        ctx.greeted = True
+        self._append_turn(
+            ctx,
+            question=question,
+            delivered_answer=message,
+            official_answer=None,
+            candidate_code=None,
+            category=None,
+            intent_id=None,
+            matched=True,
+            at=received_at,
+        )
+        resp = EngineResponse(
+            text=message,
+            matched=True,
+            confidence=1.0,
+            category=None,
+            intent_id=None,
+            top_candidate=None,
+        )
+        resp.processing_ms = (time.perf_counter() - start) * 1000
+        return resp
+
     def _is_substantive_identity_gate_message(self, raw_text: str) -> bool:
         text_without_greeting, _ = self.normalizer.strip_greetings(raw_text)
         normalized = self.normalizer.clean(text_without_greeting)
@@ -515,7 +552,27 @@ class BenefitsEngine:
             return False
         if ConversationUnderstandingLayer.is_explicit_social_success(raw_text):
             return False
-        return True
+        configured_handoff_phrases = {
+            self.normalizer.clean(phrase)
+            for phrase in self.cfg.get("human_handoff.request_phrases", [])
+        }
+        if any(
+            phrase and phrase in normalized
+            for phrase in configured_handoff_phrases
+        ):
+            return True
+        concepts = self.synonym_expander.concepts_in_text(normalized)
+        domain_result = self.domain_classifier.classify(normalized, concepts)
+        explicit_category = self.category_classifier.best_category(normalized)
+        intent_match = self.intent_extractor.extract(normalized)
+        has_supported_intent = bool(
+            intent_match is not None and intent_match.score >= 0.35
+        )
+        return bool(
+            domain_result.is_valid
+            or explicit_category is not None
+            or has_supported_intent
+        )
 
     def _extract_identity(self, raw_text: str):
         extractor = getattr(
@@ -526,6 +583,61 @@ class BenefitsEngine:
         if callable(extractor):
             return extractor(raw_text)
         return ConversationUnderstandingLayer._local_identity_fallback(raw_text)
+
+    def _may_be_addressed_to_analyst(self, raw_text: str) -> bool:
+        configured_names = {
+            self.normalizer.clean(name)
+            for name in self.cfg.get("conversation.analyst_names", [])
+            if self.normalizer.clean(name)
+        }
+        if not configured_names:
+            return False
+        tokens = self.normalizer.clean(raw_text).split()
+        return any(
+            token == name
+            or SequenceMatcher(None, token, name).ratio() >= 0.72
+            for token in tokens
+            for name in configured_names
+        )
+
+    def _wait_for_analyst_response(
+        self,
+        ctx: ConversationContext,
+        *,
+        question: str,
+        received_at: datetime,
+        start: float,
+        openai_used: bool,
+    ) -> EngineResponse:
+        resp = EngineResponse(
+            text="",
+            matched=False,
+            confidence=0.9,
+            category="conversation",
+            intent_id="mensagem_direcionada_analista",
+            top_candidate=None,
+            fallback=True,
+            domain_valid=True,
+            openai_used=openai_used,
+            suppress_response=True,
+            human_handoff=True,
+            decision_status="AGUARDANDO_ANALISTA",
+            decision_source="conversation_wait_analyst",
+        )
+        ctx.status = ConversationStatus.AGUARDANDO_ANALISTA
+        self._append_turn(
+            ctx,
+            question=question,
+            delivered_answer="",
+            official_answer=None,
+            candidate_code=None,
+            category="conversation",
+            intent_id="mensagem_direcionada_analista",
+            matched=False,
+            at=received_at,
+        )
+        resp.processing_ms = (time.perf_counter() - start) * 1000
+        return resp
 
     @staticmethod
     def _informational_no_response(
@@ -790,6 +902,35 @@ class BenefitsEngine:
             return self._informational_no_response(start)
 
         identity_enabled = self.identity_collection_enabled
+        if (
+            identity_enabled
+            and not ctx.awaiting_identity
+            and self._may_be_addressed_to_analyst(raw_text)
+        ):
+            analyst_understanding = (
+                self.conversation_understanding.interpret_message(
+                    raw_text,
+                    ctx.history,
+                    has_image=False,
+                )
+            )
+            model_confirmed = bool(
+                analyst_understanding.action == "WAIT_ANALYST"
+                and analyst_understanding.reason == "model_classified"
+            )
+            safe_local_contingency = bool(
+                analyst_understanding.reason != "model_classified"
+                and len(self.normalizer.clean(raw_text).split()) <= 20
+            )
+            if model_confirmed or safe_local_contingency:
+                return self._wait_for_analyst_response(
+                    ctx,
+                    question=raw_text,
+                    received_at=received_at,
+                    start=start,
+                    openai_used=analyst_understanding.participated,
+                )
+
         if identity_enabled and ctx.awaiting_identity:
             identity = self._extract_identity(raw_text)
             if identity.full_name:
@@ -832,10 +973,29 @@ class BenefitsEngine:
                 raw_text = remaining
                 original_user_text = remaining
 
+        identity_gate_message = self._is_substantive_identity_gate_message(
+            raw_text
+        )
+        social_remainder, had_social_greeting = self.normalizer.strip_greetings(
+            raw_text
+        )
+        if (
+            identity_enabled
+            and not self._identity_complete(ctx)
+            and not identity_gate_message
+            and had_social_greeting
+            and len(self.normalizer.clean(social_remainder).split()) <= 3
+        ):
+            return self._welcome_response(
+                ctx,
+                question=raw_text,
+                received_at=received_at,
+                start=start,
+            )
         elif (
             identity_enabled
             and not self._identity_complete(ctx)
-            and self._is_substantive_identity_gate_message(raw_text)
+            and identity_gate_message
         ):
             ctx.awaiting_identity = True
             ctx.pending_identity_question = raw_text
@@ -1053,25 +1213,12 @@ class BenefitsEngine:
         normalized = self.normalizer.clean(text_no_greeting)
 
         if not normalized:
-            greetings_data = read_json(self.cfg.knowledge_file("greetings.json"), {})
-            ctx.greeted = True
-            self._append_turn(
+            return self._welcome_response(
                 ctx,
                 question=raw_text,
-                delivered_answer=greetings_data.get("welcome_message", ""),
-                official_answer=None,
-                candidate_code=None,
-                category=None,
-                intent_id=None,
-                matched=True,
-                at=received_at,
+                received_at=received_at,
+                start=start,
             )
-            resp = EngineResponse(
-                text=greetings_data.get("welcome_message", ""),
-                matched=True, confidence=1.0, category=None, intent_id=None, top_candidate=None,
-            )
-            resp.processing_ms = (time.perf_counter() - start) * 1000
-            return resp
 
         if had_greeting:
             ctx.greeted = True

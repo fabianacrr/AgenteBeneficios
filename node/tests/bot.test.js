@@ -3,6 +3,7 @@ const os = require("os");
 const path = require("path");
 const {
   AutomaticResponseDeduplicator,
+  applySuppressedEngineState,
   BotMessageTracker,
   createCompletionReactionHandler,
   createMessagesUpsertHandler,
@@ -99,6 +100,25 @@ async function main() {
   assert(
     !shouldSuppressEngineResponse({ text: "Resposta oficial", suppress_response: false }),
     "resposta oficial normal continua sendo enviada"
+  );
+  const silentHandoffManager = new ConversationManager({ persist: false });
+  const silentHandoffUser = "analyst-directed@s.whatsapp.net";
+  silentHandoffManager.markProcessing(silentHandoffUser);
+  const silentHandoffApplied = applySuppressedEngineState(
+    silentHandoffManager,
+    silentHandoffUser,
+    {
+      text: "",
+      suppress_response: true,
+      fallback: true,
+      human_handoff: true,
+    },
+    "Bom dia Priscila\nFoi sim"
+  );
+  assert(
+    silentHandoffApplied
+      && silentHandoffManager.getStatus(silentHandoffUser) === STATUS.AGUARDANDO_ANALISTA,
+    "mensagem dirigida à analista fica silenciosa e restaura AGUARDANDO_ANALISTA"
   );
 
   assert(

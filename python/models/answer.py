@@ -37,6 +37,7 @@ class EngineResponse:
     humanization_cache_hit: bool = False
     cache_hit: bool = False
     suppress_response: bool = False
+    human_handoff: bool = False
     routing_category: str | None = None
     category_scores: dict[str, float] = field(default_factory=dict)
     correlation_id: str | None = None

@@ -45,6 +45,11 @@ Escolha exatamente uma ação:
   foram feitas. Use o histórico completo para reconhecer respostas distribuídas
   em dois ou mais turnos. Não use esta ação para uma nova dúvida ou mudança de
   assunto.
+- WAIT_ANALYST: a mensagem está claramente dirigida a uma analista humana pelo
+  nome, ou responde/confirma algo perguntado manualmente por ela. O bot deve
+  permanecer em silêncio e devolver a conversa ao atendimento humano. Exemplos:
+  "Bom dia Priscila, foi sim", "Nicolly, já conferi". Não use quando o nome é
+  apenas citado em terceira pessoa dentro de uma dúvida feita ao bot.
 
 Regras de contexto:
 - Leia também as mensagens do assistente. Se ele apresentou um menu, resolva
@@ -127,6 +132,7 @@ class ConversationUnderstandingLayer:
         "ASK_CLARIFICATION",
         "HUMAN_HANDOFF",
         "COMPLETE_HANDOFF",
+        "WAIT_ANALYST",
     )
 
     def __init__(self, client: Any = None) -> None:

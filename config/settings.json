@@ -100,11 +100,12 @@
     "max_clarification_turns": 1,
     "identity_collection": {
       "enabled": true,
-      "request_message": "Antes de continuar, por favor, informe em uma única mensagem:\n\n*Nome completo:*\n*Unidade onde trabalha:*\n\nAssim consigo registrar corretamente seu atendimento e, se necessário, encaminhá-lo para a Equipe de Benefícios.",
+      "request_message": "Olá! Sou o Agente de Benefícios e vou te ajudar com a sua dúvida.\n\nAntes de continuar, por favor, informe em uma única mensagem:\n\n*Nome completo:*\n*Unidade onde trabalha:*\n\nAssim consigo registrar corretamente seu atendimento e, se necessário, encaminhá-lo para a Equipe de Benefícios.",
       "missing_name_message": "Obrigado! Agora preciso que você informe também o seu *nome completo*.",
       "missing_unit_message": "Obrigado! Agora preciso que você informe também a *unidade onde trabalha*.",
       "missing_both_message": "Não consegui identificar os dois dados. Por favor, envie em uma única mensagem:\n\n*Nome completo:* seu nome e sobrenome\n*Unidade:* unidade onde trabalha"
     },
+    "analyst_names": ["Pryscilla", "Priscila", "Nicolly", "Rômulo", "Romulo"],
     "states": ["NORMAL", "BOT_RESPONDENDO", "AGUARDANDO_ANALISTA", "EM_ATENDIMENTO", "FINALIZADO"]
   },
   "human_handoff": {

@@ -110,6 +110,27 @@ function shouldSuppressEngineResponse(engineResponse) {
     || (typeof engineResponse?.text === "string" && !engineResponse.text.trim());
 }
 
+function applySuppressedEngineState(
+  conversationManager,
+  userId,
+  engineResponse,
+  originalText
+) {
+  const handoffReason = humanHandoffReason(engineResponse, originalText);
+  const shouldHandoff = Boolean(
+    handoffReason || engineResponse?.human_handoff === true
+  );
+  if (shouldHandoff) {
+    conversationManager.markAwaitingAnalyst(
+      userId,
+      handoffReason || "analyst_directed_message"
+    );
+  } else {
+    conversationManager.markDone(userId, false);
+  }
+  return shouldHandoff;
+}
+
 async function resolveBufferedMessage(
   userId,
   initialText,
@@ -969,12 +990,18 @@ async function main() {
       }
 
       if (shouldSuppressEngineResponse(engineResponse)) {
-        conversationManager.markDone(userId, false);
+        const suppressedHumanHandoff = applySuppressedEngineState(
+          conversationManager,
+          userId,
+          engineResponse,
+          joinedText
+        );
         operationalLogger.info("pipeline_response_suppressed", {
           userId,
           correlationId,
           durationMs: Date.now() - processingStartedAt,
           intentId: engineResponse?.intent_id || null,
+          humanHandoff: suppressedHumanHandoff,
         });
         correlationRegistry.complete(userId);
         return;
@@ -1234,6 +1261,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  applySuppressedEngineState,
   AutomaticResponseDeduplicator,
   BotMessageTracker,
   HistoryReconciliationGate,
