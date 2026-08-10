@@ -76,6 +76,10 @@ class ConversationStore:
                 if pending_handoff_raw
                 else None
             ),
+            identity_full_name=data.get("identity_full_name"),
+            identity_unit=data.get("identity_unit"),
+            awaiting_identity=bool(data.get("awaiting_identity", False)),
+            pending_identity_question=data.get("pending_identity_question"),
             clarification_turns=int(data.get("clarification_turns", 0)),
             last_user_activity_at=activity_at,
             last_resolved_at=datetime.fromisoformat(resolved_raw) if resolved_raw else None,
@@ -107,6 +111,10 @@ class ConversationStore:
                 if ctx.pending_handoff_at
                 else None
             ),
+            "identity_full_name": ctx.identity_full_name,
+            "identity_unit": ctx.identity_unit,
+            "awaiting_identity": ctx.awaiting_identity,
+            "pending_identity_question": ctx.pending_identity_question,
             "clarification_turns": ctx.clarification_turns,
             "last_user_activity_at": ctx.last_user_activity_at.isoformat(),
             "last_resolved_at": (

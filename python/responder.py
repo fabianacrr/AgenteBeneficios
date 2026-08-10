@@ -133,6 +133,9 @@ class BenefitsEngine:
             )
             if str(code).strip()
         }
+        self.identity_collection_enabled = bool(
+            self.cfg.get("conversation.identity_collection.enabled", True)
+        )
         self.reset_on_local_day_change = bool(
             self.cfg.get("conversation.reset_on_local_day_change", True)
         )
@@ -465,6 +468,66 @@ class BenefitsEngine:
         )
 
     @staticmethod
+    def _identity_complete(ctx: ConversationContext) -> bool:
+        return bool(ctx.identity_full_name and ctx.identity_unit)
+
+    def _identity_collection_response(
+        self,
+        ctx: ConversationContext,
+        *,
+        question: str,
+        message_key: str,
+        received_at: datetime,
+        start: float,
+        openai_used: bool = False,
+    ) -> EngineResponse:
+        message = str(self.cfg.get(message_key, ""))
+        resp = EngineResponse(
+            text=message,
+            matched=True,
+            confidence=1.0,
+            category="conversation",
+            intent_id="coleta_identificacao",
+            top_candidate=None,
+            domain_valid=True,
+            openai_used=openai_used,
+            decision_status="AGUARDANDO_DADOS",
+            decision_source="identity_collection",
+        )
+        self._append_turn(
+            ctx,
+            question=question,
+            delivered_answer=message,
+            official_answer=None,
+            candidate_code=None,
+            category="conversation",
+            intent_id="coleta_identificacao",
+            matched=True,
+            at=received_at,
+        )
+        resp.processing_ms = (time.perf_counter() - start) * 1000
+        return resp
+
+    def _is_substantive_identity_gate_message(self, raw_text: str) -> bool:
+        text_without_greeting, _ = self.normalizer.strip_greetings(raw_text)
+        normalized = self.normalizer.clean(text_without_greeting)
+        if not normalized or re.fullmatch(r"(?:opcao\s*)?\d{1,2}", normalized):
+            return False
+        if ConversationUnderstandingLayer.is_explicit_social_success(raw_text):
+            return False
+        return True
+
+    def _extract_identity(self, raw_text: str):
+        extractor = getattr(
+            self.conversation_understanding,
+            "extract_identity",
+            None,
+        )
+        if callable(extractor):
+            return extractor(raw_text)
+        return ConversationUnderstandingLayer._local_identity_fallback(raw_text)
+
+    @staticmethod
     def _informational_no_response(
         start: float,
         *,
@@ -725,6 +788,64 @@ class BenefitsEngine:
         )
         if callable(informational_detector) and informational_detector(raw_text):
             return self._informational_no_response(start)
+
+        identity_enabled = self.identity_collection_enabled
+        if identity_enabled and ctx.awaiting_identity:
+            identity = self._extract_identity(raw_text)
+            if identity.full_name:
+                ctx.identity_full_name = identity.full_name
+            if identity.unit:
+                ctx.identity_unit = identity.unit
+
+            if not self._identity_complete(ctx):
+                if not ctx.identity_full_name and not ctx.identity_unit:
+                    message_key = (
+                        "conversation.identity_collection.missing_both_message"
+                    )
+                elif not ctx.identity_full_name:
+                    message_key = (
+                        "conversation.identity_collection.missing_name_message"
+                    )
+                else:
+                    message_key = (
+                        "conversation.identity_collection.missing_unit_message"
+                    )
+                return self._identity_collection_response(
+                    ctx,
+                    question="[dados de identificação recebidos]",
+                    message_key=message_key,
+                    received_at=received_at,
+                    start=start,
+                    openai_used=identity.participated,
+                )
+
+            pending_question = str(ctx.pending_identity_question or "").strip()
+            ctx.awaiting_identity = False
+            ctx.pending_identity_question = None
+            remaining = str(identity.remaining_message or "").strip()
+            if pending_question:
+                raw_text = pending_question
+                if remaining:
+                    raw_text = f"{pending_question}\n{remaining}"
+                original_user_text = raw_text
+            elif remaining:
+                raw_text = remaining
+                original_user_text = remaining
+
+        elif (
+            identity_enabled
+            and not self._identity_complete(ctx)
+            and self._is_substantive_identity_gate_message(raw_text)
+        ):
+            ctx.awaiting_identity = True
+            ctx.pending_identity_question = raw_text
+            return self._identity_collection_response(
+                ctx,
+                question=raw_text,
+                message_key="conversation.identity_collection.request_message",
+                received_at=received_at,
+                start=start,
+            )
 
         # Política temporária de negócio: qualquer dúvida identificável como
         # Plano de Saúde deve receber o contato de transição antes de RAG,

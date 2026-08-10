@@ -90,6 +90,13 @@ regra, valor, prazo ou informação ausente. Se houver pedido, dúvida ou relato
 de problema, prefira SEARCH_RAG a NO_RESPONSE. Em caso de dúvida entre
 SOCIAL_SUCCESS e NO_RESPONSE, escolha NO_RESPONSE."""
 
+IDENTITY_PROMPT = """Extraia somente dados de identificação explicitamente
+escritos pelo colaborador. Não invente, complete ou deduza nomes e unidades.
+`full_name` deve conter nome e sobrenome de uma pessoa. `unit` é a unidade,
+filial, cidade ou local de trabalho informado. Texto que não pertença a esses
+campos deve ir em `remaining_message`. Retorne strings vazias quando o dado
+não estiver presente."""
+
 
 @dataclass(frozen=True)
 class UnderstandingResult:
@@ -101,6 +108,15 @@ class UnderstandingResult:
     participated: bool = False
     reason: str = "local_fallback"
     health_transition_relation: str = "UNCLEAR"
+
+
+@dataclass(frozen=True)
+class IdentityResult:
+    full_name: str = ""
+    unit: str = ""
+    remaining_message: str = ""
+    participated: bool = False
+    reason: str = "local_fallback"
 
 
 class ConversationUnderstandingLayer:
@@ -151,6 +167,96 @@ class ConversationUnderstandingLayer:
     @property
     def available(self) -> bool:
         return bool(self.enabled and self.api_key and self.client is not None)
+
+    @staticmethod
+    def _valid_full_name(value: str) -> str:
+        clean = " ".join(str(value or "").split()).strip(" ,;:-")
+        words = re.findall(r"[A-Za-zÀ-ÖØ-öø-ÿ]+", clean)
+        if len(words) < 2 or any(character.isdigit() for character in clean):
+            return ""
+        return clean[:160]
+
+    @staticmethod
+    def _valid_unit(value: str) -> str:
+        clean = " ".join(str(value or "").split()).strip(" ,;:-")
+        if not clean or len(clean) > 160:
+            return ""
+        return clean
+
+    @classmethod
+    def _local_identity_fallback(cls, message: str) -> IdentityResult:
+        """Contingência segura para o formato solicitado na mensagem do bot."""
+        name_match = re.search(
+            r"(?im)^\s*nome(?:\s+completo)?\s*[:\-]\s*(.+?)\s*$",
+            message,
+        )
+        unit_match = re.search(
+            r"(?im)^\s*(?:unidade|filial)\s*[:\-]\s*(.+?)\s*$",
+            message,
+        )
+        return IdentityResult(
+            full_name=cls._valid_full_name(
+                name_match.group(1) if name_match else ""
+            ),
+            unit=cls._valid_unit(unit_match.group(1) if unit_match else ""),
+        )
+
+    def extract_identity(self, message: str) -> IdentityResult:
+        message = str(message or "").strip()
+        if not message:
+            return IdentityResult()
+        if not self.available:
+            return self._local_identity_fallback(message)
+        try:
+            response = self.client.chat.completions.create(
+                model=self.model,
+                temperature=0,
+                max_tokens=160,
+                messages=[
+                    {"role": "system", "content": IDENTITY_PROMPT},
+                    {"role": "user", "content": message},
+                ],
+                response_format={
+                    "type": "json_schema",
+                    "json_schema": {
+                        "name": "employee_identity",
+                        "strict": True,
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "full_name": {"type": "string"},
+                                "unit": {"type": "string"},
+                                "remaining_message": {"type": "string"},
+                            },
+                            "required": [
+                                "full_name",
+                                "unit",
+                                "remaining_message",
+                            ],
+                            "additionalProperties": False,
+                        },
+                    },
+                },
+            )
+            data = json.loads(response.choices[0].message.content)
+            return IdentityResult(
+                full_name=self._valid_full_name(data.get("full_name", "")),
+                unit=self._valid_unit(data.get("unit", "")),
+                remaining_message=str(
+                    data.get("remaining_message", "") or ""
+                ).strip()[:1000],
+                participated=True,
+                reason="model_extracted",
+            )
+        except Exception as exc:
+            fallback = self._local_identity_fallback(message)
+            return IdentityResult(
+                full_name=fallback.full_name,
+                unit=fallback.unit,
+                remaining_message=fallback.remaining_message,
+                participated=True,
+                reason=f"api_error:{type(exc).__name__}",
+            )
 
     @staticmethod
     def is_explicit_social_success(message: str) -> bool:

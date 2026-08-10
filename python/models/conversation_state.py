@@ -24,6 +24,10 @@ class ConversationContext:
     pending_question: str | None = None
     pending_handoff_candidate_code: str | None = None
     pending_handoff_at: datetime | None = None
+    identity_full_name: str | None = None
+    identity_unit: str | None = None
+    awaiting_identity: bool = False
+    pending_identity_question: str | None = None
     clarification_turns: int = 0
     last_user_activity_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
     last_resolved_at: datetime | None = None

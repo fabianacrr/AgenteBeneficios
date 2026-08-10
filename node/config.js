@@ -24,7 +24,7 @@ function getSettings() {
     _settings = loadSettings();
   }
   return _settings;
-}
+}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
 
 function get(dottedKey, defaultValue = undefined) {
   const settings = getSettings();
