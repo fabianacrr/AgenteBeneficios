@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "web": "node node/server.js",
     "bot": "node node/bot.js",
     "bot:pm2:start": "pm2 start ecosystem.config.cjs --only agente-beneficios",
     "bot:pm2:restart": "pm2 restart agente-beneficios --update-env",

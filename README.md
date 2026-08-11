@@ -893,17 +893,6 @@ sessão é salva em `node/auth_info_baileys/`.
   "Meu VA não caiu este mês"
 ```
 
-### Widget web de teste
-
-Execute a partir da raiz:
-
-```bash
-npm run web
-```
-
-Acesse `http://localhost:3000`. O endpoint web repassa as mensagens para o
-mesmo `python_bridge.js` utilizado pelo WhatsApp.
-
 ### Servidor Python permanente
 
 O `python/server.py` mantém uma instância do `BenefitsEngine` em memória e
@@ -1139,8 +1128,8 @@ cd node
 npm test
 ```
 
-Esse script executa buffer, expediente, bot, atendimento humano, estabilidade
-recursos enterprise e PM2. O teste do servidor web é executado separadamente.
+Esse script executa buffer, expediente, bot, atendimento humano, estabilidade,
+recursos enterprise e PM2.
 
 Testes específicos importantes:
 
@@ -1153,9 +1142,6 @@ node node/tests/stability.test.js
 
 # Horário comercial e fila noturna
 node node/tests/business_hours.test.js
-
-# API e widget web
-node node/tests/server.test.js
 
 # Correlation ID, shadow, BM25, cache e aprendizado supervisionado
 .venv/bin/python -m pytest -q tests/test_enterprise_features.py
@@ -1258,8 +1244,6 @@ node/
 ├── correlation_context.js           ID ponta a ponta por atendimento
 ├── supervised_learning_capture.js   evidências humanas não oficiais
 ├── startup_diagnostics.js           preflight não destrutivo
-├── server.js                        servidor do widget web
-├── public/index.html                interface web de teste
 ├── scripts/
 │   ├── install_autostart_linux.sh   PM2 + inicialização no Linux
 │   └── install_autostart_windows.ps1 PM2 + tarefa no Windows
@@ -1269,8 +1253,7 @@ node/
     ├── message_buffer.test.js        consolidação e serialização
     ├── human_attendance.test.js      ciclo do atendimento humano
     ├── bot.test.js                   handlers, deduplicação e reações
-    ├── pm2_config.test.js            processo persistente
-    └── server.test.js                API web
+    └── pm2_config.test.js            processo persistente
 
 python/
 ├── responder.py                     orquestrador do BenefitsEngine
