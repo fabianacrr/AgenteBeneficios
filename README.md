@@ -13,6 +13,11 @@ pode criar uma regra de benefício que não exista no documento selecionado.
 ## Visão geral da arquitetura
 
 ```text
+Google Sheets (fonte oficial)
+    │  polling + hash + validação + delta por código
+    ├──────────────► base_conhecimento.json (cache local atômico)
+    └──────────────► ChromaDB (upsert/delete incremental)
+
 Colaborador
     │
     ▼
@@ -173,16 +178,11 @@ publica nada:
   --approve --reviewer "Nome do responsável RH"
 ```
 
-Somente o comando explícito `publish`, com código, categoria e resposta
-oficial revisada, acrescenta uma linha à planilha e executa sincronização e
-rebuild. Rejeições e publicações ficam em `learning/faqs_auditoria.jsonl`.
-
-```bash
-.venv/bin/python python/manage_faq_suggestions.py publish ID \
-  --reviewer "Nome do responsável RH" \
-  --code VA999 --category vale_alimentacao \
-  --answer "Texto oficial aprovado pelo RH"
-```
+Depois da aprovação, o responsável deve incluir a FAQ revisada diretamente no
+Google Sheets oficial. O polling valida e publica a alteração. O antigo
+comando `publish`, que gravava no Excel local, é recusado enquanto o Google
+Sheets estiver habilitado para impedir duas fontes de verdade. Rejeições e
+revisões continuam registradas em `learning/faqs_auditoria.jsonl`.
 
 Nunca use nesse comando uma justificativa individual de colaborador como se
 fosse regra geral.
@@ -211,8 +211,8 @@ O diagnóstico precisa informar `vector_fingerprint: up_to_date`. O PM2 define
 desenvolvimento.
 
 O nome do modelo de embedding continua sendo acrescentado à coleção quando
-necessário. Todo rebuild grava `data/vector_index_manifest.json` com hashes da
-planilha/base, ambiente, coleção, backend, modelo e quantidade de documentos.
+necessário. Toda atualização grava `data/vector_index_manifest.json` com o
+hash da fonte Google/base, ambiente, coleção, backend, modelo e quantidade de documentos.
 O diagnóstico informa quando o fingerprint está ausente ou desatualizado; ele
 não altera a planilha nem reconstrói silenciosamente o índice.
 
@@ -225,7 +225,7 @@ npm run diagnose
 O bot executa esse preflight ao iniciar e registra o resultado. A conexão viva
 do WhatsApp só pode ser confirmada depois que o socket do Baileys abrir; o
 preflight valida previamente dependências, sessão persistida, Python, base,
-planilha, Chroma, OpenAI configurada e fingerprint.
+fonte local válida, Chroma, OpenAI configurada e fingerprint.
 
 ## Fluxo de decisão do RAG
 
@@ -827,7 +827,10 @@ cd ..
 
 ## Sincronização da base oficial
 
-A fonte da verdade local é `data/planilha_beneficios.xlsx`.
+A fonte oficial de verdade é o Google Sheets `chatbot benefícios`, aba
+`Página1`. O arquivo `data/base_conhecimento.json` é uma cópia local publicada
+automaticamente e utilizada pelo chatbot. O Excel local permanece somente por
+compatibilidade administrativa; editar o Excel não atualiza a fonte oficial.
 
 | Campo | Obrigatório | Aliases aceitos |
 |---|---:|---|
@@ -838,14 +841,83 @@ A fonte da verdade local é `data/planilha_beneficios.xlsx`.
 | `palavras_chave` | não | `keywords`, `keyword`, `tags` |
 | `intent_id` | não | `intent`, `id_intencao`, `intencao_id` |
 
-Para validar a planilha, gerar `data/base_conhecimento.json` e atualizar o
-índice:
+Configure a origem em `.env` (os valores não são secretos):
 
-```bash
-.venv/bin/python python/sync_base.py
+```env
+GOOGLE_SHEETS_URL="https://docs.google.com/spreadsheets/d/1EZZTP6ObBFLmBAcDNF1EjZb2y86EjS363eNknbB_onY/edit?gid=0#gid=0"
+GOOGLE_SHEETS_GID=0
+GOOGLE_SHEETS_WORKSHEET=Página1
+GOOGLE_SHEETS_AUTH_MODE=public
 ```
 
-O relatório é salvo em `logs/relatorio_sincronizacao.json`.
+A planilha atual permite exportação pública somente leitura; somente pessoas
+autorizadas pelo Google podem editá-la. Para retirar a leitura pública em
+produção, crie uma conta de serviço com acesso de leitor à planilha e use:
+
+```env
+GOOGLE_SHEETS_AUTH_MODE=service_account
+GOOGLE_SERVICE_ACCOUNT_JSON=/caminho/fora/do/repositorio/google-service-account.json
+```
+
+O JSON também pode ser fornecido diretamente pela variável de ambiente. Nunca
+grave a chave privada no código, em `settings.json` ou no Git. O escopo usado
+pela aplicação é somente `spreadsheets.readonly`.
+
+O bot verifica a planilha no startup e, depois, automaticamente a cada 30 segundos. Esse
+intervalo é configurado em `google_sheets.poll_interval_seconds` no
+`config/settings.json`.
+
+```text
+Google Sheets
+  ↓ download somente leitura + SHA-256
+hash igual → encerra sem escrever, indexar ou chamar OpenAI
+  ↓ hash diferente
+normalização das seis colunas
+  ↓
+validação integral da nova versão
+  ├─ inválida → rejeita e mantém JSON/Chroma anteriores
+  └─ válida
+       ↓ compara por codigo
+       + adicionados / ~ alterados / - removidos
+       ↓
+       ChromaDB incremental
+       ↓
+       publicação atômica do JSON + manifesto
+```
+
+Somente documentos adicionados ou alterados geram embeddings. Documentos
+inalterados não são enviados novamente à OpenAI; códigos removidos são
+excluídos diretamente da coleção. Os índices locais BM25/TF-IDF são
+reconstruídos em memória, pois não geram custo externo.
+
+Há duas travas contra concorrência: o monitor Node nunca abre duas verificações
+simultâneas e o worker Python usa `data/google_sheets_sync.lock`. Se o Google
+estiver indisponível, o erro é registrado e o WhatsApp continua usando a
+última base válida.
+
+Logs e estado:
+
+- `logs/google_sheets_sync.jsonl`: início, hashes, resultado, delta e tempo;
+- `logs/relatorio_sincronizacao.json`: validação detalhada mais recente;
+- `data/google_sheets_sync_state.json`: hash da última versão válida;
+- `data/vector_index_manifest.json`: fingerprint da base e índice.
+
+O comando abaixo é apenas diagnóstico manual; não é necessário para a rotina:
+
+```bash
+.venv/bin/python python/google_sheets_sync.py
+```
+
+Uma linha é publicada somente se código, categoria, pergunta e resposta forem
+válidos, se não houver códigos duplicados e se a categoria existir. O
+`intent_id` pode se repetir e pode ficar vazio quando o extrator local consegue
+inferi-lo; a identidade estável de cada documento é sempre `codigo`.
+
+### Compatibilidade dos comandos administrativos
+
+`python/sync_base.py` e `python/update_knowledge.py` continuam disponíveis,
+mas agora verificam o Google Sheets. A publicação direta do Excel é bloqueada
+enquanto `google_sheets.enabled=true`, impedindo duas fontes de verdade.
 
 Para reconstruir apenas o índice vetorial:
 
@@ -870,7 +942,7 @@ oficial:
   mas ainda não estão conectados a uma interface ou fluxo de aprovação.
 
 Conteúdo capturado só deve virar conhecimento depois de revisão humana,
-inclusão na planilha oficial, sincronização e reconstrução do índice. Isso
+inclusão no Google Sheets oficial e sincronização automática. Isso
 evita que um fallback ou uma escolha errada se transforme automaticamente em
 regra de benefício.
 
@@ -1244,6 +1316,7 @@ node/
 ├── correlation_context.js           ID ponta a ponta por atendimento
 ├── supervised_learning_capture.js   evidências humanas não oficiais
 ├── startup_diagnostics.js           preflight não destrutivo
+├── knowledge_sync_monitor.js        polling do Google Sheets sem sobreposição
 ├── scripts/
 │   ├── install_autostart_linux.sh   PM2 + inicialização no Linux
 │   └── install_autostart_windows.ps1 PM2 + tarefa no Windows
@@ -1253,6 +1326,7 @@ node/
     ├── message_buffer.test.js        consolidação e serialização
     ├── human_attendance.test.js      ciclo do atendimento humano
     ├── bot.test.js                   handlers, deduplicação e reações
+    ├── knowledge_sync_monitor.test.js polling e concorrência da base
     └── pm2_config.test.js            processo persistente
 
 python/
@@ -1272,6 +1346,7 @@ python/
 │   ├── semantic_cache.py             cache por assinatura de ranking
 │   ├── metrics_service.py            JSONL e snapshot Prometheus
 │   ├── index_manifest.py             fingerprint por ambiente
+│   ├── google_sheets_sync.py         download, hash, lock e publicação segura
 │   ├── supervised_learning.py        descoberta e aprovação de FAQ
 │   ├── feature_flags.py              ativação centralizada
 │   ├── knowledge_service.py         acesso à base oficial
@@ -1283,6 +1358,7 @@ python/
     └── generative_layer.py           humanização fundamentada
 
 python/diagnostics.py                 diagnóstico de inicialização
+python/google_sheets_sync.py          execução interna de uma verificação
 python/manage_faq_suggestions.py      revisão governada de conhecimento
 
 tests/
@@ -1294,6 +1370,7 @@ tests/
 ├── test_openai_selection.py         seleção e falhas da API
 ├── test_humanization.py             grounding e fallback oficial
 ├── test_enterprise_features.py      shadow, cache, BM25 e governança
+├── test_google_sheets_sync.py       delta, hash, falha e versão inválida
 ├── test_precision.py                meta de precisão
 └── test_regression.py               proteção contra regressões
 ```
@@ -1320,6 +1397,7 @@ As principais seções de `config/settings.json` são:
 | `observability` | métricas JSONL/Prometheus |
 | `supervised_learning` | janela e frequência para novas FAQs |
 | `startup_diagnostics` | política do preflight |
+| `google_sheets` | fonte oficial, polling, timeout, lock e limites |
 | `openai` | reranker, humanização e cache |
 | `temporary_health_transition` | política temporária, exclusão e confiança |
 | `fallback` | mensagem de transbordo |

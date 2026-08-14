@@ -2,7 +2,8 @@
   "app": {
     "name": "AgenteBeneficios",
     "env": "development",
-    "timezone": "America/Recife"
+    "timezone": "America/Recife",
+    "knowledge_source": "google_sheets"
   },
   "paths": {
     "root": ".",
@@ -31,7 +32,23 @@
     "supervised_suggestions_file": "learning/sugestoes_atendimento.jsonl",
     "faq_suggestions_file": "learning/faqs_sugeridos.json",
     "faq_audit_file": "learning/faqs_auditoria.jsonl",
-    "vector_manifest_file": "data/vector_index_manifest.json"
+    "vector_manifest_file": "data/vector_index_manifest.json",
+    "google_sheets_sync_state_file": "data/google_sheets_sync_state.json",
+    "google_sheets_sync_lock_file": "data/google_sheets_sync.lock",
+    "google_sheets_sync_log_file": "logs/google_sheets_sync.jsonl"
+  },
+  "google_sheets": {
+    "enabled": true,
+    "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1EZZTP6ObBFLmBAcDNF1EjZb2y86EjS363eNknbB_onY/edit?gid=0#gid=0",
+    "gid": "0",
+    "worksheet_name": "Página1",
+    "auth_mode": "public",
+    "poll_interval_seconds": 30,
+    "sync_on_startup": true,
+    "request_timeout_seconds": 20,
+    "process_timeout_seconds": 60,
+    "max_download_bytes": 5000000,
+    "lock_stale_seconds": 600
   },
   "message_buffer": {
     "wait_seconds": 6,
