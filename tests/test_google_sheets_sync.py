@@ -43,6 +43,72 @@ def test_spreadsheet_id_is_extracted_from_visible_settings_url(monkeypatch):
     assert service._spreadsheet_id() == "1EZZTP6ObBFLmBAcDNF1EjZb2y86EjS363eNknbB_onY"
 
 
+def test_service_account_auth_uses_default_credentials_without_json(monkeypatch):
+    captured = {}
+
+    class FakeSession:
+        def __init__(self, credentials):
+            captured["credentials"] = credentials
+
+        def get(self, url, timeout):
+            captured["url"] = url
+            captured["timeout"] = timeout
+            return type("Response", (), {
+                "status_code": 200,
+                "json": lambda self: {"values": [["codigo"], ["VA001"]]},
+            })()
+
+    def fake_default(scopes):
+        captured["scopes"] = scopes
+        return "default-credentials", None
+
+    monkeypatch.setenv("GOOGLE_SHEETS_AUTH_MODE", "service_account")
+    monkeypatch.delenv("GOOGLE_SERVICE_ACCOUNT_JSON", raising=False)
+    monkeypatch.setattr(sync_module.google.auth, "default", fake_default)
+    monkeypatch.setattr(sync_module, "AuthorizedSession", FakeSession)
+
+    payload = GoogleSheetsSyncService(fetcher=lambda: CSV)._download_with_service_account()
+
+    assert payload == b"codigo\r\nVA001\r\n"
+    assert captured["credentials"] == "default-credentials"
+    assert captured["scopes"] == ["https://www.googleapis.com/auth/spreadsheets.readonly"]
+    assert "values/%27P%C3%A1gina1%27%21A%3AZ" in captured["url"]
+
+
+def test_service_account_auth_uses_json_when_configured(monkeypatch):
+    captured = {}
+    credentials_from_json = object()
+
+    class FakeCredentials:
+        @staticmethod
+        def from_service_account_info(info, scopes):
+            captured["info"] = info
+            captured["scopes"] = scopes
+            return credentials_from_json
+
+    class FakeSession:
+        def __init__(self, credentials):
+            captured["credentials"] = credentials
+
+        def get(self, url, timeout):
+            return type("Response", (), {
+                "status_code": 200,
+                "json": lambda self: {"values": [["codigo"], ["VA001"]]},
+            })()
+
+    monkeypatch.setenv("GOOGLE_SHEETS_AUTH_MODE", "service_account")
+    monkeypatch.setenv("GOOGLE_SERVICE_ACCOUNT_JSON", '{"client_email":"agentebeneficio@example.com"}')
+    monkeypatch.setattr(sync_module, "service_account", type("ServiceAccount", (), {"Credentials": FakeCredentials}))
+    monkeypatch.setattr(sync_module.google.auth, "default", lambda scopes: (_ for _ in ()).throw(AssertionError("ADC should not be used")))
+    monkeypatch.setattr(sync_module, "AuthorizedSession", FakeSession)
+
+    GoogleSheetsSyncService(fetcher=lambda: CSV)._download_with_service_account()
+
+    assert captured["credentials"] is credentials_from_json
+    assert captured["info"] == {"client_email": "agentebeneficio@example.com"}
+    assert captured["scopes"] == ["https://www.googleapis.com/auth/spreadsheets.readonly"]
+
+
 def test_same_hash_does_not_sync_or_embed(tmp_path, monkeypatch):
     calls = []
 

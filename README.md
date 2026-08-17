@@ -862,8 +862,11 @@ GOOGLE_SERVICE_ACCOUNT_JSON=/caminho/fora/do/repositorio/google-service-account.
 ```
 
 O JSON também pode ser fornecido diretamente pela variável de ambiente. Nunca
-grave a chave privada no código, em `settings.json` ou no Git. O escopo usado
-pela aplicação é somente `spreadsheets.readonly`.
+grave a chave privada no código, em `settings.json` ou no Git. Em Cloud Run,
+prefira não criar chave JSON: execute o serviço com a própria conta de serviço
+compartilhada na planilha e deixe `GOOGLE_SERVICE_ACCOUNT_JSON` vazio. Nesse
+caso, a aplicação usa as credenciais padrão do ambiente. O escopo usado pela
+aplicação é somente `spreadsheets.readonly`.
 
 O bot verifica a planilha no startup e, depois, automaticamente a cada 30 segundos. Esse
 intervalo é configurado em `google_sheets.poll_interval_seconds` no

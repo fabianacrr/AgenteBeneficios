@@ -15,6 +15,15 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
+try:
+    import google.auth
+    from google.oauth2 import service_account
+    from google.auth.transport.requests import AuthorizedSession
+except ImportError:
+    google = None
+    service_account = None
+    AuthorizedSession = None
+
 from python.services.sync_service import (
     SyncService,
     SyncValidationError,
@@ -92,26 +101,26 @@ class GoogleSheetsSyncService:
 
     def _download_with_service_account(self) -> bytes:
         """Lê uma planilha privada com escopo estritamente somente leitura."""
-        try:
-            from google.oauth2 import service_account
-            from google.auth.transport.requests import AuthorizedSession
-        except ImportError as exc:
+        if google is None or service_account is None or AuthorizedSession is None:
             raise RuntimeError(
                 "google-auth não instalado para GOOGLE_SHEETS_AUTH_MODE=service_account"
-            ) from exc
+            )
 
         raw_credentials = str(os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON") or "").strip()
-        if not raw_credentials:
-            raise RuntimeError("GOOGLE_SERVICE_ACCOUNT_JSON não configurado")
+        scopes = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
         if raw_credentials.startswith("{"):
-            info = json.loads(raw_credentials)
-        else:
+            credentials = service_account.Credentials.from_service_account_info(
+                json.loads(raw_credentials),
+                scopes=scopes,
+            )
+        elif raw_credentials:
             credential_path = Path(raw_credentials).expanduser()
-            info = json.loads(credential_path.read_text(encoding="utf-8"))
-        credentials = service_account.Credentials.from_service_account_info(
-            info,
-            scopes=["https://www.googleapis.com/auth/spreadsheets.readonly"],
-        )
+            credentials = service_account.Credentials.from_service_account_info(
+                json.loads(credential_path.read_text(encoding="utf-8")),
+                scopes=scopes,
+            )
+        else:
+            credentials, _ = google.auth.default(scopes=scopes)
         worksheet = str(
             os.getenv("GOOGLE_SHEETS_WORKSHEET")
             or self.cfg.get("google_sheets.worksheet_name", "Página1")
