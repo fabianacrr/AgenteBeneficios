@@ -868,6 +868,12 @@ compartilhada na planilha e deixe `GOOGLE_SERVICE_ACCOUNT_JSON` vazio. Nesse
 caso, a aplicação usa as credenciais padrão do ambiente. O escopo usado pela
 aplicação é somente `spreadsheets.readonly`.
 
+Para o ambiente Magnum, a conta de serviço prevista é:
+
+```text
+agentebeneficio@ia-magnumtires-prod.iam.gserviceaccount.com
+```
+
 O bot verifica a planilha no startup e, depois, automaticamente a cada 30 segundos. Esse
 intervalo é configurado em `google_sheets.poll_interval_seconds` no
 `config/settings.json`.
@@ -962,6 +968,15 @@ npm start
 
 Na primeira execução, leia o QR Code em WhatsApp → Aparelhos conectados. A
 sessão é salva em `node/auth_info_baileys/`.
+
+O diretório da sessão pode ser alterado por variável de ambiente:
+
+```env
+BAILEYS_AUTH_DIR=/mnt/baileys-auth
+```
+
+Em Cloud Run, use esse caminho com disco efêmero para que a sessão exista
+somente enquanto a instância estiver viva.
 
 ### CLI do motor Python
 
@@ -1183,6 +1198,52 @@ permaneça ligado.
 O workflow `.github/workflows/ci.yml` instala Python e Node, executa as duas
 suítes e o benchmark antes de aceitar um deploy. Segredos como `.env`, sessão
 Baileys e dados operacionais não são incluídos na imagem nem no Git.
+
+### Cloud Run com painel e sessão efêmera
+
+O bot também inicia um painel HTTP quando a variável `PORT` está definida. Esse
+painel é o app operacional do Agente Benefício: mostra o status do WhatsApp,
+controla acesso por perfil e permite que administradores visualizem o QR Code
+de pareamento.
+
+Perfis:
+
+- `APP_ADMIN_EMAILS`: administradores, podem ver o QR Code e reiniciar a sessão.
+- `APP_USER_EMAILS`: usuários liberados somente para consulta.
+- `APP_ALLOWED_DOMAIN`: libera todo o domínio informado como perfil `usuario`.
+
+O e-mail autenticado é lido dos headers `X-Goog-Authenticated-User-Email`,
+`X-Forwarded-Email`, `X-User-Email` ou `X-Magnum-User-Email`. Em produção, o
+serviço deve ficar atrás do portal/proxy corporativo ou autenticação do Google.
+
+Deploy sugerido para HML/DEV:
+
+```bash
+gcloud beta run deploy agentebeneficio \
+  --project=ia-magnumtires-prod \
+  --region=southamerica-east1 \
+  --source=. \
+  --execution-environment=gen2 \
+  --service-account=agentebeneficio@ia-magnumtires-prod.iam.gserviceaccount.com \
+  --no-allow-unauthenticated \
+  --min-instances=1 \
+  --max-instances=1 \
+  --cpu=1 \
+  --memory=2Gi \
+  --no-cpu-throttling \
+  --set-env-vars=AGENTE_ENV=production,GOOGLE_SHEETS_AUTH_MODE=service_account,GOOGLE_SHEETS_URL=https://docs.google.com/spreadsheets/d/1EZZTP6ObBFLmBAcDNF1EjZb2y86EjS363eNknbB_onY/edit?gid=0#gid=0,GOOGLE_SHEETS_GID=0,GOOGLE_SHEETS_WORKSHEET=Página1,BAILEYS_AUTH_DIR=/mnt/baileys-auth,APP_ADMIN_EMAILS=rvasconcelos@magnumtires.com.br,APP_ALLOWED_DOMAIN=magnumtires.com.br \
+  --add-volume=name=baileys-auth,type=ephemeral-disk,size=10Gi \
+  --add-volume-mount=volume=baileys-auth,mount-path=/mnt/baileys-auth
+```
+
+Se houver chave OpenAI no Secret Manager, acrescente
+`--set-secrets=OPENAI_API_KEY=openai-api-key:latest`. Sem esse segredo, o app
+permanece operacional com o fallback local registrado no diagnóstico.
+
+O disco efêmero não é bucket. Ele fica no filesystem da instância do Cloud Run
+e é removido quando a instância é encerrada, recriada ou escalada para zero.
+Como o WhatsApp/Baileys não deve rodar em duas instâncias com a mesma sessão,
+mantenha `--max-instances=1`.
 
 ## Testes
 

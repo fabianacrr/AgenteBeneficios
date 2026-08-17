@@ -11,6 +11,8 @@ services:
       GOOGLE_SHEETS_WORKSHEET: ${GOOGLE_SHEETS_WORKSHEET:-Página1}
       GOOGLE_SHEETS_AUTH_MODE: ${GOOGLE_SHEETS_AUTH_MODE:-public}
       GOOGLE_SERVICE_ACCOUNT_JSON: ${GOOGLE_SERVICE_ACCOUNT_JSON:-}
+      BAILEYS_AUTH_DIR: ${BAILEYS_AUTH_DIR:-/app/node/auth_info_baileys}
+      APP_ALLOW_ANONYMOUS: ${APP_ALLOW_ANONYMOUS:-true}
     volumes:
       - ./node/auth_info_baileys:/app/node/auth_info_baileys
       - ./data:/app/data

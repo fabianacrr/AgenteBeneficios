@@ -28,6 +28,7 @@ const { correlationRegistry } = require("./correlation_context");
 const { SupervisedLearningCapture } = require("./supervised_learning_capture");
 const { runStartupDiagnostics } = require("./startup_diagnostics");
 const { KnowledgeSyncMonitor } = require("./knowledge_sync_monitor");
+const { startAdminServer } = require("./admin_server");
 const fs = require("fs");
 const path = require("path");
 const config = require("./config");
@@ -877,6 +878,11 @@ function createMessagesUpsertHandler(
 
 async function main() {
   const releaseInstanceLock = acquireInstanceLock();
+  let connectionManager;
+  let healthMonitor;
+  const adminServer = startAdminServer({
+    getConnectionManager: () => connectionManager,
+  });
   const knowledgeSyncMonitor = new KnowledgeSyncMonitor();
   if (config.get("google_sheets.sync_on_startup", true) === true) {
     // Falha do Google não derruba o atendimento: o sincronizador preserva a
@@ -909,8 +915,6 @@ async function main() {
   const supervisedLearning = new SupervisedLearningCapture();
 
   let sock;
-  let connectionManager;
-  let healthMonitor;
   let businessHoursStarted = false;
   const recoveryMessages = new Map();
 
@@ -1227,6 +1231,7 @@ async function main() {
   });
 
   const shutdown = () => {
+    adminServer?.close();
     knowledgeSyncMonitor.stop();
     healthMonitor?.stop();
     businessHours.stop();

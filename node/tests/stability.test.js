@@ -2,6 +2,7 @@ const { EventEmitter } = require("events");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
+const { spawnSync } = require("child_process");
 const {
   BotMessageTracker,
   HistoryReconciliationGate,
@@ -17,6 +18,7 @@ const {
 const { MessageBuffer } = require("../message_buffer");
 const { PythonBridgeManager } = require("../python_bridge");
 const { HealthMonitor } = require("../health_monitor");
+const { createAccessControl, normalizeEmail, startAdminServer } = require("../admin_server");
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -98,6 +100,48 @@ function fakeSocket() {
     ev,
     end: () => {},
   };
+}
+
+function testBaileysAuthDirCanUseEnvironment() {
+  const customAuthDir = path.join(os.tmpdir(), "baileys-auth-env-test");
+  const script = "console.log(require('./node/login_wpp').AUTH_DIR)";
+  const result = spawnSync(process.execPath, ["-e", script], {
+    cwd: path.resolve(__dirname, "..", ".."),
+    env: { ...process.env, BAILEYS_AUTH_DIR: customAuthDir },
+    encoding: "utf8",
+  });
+  assert(result.status === 0, "login_wpp carrega com BAILEYS_AUTH_DIR definido");
+  assert(
+    result.stdout.trim() === path.resolve(customAuthDir),
+    "BAILEYS_AUTH_DIR altera o diretório padrão da sessão WhatsApp"
+  );
+}
+
+function testAdminAccessControl() {
+  assert(
+    normalizeEmail("accounts.google.com:Rvasconcelos@MagnumTires.com.br")
+    === "rvasconcelos@magnumtires.com.br",
+    "normalização aceita o header padrão do Google"
+  );
+  const access = createAccessControl({
+    adminEmails: "rvasconcelos@magnumtires.com.br",
+    userEmails: "usuario@magnumtires.com.br",
+  });
+  const admin = access.authorize({
+    headers: { "x-goog-authenticated-user-email": "accounts.google.com:rvasconcelos@magnumtires.com.br" },
+  });
+  assert(admin.allowed && admin.role === "admin", "administrador configurado acessa o painel");
+  const user = access.authorize({
+    headers: { "x-forwarded-email": "usuario@magnumtires.com.br" },
+  });
+  assert(user.allowed && user.role === "user", "usuário configurado acessa com perfil usuario");
+  const denied = access.authorize({ headers: { "x-forwarded-email": "externo@example.com" } });
+  assert(!denied.allowed && denied.statusCode === 403, "e-mail fora da lista é recusado");
+}
+
+function testAdminServerRequiresPort() {
+  const server = startAdminServer({ port: "", getConnectionManager: () => null });
+  assert(server === null, "painel HTTP fica desativado sem PORT");
 }
 
 async function testLocalSessionInvalidation() {
@@ -372,6 +416,9 @@ function testHealthRecovery() {
 async function main() {
   await testHistoricalFromMe();
   await testSerializedBuffer();
+  testBaileysAuthDirCanUseEnvironment();
+  testAdminAccessControl();
+  testAdminServerRequiresPort();
   await testLocalSessionInvalidation();
   await testCentralBotConnectionCheck();
   await testReconnectAfterFailedAttempt();

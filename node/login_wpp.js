@@ -10,8 +10,13 @@ const qrcode = require("qrcode-terminal");
 const pino = require("pino");
 const config = require("./config");
 const { operationalLogger } = require("./operational_logger");
+const {
+  BAILEYS_AUTH_DIR,
+  DEFAULT_BAILEYS_AUTH_DIR,
+  resolveBaileysAuthDir,
+} = require("./auth_dir");
 
-const AUTH_DIR = path.join(config.PROJECT_ROOT, "node", "auth_info_baileys");
+const AUTH_DIR = BAILEYS_AUTH_DIR;
 
 class WhatsAppSessionExpiredError extends Error {
   constructor(message = "A sessão do WhatsApp expirou e requer um novo QR Code.", options = {}) {
@@ -120,6 +125,7 @@ class WhatsAppConnectionManager {
       || config.get("whatsapp.version_refresh_cooldown_seconds", 300)) * 1000;
     this.socket = null;
     this.socketCleanup = null;
+    this.latestQr = null;
     this.onSocket = null;
     this.status = "idle";
     this.generation = 0;
@@ -253,6 +259,7 @@ class WhatsAppConnectionManager {
 
     if (qr) {
       this.status = "qr";
+      this.latestQr = { value: qr, generatedAt: new Date().toISOString() };
       console.log("\n[WhatsApp] QR Code gerado. Abra Aparelhos conectados:");
       qrcode.generate(qr, { small: true });
       console.log(`[WhatsApp] Sessão será salva em: ${this.authDir}`);
@@ -266,6 +273,7 @@ class WhatsAppConnectionManager {
       this.heartbeatFailures = 0;
       this.reconnectAttempts = 0;
       this.lastDisconnect = null;
+      this.latestQr = null;
       this.logger.info("whatsapp_open", { generation });
       return;
     }
@@ -339,6 +347,25 @@ class WhatsAppConnectionManager {
     }
     this._scheduleReconnect(reason);
     return true;
+  }
+
+  async resetSession(reason = "manual_qr_reset") {
+    this.logger.warn("whatsapp_manual_session_reset_requested", { reason });
+    await this.removeAuth();
+    this.latestQr = null;
+    const oldSocket = this.socket;
+    this._disposeCurrentSocket(false);
+    try {
+      oldSocket?.end?.(new Error(`Sessão reiniciada manualmente: ${reason}`));
+    } catch (error) {
+      this.logger.warn("whatsapp_socket_end_failed", { reason, error });
+    }
+    this._scheduleReconnect(reason);
+    return { ok: true, authDir: this.authDir };
+  }
+
+  getLatestQr() {
+    return this.latestQr ? { ...this.latestQr } : null;
   }
 
   probeLiveness() {
@@ -470,6 +497,7 @@ class WhatsAppConnectionManager {
       generation: this.generation,
       reconnectAttempts: this.reconnectAttempts,
       reconnectScheduled: Boolean(this.reconnectTimer),
+      hasQr: Boolean(this.latestQr),
       timerCount: this.reconnectTimer ? 1 : 0,
       connecting: Boolean(this.connecting),
       listenerCounts,
@@ -488,6 +516,7 @@ class WhatsAppConnectionManager {
     this.reconnectTimer = null;
     this._disposeCurrentSocket(true);
     this.heartbeatPromise = null;
+    this.latestQr = null;
     this.status = "stopped";
   }
 }
@@ -500,11 +529,13 @@ async function connectToWhatsApp(onSocket, options = {}) {
 
 module.exports = {
   AUTH_DIR,
+  DEFAULT_BAILEYS_AUTH_DIR,
   WhatsAppSessionExpiredError,
   WhatsAppConnectionManager,
   connectToWhatsApp,
   disconnectReasonName,
   disconnectStatusCode,
   invalidateSession,
+  resolveBaileysAuthDir,
   resolveSafeAuthDir,
 };
