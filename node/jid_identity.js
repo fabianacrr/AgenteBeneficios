@@ -9,8 +9,18 @@ class JidIdentityResolver {
       || config.resolvePath(config.get("paths.jid_aliases_file"));
     this.persist = options.persist !== false;
     this.onLinked = options.onLinked || (() => {});
+    this.phoneLookup = options.phoneLookup || null;
+    this.lookupTimeoutMs = Number(
+      options.lookupTimeoutMs
+      ?? config.get("whatsapp.identity_lookup_timeout_seconds", 5) * 1000
+    );
+    this.pendingPhoneLookups = new Map();
     this.aliases = new Map();
     this._load();
+  }
+
+  setPhoneLookup(phoneLookup) {
+    this.phoneLookup = typeof phoneLookup === "function" ? phoneLookup : null;
   }
 
   _load() {
@@ -89,6 +99,60 @@ class JidIdentityResolver {
       this.register(alternative, primary);
     }
     return this.resolve(primary);
+  }
+
+  async resolvePhoneAlias(phoneJid) {
+    const cleanPhoneJid = String(phoneJid || "").trim();
+    const alreadyResolved = this.resolve(cleanPhoneJid);
+    if (
+      alreadyResolved !== cleanPhoneJid
+      || !cleanPhoneJid.endsWith("@s.whatsapp.net")
+      || typeof this.phoneLookup !== "function"
+    ) {
+      return alreadyResolved;
+    }
+    if (this.pendingPhoneLookups.has(cleanPhoneJid)) {
+      return this.pendingPhoneLookups.get(cleanPhoneJid);
+    }
+
+    const lookup = (async () => {
+      let timer;
+      try {
+        const timeout = new Promise((_, reject) => {
+          timer = setTimeout(
+            () => reject(new Error("Timeout ao resolver identidade LID")),
+            this.lookupTimeoutMs
+          );
+          timer.unref?.();
+        });
+        const results = await Promise.race([
+          Promise.resolve(this.phoneLookup(cleanPhoneJid)),
+          timeout,
+        ]);
+        const match = (results || []).find((item) => (
+          item?.lid
+          && String(item.jid || cleanPhoneJid).split(":")[0]
+            === cleanPhoneJid.split(":")[0]
+        )) || (results || []).find((item) => item?.lid);
+        if (!match?.lid) return cleanPhoneJid;
+        const canonical = this.register(match.lid, cleanPhoneJid) || cleanPhoneJid;
+        if (match.jid && match.jid !== cleanPhoneJid) {
+          this.register(match.lid, match.jid);
+        }
+        return canonical;
+      } catch (error) {
+        operationalLogger.warn("jid_phone_lookup_failed", {
+          phoneJid: cleanPhoneJid,
+          error,
+        });
+        return cleanPhoneJid;
+      } finally {
+        if (timer) clearTimeout(timer);
+        this.pendingPhoneLookups.delete(cleanPhoneJid);
+      }
+    })();
+    this.pendingPhoneLookups.set(cleanPhoneJid, lookup);
+    return lookup;
   }
 }
 

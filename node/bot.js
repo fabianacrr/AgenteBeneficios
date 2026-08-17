@@ -639,7 +639,21 @@ function createMessagesUpsertHandler(
 
     for (const msg of orderedMessages) {
       const rawUserId = extractUserId(msg);
-      const userId = identityResolver?.resolveMessage(msg) || rawUserId;
+      let userId = identityResolver?.resolveMessage(msg) || rawUserId;
+      const trackedBotEcho = Boolean(
+        msg.key?.fromMe === true
+        && tracker.consumeIfBotMessage(msg, userId)
+      );
+      if (
+        msg.key?.fromMe === true
+        && !trackedBotEcho
+        && isHumanAuthoredMessage(msg)
+        && rawUserId.endsWith("@s.whatsapp.net")
+        && userId === rawUserId
+        && typeof identityResolver?.resolvePhoneAlias === "function"
+      ) {
+        userId = await identityResolver.resolvePhoneAlias(rawUserId);
+      }
       if (type === "notify") {
         if (isDuplicateInbound(msg)) {
           operationalLogger.warn("duplicate_inbound_suppressed", {
@@ -679,7 +693,7 @@ function createMessagesUpsertHandler(
       const eventDate = messageTimestampDate(msg, businessHours?.clock?.() || new Date());
       if (type === "append") {
         if (msg.key.fromMe) {
-          if (tracker.consumeIfBotMessage(msg, userId)) continue;
+          if (trackedBotEcho) continue;
           // Mesmo uma resposta histórica antiga encerra uma pendência noturna
           // na fila. Somente mensagens recentes restauram a trava operacional.
           if (isHumanAuthoredMessage(msg)) {
@@ -749,7 +763,7 @@ function createMessagesUpsertHandler(
           continue;
         }
 
-        if (tracker.consumeIfBotMessage(msg, userId)) {
+        if (trackedBotEcho) {
           console.log(`[WhatsApp] Saída automática confirmada para ${userId}; pausa não ativada.`);
           continue;
         }
@@ -1144,6 +1158,7 @@ async function main() {
     };
     const contactsUpsert = (contacts = []) => identityResolver.ingestContacts(contacts);
     const phoneNumberShare = ({ lid, jid } = {}) => identityResolver.register(lid, jid);
+    identityResolver.setPhoneLookup((phoneJid) => connectedSock.onWhatsApp(phoneJid));
     connectedSock.ev.on("messages.upsert", safeUpsert);
     connectedSock.ev.on("messages.reaction", safeReaction);
     connectedSock.ev.on("connection.update", connectionUpdate);
@@ -1175,6 +1190,7 @@ async function main() {
         ),
       }),
       cleanup: () => {
+        identityResolver.setPhoneLookup(null);
         connectedSock.ev.off("messages.upsert", safeUpsert);
         connectedSock.ev.off("messages.reaction", safeReaction);
         connectedSock.ev.off("connection.update", connectionUpdate);

@@ -178,7 +178,7 @@ class BenefitsEngine:
             activity_at = self._as_aware(ctx.last_user_activity_at)
             elapsed = (now - activity_at).total_seconds() / 60
             reset_minutes = float(
-                self.cfg.get("conversation.inactivity_reset_minutes", 30)
+                self.cfg.get("conversation.inactivity_reset_minutes", 240)
             )
             operational_handoff = ctx.status in {
                 ConversationStatus.AGUARDANDO_ANALISTA,

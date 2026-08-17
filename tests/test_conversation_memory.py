@@ -33,7 +33,7 @@ def test_normal_context_resets_after_inactivity(tmp_path):
     context.last_candidate_code = "VA006"
     context.history.append({"question": "pergunta anterior"})
 
-    clock.advance(minutes=31)
+    clock.advance(minutes=241)
     reset = engine.get_context("inactive-user")
 
     assert reset.status == ConversationStatus.NORMAL

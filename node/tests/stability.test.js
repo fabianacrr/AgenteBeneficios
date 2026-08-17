@@ -9,7 +9,11 @@ const {
   isFreshManualMessage,
 } = require("../bot");
 const { ConversationManager, STATUS } = require("../conversation_manager");
-const { WhatsAppConnectionManager } = require("../login_wpp");
+const {
+  WhatsAppConnectionManager,
+  WhatsAppSessionExpiredError,
+  invalidateSession,
+} = require("../login_wpp");
 const { MessageBuffer } = require("../message_buffer");
 const { PythonBridgeManager } = require("../python_bridge");
 const { HealthMonitor } = require("../health_monitor");
@@ -94,6 +98,68 @@ function fakeSocket() {
     ev,
     end: () => {},
   };
+}
+
+async function testLocalSessionInvalidation() {
+  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "baileys-session-"));
+  const authDir = path.join(tempRoot, "auth_info_baileys");
+  fs.mkdirSync(authDir, { recursive: true });
+  fs.writeFileSync(path.join(authDir, "creds.json"), "{}", "utf8");
+
+  try {
+    const result = await invalidateSession(authDir, silentLogger);
+    assert(result.removed === true, "invalidação remove a sessão local existente");
+    assert(!fs.existsSync(authDir), "invalidação remove recursivamente os arquivos Baileys");
+
+    const missing = await invalidateSession(authDir, silentLogger);
+    assert(missing.removed === false, "sessão local já ausente é tratada sem erro");
+
+    for (const unsafePath of [null, "", "/", "./"]) {
+      let rejected = false;
+      try {
+        await invalidateSession(unsafePath, silentLogger);
+      } catch {
+        rejected = true;
+      }
+      assert(rejected, `invalidação recusa caminho inseguro: ${String(unsafePath)}`);
+    }
+  } finally {
+    fs.rmSync(tempRoot, { recursive: true, force: true });
+  }
+}
+
+async function testCentralBotConnectionCheck() {
+  let invalidations = 0;
+  const activeManager = new WhatsAppConnectionManager({
+    logger: silentLogger,
+    invalidateSession: async () => { invalidations += 1; },
+  });
+  activeManager.socket = { user: { id: "558199999999:1@s.whatsapp.net" } };
+  const connectionId = await activeManager.checkBotConnection("central");
+  assert(
+    connectionId === "558199999999:1@s.whatsapp.net",
+    "checagem retorna o ID da conexão central ativa"
+  );
+  assert(invalidations === 0, "sessão ativa não apaga os arquivos de autenticação");
+
+  const inactiveManager = new WhatsAppConnectionManager({
+    authDir: path.join(os.tmpdir(), "auth_info_baileys-inactive-test"),
+    logger: silentLogger,
+    invalidateSession: async () => { invalidations += 1; },
+  });
+  let sessionError = null;
+  try {
+    await inactiveManager.checkBotConnection("central");
+  } catch (error) {
+    sessionError = error;
+  }
+  assert(invalidations === 1, "sessão inativa aciona a limpeza local uma única vez");
+  assert(
+    sessionError instanceof WhatsAppSessionExpiredError
+      && sessionError.code === "WHATSAPP_SESSION_EXPIRED"
+      && sessionError.statusCode === 403,
+    "sessão inativa retorna erro explícito solicitando novo QR Code"
+  );
 }
 
 async function testReconnectAfterFailedAttempt() {
@@ -306,6 +372,8 @@ function testHealthRecovery() {
 async function main() {
   await testHistoricalFromMe();
   await testSerializedBuffer();
+  await testLocalSessionInvalidation();
+  await testCentralBotConnectionCheck();
   await testReconnectAfterFailedAttempt();
   await testHeartbeatRecoversZombieSocket();
   await testConnection405RefreshesCachedVersion();

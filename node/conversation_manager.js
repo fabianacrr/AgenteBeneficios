@@ -38,7 +38,7 @@ class ConversationManager {
      *   closeCandidateAt: number | null
      * }>} */
     this.sessions = new Map();
-    this.inactivityMs = config.get("conversation.inactivity_reset_minutes", 30) * 60 * 1000;
+    this.inactivityMs = config.get("conversation.inactivity_reset_minutes", 240) * 60 * 1000;
     this.pauseMs = config.get("human_handoff.pause_hours", 24) * 60 * 60 * 1000;
     this.autoFinalizeMs = config.get("human_attendance.auto_finalize_after_minutes") * 60 * 1000;
     this.acknowledgementFinalizeMs = (

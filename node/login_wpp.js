@@ -13,6 +13,65 @@ const { operationalLogger } = require("./operational_logger");
 
 const AUTH_DIR = path.join(config.PROJECT_ROOT, "node", "auth_info_baileys");
 
+class WhatsAppSessionExpiredError extends Error {
+  constructor(message = "A sessão do WhatsApp expirou e requer um novo QR Code.", options = {}) {
+    super(message, options);
+    this.name = "WhatsAppSessionExpiredError";
+    this.code = "WHATSAPP_SESSION_EXPIRED";
+    this.statusCode = 403;
+  }
+}
+
+function resolveSafeAuthDir(authDir) {
+  if (typeof authDir !== "string" || !authDir.trim()) {
+    throw new TypeError("O diretório de autenticação não pode ser vazio ou nulo.");
+  }
+
+  const requestedPath = authDir.trim();
+  const resolvedPath = path.resolve(requestedPath);
+  const filesystemRoot = path.parse(resolvedPath).root;
+  const currentDirectory = path.resolve(".");
+
+  if (
+    requestedPath === "."
+    || requestedPath === "./"
+    || resolvedPath === filesystemRoot
+    || resolvedPath === currentDirectory
+    || resolvedPath === path.resolve(config.PROJECT_ROOT)
+    || resolvedPath === path.resolve(config.PROJECT_ROOT, "node")
+  ) {
+    throw new Error(`Diretório de autenticação inseguro recusado: ${requestedPath}`);
+  }
+
+  return resolvedPath;
+}
+
+/**
+ * Invalida exclusivamente os arquivos locais da sessão Baileys.
+ * Não existe acesso a BigQuery ou a qualquer armazenamento em nuvem neste fluxo.
+ */
+async function invalidateSession(authDir, logger = operationalLogger) {
+  try {
+    const safeAuthDir = resolveSafeAuthDir(authDir);
+    logger.info("whatsapp_session_invalidation_started", { authDir: safeAuthDir });
+
+    if (!fs.existsSync(safeAuthDir)) {
+      logger.info("whatsapp_session_invalidation_skipped", {
+        authDir: safeAuthDir,
+        reason: "directory_not_found",
+      });
+      return { removed: false, authDir: safeAuthDir };
+    }
+
+    fs.rmSync(safeAuthDir, { recursive: true, force: true });
+    logger.warn("whatsapp_session_invalidation_succeeded", { authDir: safeAuthDir });
+    return { removed: true, authDir: safeAuthDir };
+  } catch (error) {
+    logger.error("whatsapp_session_invalidation_failed", { authDir, error });
+    throw error;
+  }
+}
+
 function disconnectStatusCode(lastDisconnect) {
   const error = lastDisconnect?.error;
   return error?.output?.statusCode
@@ -39,9 +98,12 @@ class WhatsAppConnectionManager {
     this.makeSocket = options.makeSocket || makeWASocket;
     this.loadAuth = options.loadAuth || useMultiFileAuthState;
     this.fetchVersion = options.fetchVersion || fetchLatestBaileysVersion;
-    this.removeAuth = options.removeAuth
-      || (() => fs.promises.rm(AUTH_DIR, { recursive: true, force: true }));
     this.logger = options.logger || operationalLogger;
+    this.authDir = options.authDir || AUTH_DIR;
+    this.invalidateSession = options.invalidateSession
+      || ((authDir) => invalidateSession(authDir, this.logger));
+    this.removeAuth = options.removeAuth
+      || (() => this.invalidateSession(this.authDir));
     this.initialDelayMs = (options.initialDelaySeconds
       || config.get("whatsapp.reconnect_initial_delay_seconds")) * 1000;
     this.maxDelayMs = (options.maxDelaySeconds
@@ -109,7 +171,7 @@ class WhatsAppConnectionManager {
   }
 
   async _createSocket() {
-    const { state, saveCreds } = await this.loadAuth(AUTH_DIR);
+    const { state, saveCreds } = await this.loadAuth(this.authDir);
     if (!this.cachedVersion) {
       try {
         const versionResult = await this.fetchVersion();
@@ -193,7 +255,7 @@ class WhatsAppConnectionManager {
       this.status = "qr";
       console.log("\n[WhatsApp] QR Code gerado. Abra Aparelhos conectados:");
       qrcode.generate(qr, { small: true });
-      console.log(`[WhatsApp] Sessão será salva em: ${AUTH_DIR}`);
+      console.log(`[WhatsApp] Sessão será salva em: ${this.authDir}`);
     }
 
     if (connection === "connecting") this.status = "connecting";
@@ -352,6 +414,55 @@ class WhatsAppConnectionManager {
     return this.socket;
   }
 
+  /**
+   * Valida a única conexão central do bot. O clientId é usado somente para
+   * rastreabilidade; ele nunca cria uma sessão por colaborador.
+   *
+   * Este método deve ser chamado em uma verificação explícita de sessão, não
+   * durante reconexões transitórias administradas pelo próprio Baileys.
+   */
+  async checkBotConnection(clientId = "central_bot") {
+    try {
+      const connectionId = this.socket?.user?.id;
+      if (typeof connectionId === "string" && connectionId.trim()) {
+        this.logger.info("whatsapp_session_check_succeeded", {
+          clientId,
+          connectionId,
+        });
+        return connectionId;
+      }
+
+      this.logger.warn("whatsapp_session_check_inactive", {
+        clientId,
+        status: this.status,
+        authDir: this.authDir,
+      });
+
+      let cleanupError = null;
+      try {
+        await this.invalidateSession(this.authDir);
+      } catch (error) {
+        cleanupError = error;
+      }
+
+      this.cachedVersion = null;
+      const sessionError = new WhatsAppSessionExpiredError(
+        "A sessão do WhatsApp expirou. Gere e leia um novo QR Code para reconectar o bot.",
+        cleanupError ? { cause: cleanupError } : undefined
+      );
+      if (cleanupError) sessionError.cleanupError = cleanupError;
+      throw sessionError;
+    } catch (error) {
+      const logMethod = error instanceof WhatsAppSessionExpiredError ? "warn" : "error";
+      this.logger[logMethod]("whatsapp_session_check_failed", {
+        clientId,
+        status: this.status,
+        error,
+      });
+      throw error;
+    }
+  }
+
   getStats() {
     const listenerCounts = this.listenerCountProvider?.() || this.listenerCounts;
     return {
@@ -389,8 +500,11 @@ async function connectToWhatsApp(onSocket, options = {}) {
 
 module.exports = {
   AUTH_DIR,
+  WhatsAppSessionExpiredError,
   WhatsAppConnectionManager,
   connectToWhatsApp,
   disconnectReasonName,
   disconnectStatusCode,
+  invalidateSession,
+  resolveSafeAuthDir,
 };

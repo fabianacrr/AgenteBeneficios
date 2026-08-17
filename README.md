@@ -560,7 +560,7 @@ motor Python.
 ```json
 {
   "conversation": {
-    "inactivity_reset_minutes": 30,
+    "inactivity_reset_minutes": 240,
     "followup_context_ttl_minutes": 15,
     "reset_on_local_day_change": true,
     "timezone": "America/Recife",
@@ -572,7 +572,7 @@ motor Python.
 ```
 
 - `inactivity_reset_minutes`: limpa uma sessão sem estado humano após o
-  período de inatividade.
+  período de inatividade; atualmente 240 minutos (4 horas).
 - `followup_context_ttl_minutes`: limita por quanto tempo a resposta anterior
   pode enriquecer uma pergunta de continuação.
 - `reset_on_local_day_change`: impede que o contexto semântico de ontem

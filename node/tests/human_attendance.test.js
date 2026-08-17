@@ -97,6 +97,58 @@ async function main() {
     "mensagem LID não alcança o buffer após intervenção registrada no JID telefônico"
   );
 
+  const lookupLid = "43374925115629@lid";
+  const lookupPhone = "558193337788@s.whatsapp.net";
+  const lookupManager = new ConversationManager({
+    persist: false,
+    scheduleTimers: false,
+  });
+  const lookupResolver = new JidIdentityResolver({
+    persist: false,
+    phoneLookup: async (phoneJid) => [{
+      jid: phoneJid,
+      exists: true,
+      lid: lookupLid,
+    }],
+    onLinked: (canonical, aliases) => lookupManager.linkUserAliases(canonical, aliases),
+  });
+  const lookupBuffered = [];
+  const lookupHandler = createMessagesUpsertHandler(
+    lookupManager,
+    { push: (userId, text) => lookupBuffered.push({ userId, text }) },
+    new BotMessageTracker(),
+    async () => {},
+    null,
+    async () => {},
+    null,
+    lookupResolver
+  );
+  await lookupHandler({
+    type: "append",
+    messages: [{
+      key: { remoteJid: lookupPhone, fromMe: true, id: "LOOKUP_ANALYST" },
+      messageTimestamp: Date.now() / 1000,
+      message: { conversation: "*Nicolly:* Vou assumir este atendimento." },
+    }],
+  });
+  await lookupHandler(userMessage(
+    lookupLid,
+    "Isso é de acordo com a gestão ou é geral?",
+    "LOOKUP_USER"
+  ));
+  assert(
+    lookupResolver.resolve(lookupPhone) === lookupLid,
+    "consulta onWhatsApp vincula automaticamente o telefone ao LID"
+  );
+  assert(
+    lookupManager.getStatus(lookupLid) === STATUS.EM_ATENDIMENTO,
+    "resposta manual recuperada pelo telefone pausa o mesmo chat recebido como LID"
+  );
+  assert(
+    lookupBuffered.length === 0,
+    "pergunta posterior fica silenciosa durante as 4 horas do atendimento humano"
+  );
+
   const recoveredUser = "recovered-manual@s.whatsapp.net";
   await aliasHandler({
     type: "append",

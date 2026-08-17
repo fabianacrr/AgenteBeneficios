@@ -63,6 +63,7 @@
     "inbound_dedup_seconds": 3600,
     "inbound_dedup_max_entries": 10000,
     "manual_message_max_age_seconds": 1800,
+    "identity_lookup_timeout_seconds": 5,
     "heartbeat_timeout_seconds": 10,
     "heartbeat_failure_threshold": 2,
     "version_refresh_cooldown_seconds": 300,
@@ -87,7 +88,7 @@
     "normal_session_retention_minutes": 120
   },
   "conversation": {
-    "inactivity_reset_minutes": 30,
+    "inactivity_reset_minutes": 240,
     "followup_context_ttl_minutes": 15,
     "reset_on_local_day_change": true,
     "timezone": "America/Recife",
@@ -95,8 +96,8 @@
     "history_max_turns": 5,
     "rrf_k": 60,
     "image_marker": "[imagem_enviada]",
-    "image_without_caption_message": "Recebi sua imagem! Me conta um pouquinho: qual é a sua dúvida ou o que você precisa de ajuda em relação a ela?",
-    "image_success_message": "Que ótimo! Fico muito feliz que deu certo! 🎉 Se precisar de ajuda com seus benefícios no futuro, é só me chamar. Tenha um ótimo dia!",
+    "image_without_caption_message": "Recebi sua imagem! Me conta um pouco: qual é a sua dúvida ou o que você precisa de ajuda em relação a ela?",
+    "image_success_message": "Que ótimo! Fico muito feliz que deu certo! Se precisar de ajuda com seus benefícios no futuro, é só me chamar. Tenha um ótimo dia!",
     "acknowledgement_message": "Por nada! 😊 Se precisar de outra ajuda com seus benefícios, é só me chamar.",
     "acknowledgement_phrases": [
       "obrigado",
@@ -112,7 +113,7 @@
       "ok",
       "perfeito"
     ],
-    "clarification_message": "Quero entender direitinho para te ajudar melhor. Você pode me contar um pouco mais sobre qual benefício e qual problema você está enfrentando?",
+    "clarification_message": "Quero entender para te ajudar melhor. Você pode me contar um pouco mais sobre qual benefício e qual problema você está enfrentando?",
     "topic_clarification_template": "Qual é a sua dúvida específica sobre {topic}?",
     "max_clarification_turns": 1,
     "identity_collection": {
