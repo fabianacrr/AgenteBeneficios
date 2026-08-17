@@ -30,8 +30,16 @@
       "message": "Pergunta muito parecida (similaridade 0.88) com a linha 9."
     }
   ],
-  "generated_at": "2026-07-22T13:16:22.147160+00:00",
+  "generated_at": "2026-08-13T11:51:29.880162+00:00",
   "items_written_to_base": 54,
   "vector_backend_used": "chromadb_openai",
-  "inferred_intent_ids": 0
+  "inferred_intent_ids": 0,
+  "vector_update_mode": "incremental",
+  "published": true,
+  "unchanged": false,
+  "added_codes": [],
+  "changed_codes": [
+    "PS001"
+  ],
+  "removed_codes": []
 }

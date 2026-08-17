@@ -1,6 +1,8 @@
 {
-  "generated_at": "2026-07-22T13:16:22.147160+00:00",
-  "source_spreadsheet": "planilha_beneficios.xlsx",
+  "generated_at": "2026-08-13T11:51:29.880162+00:00",
+  "source_spreadsheet": "google_sheets:1EZZTP6ObBFLmBAcDNF1EjZb2y86EjS363eNknbB_onY:0",
+  "source_type": "google_sheets",
+  "source_sha256": "e5d728cd4cbea4d80cd5b82bad1294865a6fca4ff31495746962c86576d56b77",
   "total_items": 54,
   "items": [
     {
@@ -115,7 +117,7 @@
     {
       "code": "PS001",
       "question": "Como incluir dependente no Plano de Saúde?",
-      "answer": "Para incluir um dependente, a equipe de benefícios irá enviar o formulário de inclusão. São necessários documentos como certidão de nascimento, certidão de casamento ou comprovante de união estável, conforme o tipo de dependente. Além de cartão SUS. O prazo para inclusão é até o dia 05 de cada mês.",
+      "answer": "Para incluir um dependente, basta preencher o formulário. E também são necessários os envios dos documentos através do EMAIL  *beneficios@empresa.com.br*, como certidão de nascimento, certidão de casamento ou comprovante de união estável, conforme o tipo de dependente. Além de cartão SUS. O prazo para inclusão é até o dia 05 de cada mês.",
       "category": "plano_saude",
       "keywords": [
         "dependente",
@@ -192,7 +194,7 @@
     {
       "code": "PO002",
       "question": "Como incluir dependente no Plano Odontológico?",
-      "answer": "A inclusão de dependentes no Plano Odontológico segue o mesmo processo do Plano de Saúde: envie a certidão correspondente para a Equipe de Benefícios em até 30 dias do evento.",
+      "answer": "A inclusão de dependentes no Plano Odontológico segue o mesmo processo do Plano de Saúde: envie a certidão de nascimento, certidão de casamento ou comprovante de união estável, conforme o tipo de dependente. Além de cartão SUS. para a Equipe de Benefícios através do EMAIL *beneficios@empresa.com.br* em até 30 dias do evento.",
       "category": "plano_odontologico",
       "keywords": [
         "dependente",
@@ -444,7 +446,7 @@
     {
       "code": "PS007",
       "question": "Como incluir um dependente no Plano de Saúde?",
-      "answer": "Para incluir um dependente, solicite ao RH o formulário de inclusão. São necessários documentos como certidão de nascimento, certidão de casamento ou comprovante de união estável, conforme o tipo de dependente. Além de cartão SUS. O prazo para inclusão é até o dia 05 de cada mês.",
+      "answer": "Para incluir um dependente, solicite a equipe de benefícios o formulário de inclusão. São necessários documentos como certidão de nascimento, certidão de casamento ou comprovante de união estável, conforme o tipo de dependente. Além de cartão SUS. O prazo para inclusão é até o dia 05 de cada mês.",
       "category": "plano_saude",
       "keywords": [
         "incluir",
@@ -465,7 +467,7 @@
     {
       "code": "PS008",
       "question": "Como excluir um dependente do Plano de Saúde?",
-      "answer": "A exclusão de dependente deve ser solicitada ao RH mediante preenchimento de formulário específico, especialmente em casos de desligamento do dependente ou separação. A alteração tem efeito no mês seguinte à solicitação. Documentação pode ser exigida conforme o motivo da exclusão.",
+      "answer": "A exclusão de dependente deve ser solicitada a equipe de benefícios mediante preenchimento de formulário específico, especialmente em casos de desligamento do dependente ou separação. A alteração tem efeito no mês seguinte à solicitação. Documentação pode ser exigida conforme o motivo da exclusão.",
       "category": "plano_saude",
       "keywords": [
         "excluir",
@@ -608,7 +610,7 @@
     {
       "code": "PO003",
       "question": "A empresa oferece plano odontológico?",
-      "answer": "O plano odontológico segue um processo de inclusão e utilização semelhante ao plano de saúde. Verifique com o RH se esse benefício está disponível em sua unidade e quais são os procedimentos necessários para sua ativação. As solicitações de inclusão, alteração ou esclarecimento de dúvidas devem ser encaminhadas para: beneficios@magnumtires.com.br",
+      "answer": "O plano odontológico segue um processo de inclusão e utilização semelhante ao plano de saúde. Verifique com a equipe de benefícios se esse benefício está disponível em sua unidade e quais são os procedimentos necessários para sua ativação. As solicitações de inclusão, alteração ou esclarecimento de dúvidas devem ser encaminhadas para: beneficios@magnumtires.com.br",
       "category": "plano_odontologico",
       "keywords": [
         "odontologico",
@@ -678,7 +680,7 @@
     {
       "code": "SV003",
       "question": "Como funciona o Seguro de Vida oferecido pela empresa?",
-      "answer": "O Seguro de Vida coletivo é contratado pela empresa e cobre situações de morte (natural ou acidental) e, em alguns casos, invalidez. Para verificar a cobertura, valor segurado e beneficiários cadastrados, acesse o portal do colaborador ou entre em contato com o RH.",
+      "answer": "O Seguro de Vida coletivo é contratado pela empresa e cobre situações de morte (natural ou acidental) e, em alguns casos, invalidez. Para verificar a cobertura, valor segurado e beneficiários cadastrados, acesse o portal do colaborador ou entre em contato com a equipe de benefícios.",
       "category": "seguro_vida",
       "keywords": [
         "seguro de vida",

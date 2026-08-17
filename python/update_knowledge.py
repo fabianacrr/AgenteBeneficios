@@ -14,10 +14,22 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from python.services.sync_service import SyncService  # noqa: E402
+from python.services.google_sheets_sync import GoogleSheetsSyncService  # noqa: E402
+from python.utils.config_loader import get_config  # noqa: E402
 
 
 def atualizar_base_conhecimento() -> dict:
-    print("🔄 Sincronizando planilha, base de conhecimento e índice vetorial...")
+    if get_config().get("google_sheets.enabled", False) is True:
+        print("🔄 Verificando Google Sheets, base local e índice vetorial...")
+        result = GoogleSheetsSyncService().sync_once()
+        if result.get("ok") is False:
+            raise RuntimeError(
+                "Google Sheets não foi publicado; a última base válida permanece ativa: "
+                f"{result.get('status')}"
+            )
+        print(f"✅ Verificação concluída: {result.get('status')}.")
+        return result
+    print("🔄 Sincronizando planilha Excel, base e índice vetorial...")
     report = SyncService().run()
     print(
         "✅ Sincronização concluída: "

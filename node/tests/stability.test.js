@@ -277,7 +277,7 @@ function testHealthRecovery() {
       }),
       requestReconnect: () => { reconnects += 1; return true; },
       getSocket: () => null,
-    },
+    },       
     messageBuffer: {
       getStats: () => ({ timerCount: 0 }),
       recoverStale: () => 1,

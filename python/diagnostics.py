@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -22,10 +23,29 @@ def run_diagnostics() -> dict:
     def add(name: str, ok: bool, detail: str, severity: str = "error") -> None:
         checks.append({"name": name, "ok": ok, "detail": detail, "severity": severity})
 
-    spreadsheet = cfg.path("paths.spreadsheet_file")
     base_path = cfg.path("paths.base_conhecimento_file")
     add("python", True, sys.version.split()[0])
-    add("spreadsheet", spreadsheet.exists(), str(spreadsheet))
+    if cfg.get("google_sheets.enabled", False) is True:
+        configured_url = str(
+            os.getenv("GOOGLE_SHEETS_URL")
+            or cfg.get("google_sheets.spreadsheet_url", "")
+        ).strip()
+        url_match = re.search(r"/spreadsheets/d/([^/]+)", configured_url)
+        spreadsheet_id = str(os.getenv("GOOGLE_SHEETS_ID") or "").strip()
+        if not spreadsheet_id and url_match:
+            spreadsheet_id = url_match.group(1).strip()
+        if not spreadsheet_id:
+            spreadsheet_id = str(
+                cfg.get("google_sheets.spreadsheet_id", "")
+            ).strip()
+        add(
+            "google_sheets_source",
+            bool(spreadsheet_id),
+            f"configured gid={os.getenv('GOOGLE_SHEETS_GID') or cfg.get('google_sheets.gid', '0')}",
+        )
+    else:
+        spreadsheet = cfg.path("paths.spreadsheet_file")
+        add("spreadsheet", spreadsheet.exists(), str(spreadsheet))
     base = read_json(base_path, {"items": []})
     add("official_base", bool(base.get("items")), f"{len(base.get('items', []))} items")
 

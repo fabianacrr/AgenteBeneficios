@@ -5,7 +5,7 @@
   "main": "bot.js",
   "scripts": {
     "start": "node bot.js",
-    "test": "node tests/message_buffer.test.js && node tests/business_hours.test.js && node tests/bot.test.js && node tests/human_attendance.test.js && node tests/stability.test.js && node tests/enterprise_features.test.js && node tests/pm2_config.test.js",
+    "test": "node tests/message_buffer.test.js && node tests/business_hours.test.js && node tests/bot.test.js && node tests/human_attendance.test.js && node tests/stability.test.js && node tests/enterprise_features.test.js && node tests/knowledge_sync_monitor.test.js && node tests/pm2_config.test.js",
     "diagnose": "node scripts/preflight.js"
   },
   "dependencies": {

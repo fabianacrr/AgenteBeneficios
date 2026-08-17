@@ -3,7 +3,7 @@
   "correct": 35,
   "incorrect": 3,
   "accuracy_percent": 92.11,
-  "avg_response_ms": 98.97,
+  "avg_response_ms": 105.52,
   "coverage_by_group": {
     "VA": {
       "total": 14,
@@ -46,19 +46,19 @@
       "query": "Como funciona o seguro de vida?",
       "expected": "SV001",
       "got": "SV003",
-      "confidence": 0.4948
+      "confidence": 0.4925
     },
     {
       "query": "Como atualizo meu endereço?",
       "expected": "RH001",
       "got": "NONE",
-      "confidence": 0.2499
+      "confidence": 0.2497
     },
     {
       "query": "Mudei de endereço, como atualizo no sistema?",
       "expected": "RH001",
       "got": "NONE",
-      "confidence": 0.2545
+      "confidence": 0.2543
     }
   ]
 }

@@ -1,12 +1,7 @@
 /**
  * message_buffer.js
  * ------------------
- * Usuários do WhatsApp normalmente quebram uma única ideia em várias
- * mensagens curtas seguidas ("Oi" / "Meu ticket" / "Não caiu" / "Esse mês").
- * Este módulo junta mensagens consecutivas do mesmo usuário, aguardando um
- * tempo configurável de silêncio antes de considerar a "pergunta" completa
- * e disparar o callback de processamento.
- *
+
  * O tempo de espera e o número máximo de mensagens por buffer são lidos de
  * config/settings.json (message_buffer.wait_seconds /
  * message_buffer.max_messages_per_buffer) — nunca hardcoded aqui.
@@ -63,11 +58,7 @@ class MessageBuffer {
     const entry = this.buffers.get(userId);
     if (!entry) return;
 
-    // Se já existe uma resposta sendo calculada para este usuário, a janela
-    // que acabou de vencer pertence à mesma conversa. Mantemos o conteúdo
-    // visível para takePending(), em vez de criar uma segunda execução na
-    // cadeia. Sem esta proteção, o timer podia retirar a mensagem do Map
-    // milissegundos antes de o pipeline procurar complementos tardios.
+
     if (this.activeFlushes.has(userId)) {
       entry.timer = null;
       this.logger.info("buffer_flush_deferred_during_processing", {
@@ -105,9 +96,7 @@ class MessageBuffer {
           this.logger.error("buffer_processing_error", { userId, error });
         } finally {
           this.activeFlushes.delete(userId);
-          // Se o callback terminou sem consumir um buffer cujo timer venceu
-          // durante o processamento (por erro ou limite de merges), ele não
-          // pode ficar órfão. Nesse caso, inicia uma nova rodada normalmente.
+       
           const pending = this.buffers.get(userId);
           if (pending && pending.timer === null) {
             this._flush(userId);
@@ -121,7 +110,7 @@ class MessageBuffer {
     return current;
   }
 
-  /** Força o flush imediato (útil em testes). */
+  
   flushNow(userId) {
     const entry = this.buffers.get(userId);
     if (entry && entry.timer) clearTimeout(entry.timer);

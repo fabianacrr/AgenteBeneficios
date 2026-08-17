@@ -700,13 +700,15 @@ O analista pode liberar o bot:
 ```json
 {
   "human_attendance": {
-    "auto_finalize_after_minutes": 30,
+    "auto_finalize_after_minutes": 240,
     "acknowledgement_finalize_after_minutes": 3
   }
 }
 ```
 
 O prazo principal sempre é contado a partir da última resposta do analista.
+Atualmente ele está configurado em 240 minutos (4 horas); cada nova resposta
+manual do analista reinicia integralmente esse contador.
 Mensagens como “obrigado”, “valeu”, “perfeito” ou “resolvido” tornam a
 conversa candidata ao encerramento curto. Uma nova mensagem relevante do
 colaborador cancela o encerramento curto.

@@ -5,6 +5,12 @@ services:
     environment:
       AGENTE_ENV: production
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GOOGLE_SHEETS_URL: "${GOOGLE_SHEETS_URL:-https://docs.google.com/spreadsheets/d/1EZZTP6ObBFLmBAcDNF1EjZb2y86EjS363eNknbB_onY/edit?gid=0#gid=0}"
+      GOOGLE_SHEETS_ID: ${GOOGLE_SHEETS_ID:-}
+      GOOGLE_SHEETS_GID: ${GOOGLE_SHEETS_GID:-0}
+      GOOGLE_SHEETS_WORKSHEET: ${GOOGLE_SHEETS_WORKSHEET:-Página1}
+      GOOGLE_SHEETS_AUTH_MODE: ${GOOGLE_SHEETS_AUTH_MODE:-public}
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${GOOGLE_SERVICE_ACCOUNT_JSON:-}
     volumes:
       - ./node/auth_info_baileys:/app/node/auth_info_baileys
       - ./data:/app/data
@@ -13,4 +19,3 @@ services:
     deploy:
       replicas: 1
     stop_grace_period: 20s
-

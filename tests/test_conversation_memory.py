@@ -87,15 +87,17 @@ def test_continuation_uses_two_global_searches_and_rrf(tmp_path, monkeypatch):
     })
     calls = []
 
-    def fake_retrieve(query):
+    def fake_semantic_scores(query):
         calls.append(query)
         if query.startswith("Pergunta anterior:"):
-            scores = {"VA001": 0.90, "VA002": 0.75}
-            return scores, list(scores)
-        scores = {"VA002": 0.62, "VT001": 0.50}
-        return scores, list(scores)
+            return {"VA001": 0.90, "VA002": 0.75}
+        return {"VA002": 0.62, "VT001": 0.50}
 
-    monkeypatch.setattr(engine.vector_service, "retrieve", fake_retrieve)
+    monkeypatch.setattr(
+        engine.vector_service,
+        "semantic_scores",
+        fake_semantic_scores,
+    )
     scores, codes, decision = engine._semantic_retrieval(
         "e se cair no sabado",
         "e cair sabado",

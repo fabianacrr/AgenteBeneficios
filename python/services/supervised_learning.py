@@ -142,6 +142,14 @@ class SupervisedLearningService:
         spreadsheet_path: Path | str | None = None,
         synchronize: bool = True,
     ) -> dict:
+        if (
+            self.cfg.get("google_sheets.enabled", False) is True
+            and spreadsheet_path is None
+        ):
+            raise ValueError(
+                "Google Sheets é a fonte oficial. Inclua a FAQ aprovada na aba "
+                "configurada; o polling publicará a alteração automaticamente."
+            )
         data = read_json(self.suggestions_path, {"schema_version": 1, "items": []})
         suggestion = next(
             (item for item in data["items"] if item.get("id") == suggestion_id), None
@@ -195,4 +203,3 @@ class SupervisedLearningService:
         })
         sync_report = SyncService().run() if synchronize else None
         return {"suggestion": suggestion, "sync_report": sync_report}
-

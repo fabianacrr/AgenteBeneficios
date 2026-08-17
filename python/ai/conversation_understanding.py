@@ -38,7 +38,11 @@ Escolha exatamente uma ação:
   `clarification_question` vazio: a aplicação redige a pergunta com um modelo
   seguro e não permite acrescentar operadora, produto ou detalhe ausente.
 - HUMAN_HANDOFF: a mensagem possui texto, mas é impossível compreender o pedido
-  mesmo considerando o histórico.
+  mesmo considerando o histórico, OU o usuário rejeita explicitamente uma
+  resposta oficial anterior do bot (por exemplo: "não foi essa minha dúvida",
+  "não era isso que perguntei", "essa resposta não resolveu"). Nesse segundo
+  caso, não peça para explicar novamente e não repita a pesquisa: encaminhe ao
+  atendimento humano.
 - COMPLETE_HANDOFF: a última resposta oficial pediu informações para concluir
   uma solicitação ou encaminhá-la à Equipe de Benefícios, e a mensagem atual
   fornece essas informações ou confirma que as verificações solicitadas já
@@ -89,6 +93,15 @@ Classifique também `health_transition_relation`:
 - UNRELATED: a mensagem não trata da transição do Plano de Saúde.
 - UNCLEAR: existe menção ao Plano de Saúde ou uma continuação possível, mas
   não é seguro afirmar nem negar que se trata da transição.
+
+Classifique `previous_answer_relation` comparando a mensagem atual com a última
+resposta oficial do assistente:
+- REJECTED: o usuário diz, mesmo com outras palavras, que a resposta não tratou
+  da dúvida, não resolveu, entendeu errado ou não foi o que ele perguntou.
+- ACCEPTED: o usuário confirma explicitamente que a resposta resolveu.
+- UNRELATED: existe uma nova dúvida sem contestar a resposta anterior.
+- UNCLEAR: não é possível determinar. Nunca marque REJECTED apenas porque a
+  pessoa fez uma pergunta de continuação.
 
 Não responda à dúvida factual. Não invente conteúdo da imagem, categoria,
 regra, valor, prazo ou informação ausente. Se houver pedido, dúvida ou relato
@@ -283,7 +296,49 @@ class ConversationUnderstandingLayer:
         )
 
     @staticmethod
-    def _local_fallback(caption: str) -> UnderstandingResult:
+    def is_explicit_answer_rejection(message: str) -> bool:
+        """Reconhece somente contestações inequívocas da resposta anterior."""
+        import unicodedata
+
+        normalized = unicodedata.normalize("NFKD", str(message or ""))
+        normalized = "".join(
+            character for character in normalized
+            if not unicodedata.combining(character)
+        ).lower()
+        normalized = " ".join(normalized.split())
+        patterns = (
+            r"\bnao (?:foi|era) (?:essa|esta|isso)(?: a)? minha duvida\b",
+            r"\bnao (?:foi|era) (?:essa|esta|isso) que (?:eu )?perguntei\b",
+            r"\b(?:essa|esta) (?:nao e|nao era) minha duvida\b",
+            r"\b(?:essa|esta) resposta nao (?:resolveu|respondeu|ajudou)\b",
+            r"\bnao respondeu (?:a )?minha duvida\b",
+            r"\bvoce nao entendeu (?:a )?minha duvida\b",
+        )
+        return any(re.search(pattern, normalized) for pattern in patterns)
+
+    @staticmethod
+    def _has_recent_official_answer(history: list[dict] | None) -> bool:
+        return any(
+            turn.get("matched") is True
+            and bool(turn.get("candidate_code"))
+            and bool(turn.get("official_answer"))
+            for turn in (history or [])[-3:]
+        )
+
+    @staticmethod
+    def _local_fallback(
+        caption: str,
+        history: list[dict] | None = None,
+    ) -> UnderstandingResult:
+        if (
+            ConversationUnderstandingLayer.is_explicit_answer_rejection(caption)
+            and ConversationUnderstandingLayer._has_recent_official_answer(history)
+        ):
+            return UnderstandingResult(
+                "HUMAN_HANDOFF",
+                "",
+                reason="previous_answer_rejected",
+            )
         if ConversationUnderstandingLayer.is_explicit_social_success(caption):
             return UnderstandingResult("SOCIAL_SUCCESS", "")
         if ConversationUnderstandingLayer.looks_like_informational_update(caption):
@@ -419,8 +474,17 @@ class ConversationUnderstandingLayer:
         message = message.strip()
         if not message:
             return UnderstandingResult("HUMAN_HANDOFF", "")
+        if (
+            self.is_explicit_answer_rejection(message)
+            and self._has_recent_official_answer(history)
+        ):
+            return UnderstandingResult(
+                "HUMAN_HANDOFF",
+                "",
+                reason="previous_answer_rejected",
+            )
         if not self.available:
-            return self._local_fallback(message)
+            return self._local_fallback(message, history)
 
         recent_history = [
             {
@@ -497,6 +561,15 @@ class ConversationUnderstandingLayer:
                                         "UNCLEAR",
                                     ],
                                 },
+                                "previous_answer_relation": {
+                                    "type": "string",
+                                    "enum": [
+                                        "REJECTED",
+                                        "ACCEPTED",
+                                        "UNRELATED",
+                                        "UNCLEAR",
+                                    ],
+                                },
                             },
                             "required": [
                                 "action",
@@ -506,6 +579,7 @@ class ConversationUnderstandingLayer:
                                 "clarification_question",
                                 "context_topic",
                                 "health_transition_relation",
+                                "previous_answer_relation",
                             ],
                             "additionalProperties": False,
                         },
@@ -541,6 +615,24 @@ class ConversationUnderstandingLayer:
                 "UNCLEAR",
             }:
                 health_transition_relation = "UNCLEAR"
+            previous_answer_relation = str(
+                data.get("previous_answer_relation", "UNCLEAR")
+            ).strip().upper()
+            if previous_answer_relation not in {
+                "REJECTED",
+                "ACCEPTED",
+                "UNRELATED",
+                "UNCLEAR",
+            }:
+                previous_answer_relation = "UNCLEAR"
+            if (
+                previous_answer_relation == "REJECTED"
+                and self._has_recent_official_answer(history)
+            ):
+                action = "HUMAN_HANDOFF"
+                resolved_query = ""
+                search_queries = ()
+                clarification = ""
             if (
                 action == "SOCIAL_SUCCESS"
                 and not self.is_explicit_social_success(message)
@@ -577,7 +669,7 @@ class ConversationUnderstandingLayer:
                 health_transition_relation=health_transition_relation,
             )
         except Exception as exc:
-            fallback = self._local_fallback(message)
+            fallback = self._local_fallback(message, history)
             return UnderstandingResult(
                 action=fallback.action,
                 resolved_query=fallback.resolved_query,

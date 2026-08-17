@@ -2,4 +2,6 @@ openpyxl>=3.1
 chromadb>=0.5
 openai>=2.0
 python-dotenv>=1.0
+google-auth>=2.0
+requests>=2.31
 pytest>=8.0

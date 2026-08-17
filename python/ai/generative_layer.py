@@ -161,8 +161,7 @@ class GenerativeLayer:
         if not generated_urls.issubset(official_urls):
             return "new_url"
 
-        # Evita respostas desproporcionalmente longas que podem acrescentar
-        # explicações não fundamentadas. Há margem para acolhimento/formatação.
+
         if len(generated_answer) > max(1200, len(official_answer) * 3 + 300):
             return "excessive_expansion"
         return None

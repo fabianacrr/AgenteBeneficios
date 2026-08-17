@@ -144,7 +144,7 @@
     ]
   },
   "human_attendance": {
-    "auto_finalize_after_minutes": 30,
+    "auto_finalize_after_minutes": 240,
     "acknowledgement_finalize_after_minutes": 3,
     "acknowledgement_phrases": [
       "obrigado",

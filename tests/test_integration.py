@@ -45,7 +45,7 @@ def test_context_switch(engine):
     r2 = engine.process(uid, "Agora quero incluir minha esposa no plano")
     assert r2.category == "plano_saude"
 
-
+ 
 def test_fallback_locks_conversation(engine):
     uid = "integ_user_5"
     engine.process(uid, "Oi")
@@ -66,3 +66,4 @@ def test_greetings_do_not_pollute_ranking(engine):
     resp = engine.process("integ_user_7", "Bom dia, quando cai o Vale Alimentação?")
     assert resp.matched is True
     assert resp.category == "vale_alimentacao"
+

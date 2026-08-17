@@ -10,8 +10,7 @@
  * Uso:
  *   node node/bot.js
  *
- * Na primeira execução, um QR Code será exibido no terminal — escaneie com
- * o WhatsApp (Aparelhos conectados > Conectar um aparelho).
+ * Na primeira execução, O QR Code será exibido no terminal 
  */
 const { connectToWhatsApp } = require("./login_wpp");
 const { MessageBuffer } = require("./message_buffer");
@@ -28,6 +27,7 @@ const { operationalLogger } = require("./operational_logger");
 const { correlationRegistry } = require("./correlation_context");
 const { SupervisedLearningCapture } = require("./supervised_learning_capture");
 const { runStartupDiagnostics } = require("./startup_diagnostics");
+const { KnowledgeSyncMonitor } = require("./knowledge_sync_monitor");
 const fs = require("fs");
 const path = require("path");
 const config = require("./config");
@@ -863,6 +863,12 @@ function createMessagesUpsertHandler(
 
 async function main() {
   const releaseInstanceLock = acquireInstanceLock();
+  const knowledgeSyncMonitor = new KnowledgeSyncMonitor();
+  if (config.get("google_sheets.sync_on_startup", true) === true) {
+    // Falha do Google não derruba o atendimento: o sincronizador preserva a
+    // última base local válida e registra o motivo.
+    await knowledgeSyncMonitor.checkNow();
+  }
   const startupDiagnostics = await runStartupDiagnostics();
   operationalLogger.info("startup_diagnostics", startupDiagnostics);
   if (!startupDiagnostics.ok) {
@@ -1190,6 +1196,7 @@ async function main() {
     businessHours,
   });
   healthMonitor.start();
+  knowledgeSyncMonitor.start();
 
   process.on("unhandledRejection", (error) => {
     operationalLogger.error("unhandled_rejection", {
@@ -1204,6 +1211,7 @@ async function main() {
   });
 
   const shutdown = () => {
+    knowledgeSyncMonitor.stop();
     healthMonitor?.stop();
     businessHours.stop();
     messageBuffer.stop();

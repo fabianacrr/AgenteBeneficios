@@ -79,6 +79,69 @@ class FakeOpenAIClient:
         )
 
 
+def test_explicit_rejection_of_official_answer_goes_to_human_handoff():
+    """Uma resposta oficial já rejeitada não pode ser pesquisada e repetida."""
+    engine = BenefitsEngine()
+
+    first = engine.process(
+        "rejected-answer-user",
+        "Quando cai o Vale Alimentação?",
+    )
+    second = engine.process(
+        "rejected-answer-user",
+        "Não foi essa a minha dúvida.",
+    )
+    context = engine.get_context("rejected-answer-user")
+
+    assert first.matched is True
+    assert first.top_candidate is not None
+    assert second.fallback is True
+    assert second.decision_source == "conversation_understanding"
+    assert second.text != first.text
+    assert context.status == ConversationStatus.AGUARDANDO_ANALISTA
+
+
+def test_answer_rejection_requires_a_previous_official_answer():
+    """A frase isolada não ganha autoridade operacional sem histórico válido."""
+    layer = ConversationUnderstandingLayer()
+
+    result = layer.interpret_message("Não foi essa a minha dúvida.", [])
+
+    assert result.action == "SEARCH_RAG"
+
+
+def test_openai_semantic_rejection_overrides_clarification(monkeypatch):
+    """Variações livres reconhecidas pelo modelo também impedem repetição."""
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    client = FakeOpenAIClient({
+        "action": "ASK_CLARIFICATION",
+        "resolved_query": "",
+        "search_queries": [],
+        "multi_intent": False,
+        "clarification_question": "Pode explicar novamente?",
+        "context_topic": "Vale-Alimentação",
+        "health_transition_relation": "UNRELATED",
+        "previous_answer_relation": "REJECTED",
+    })
+    layer = ConversationUnderstandingLayer(client=client)
+
+    result = layer.interpret_message(
+        "Essa orientação não tem relação com o que preciso.",
+        [{
+            "question": "Quando recebo o proporcional da admissão?",
+            "delivered_answer": "Consulte o extrato do cartão.",
+            "official_answer": "Consulte o extrato do cartão.",
+            "candidate_code": "VA006",
+            "category": "vale_alimentacao",
+            "intent_id": "va_nao_recebido",
+            "matched": True,
+        }],
+    )
+
+    assert result.action == "HUMAN_HANDOFF"
+    assert result.search_queries == ()
+
+
 def test_requested_vt_details_handoff_instead_of_repeating_official_answer():
     """Reproduz o caso real: a pessoa informa os meses pedidos no turno anterior."""
     understanding = FakeUnderstanding(

@@ -16,6 +16,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from python.services.sync_service import SyncService  # noqa: E402
+from python.services.google_sheets_sync import GoogleSheetsSyncService  # noqa: E402
+from python.utils.config_loader import get_config  # noqa: E402
 
 
 def main() -> int:
@@ -23,9 +25,22 @@ def main() -> int:
     print("AgenteBeneficios — Sincronização da Base de Conhecimento")
     print("=" * 70)
 
-    service = SyncService()
+    cfg = get_config()
     try:
-        report = service.run()
+        if cfg.get("google_sheets.enabled", False) is True:
+            result = GoogleSheetsSyncService().sync_once()
+            print(f"\nStatus                  : {result.get('status')}")
+            print(f"Registros               : {result.get('records', 'sem alteração')}")
+            print(f"Adicionados             : {len(result.get('added', []))}")
+            print(f"Alterados               : {len(result.get('changed', []))}")
+            print(f"Removidos               : {len(result.get('removed', []))}")
+            print(f"Tempo                    : {result.get('duration_ms', 0)} ms")
+            if result.get("ok") is False:
+                print("\nNova versão não publicada; a última base válida permanece ativa.")
+                return 1
+            print("\nSincronização Google Sheets concluída.")
+            return 0
+        report = SyncService().run()
     except Exception as exc:
         print(f"\n[ERRO FATAL] Não foi possível sincronizar: {exc}")
         return 1

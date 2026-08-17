@@ -25,18 +25,22 @@ class IndexManifestService:
         self.path = self.cfg.path("paths.vector_manifest_file")
 
     def current_fingerprint(self) -> dict:
+        base_path = self.cfg.path("paths.base_conhecimento_file")
+        base = read_json(base_path, {}) or {}
+        source_type = str(base.get("source_type") or "excel")
         return {
-            "spreadsheet_sha256": file_sha256(
-                self.cfg.path("paths.spreadsheet_file")
+            "source_type": source_type,
+            "source_sha256": (
+                base.get("source_sha256")
+                if source_type == "google_sheets"
+                else file_sha256(self.cfg.path("paths.spreadsheet_file"))
             ),
-            "base_sha256": file_sha256(
-                self.cfg.path("paths.base_conhecimento_file")
-            ),
+            "base_sha256": file_sha256(base_path),
         }
 
     def write(self, *, collection: str, backend: str, item_count: int) -> dict:
         record = {
-            "schema_version": 1,
+            "schema_version": 2,
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "environment": self.cfg.environment,
             "collection": collection,
@@ -60,6 +64,8 @@ class IndexManifestService:
         if not manifest:
             return {"valid": False, "reason": "manifest_missing", **current}
         reasons = []
+        if manifest.get("environment") != self.cfg.environment:
+            reasons.append("environment_changed")
         for key, value in current.items():
             if manifest.get(key) != value:
                 reasons.append(f"{key}_changed")

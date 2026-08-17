@@ -178,17 +178,17 @@ async function main() {
     "cenário 1: o bot permanece em silêncio"
   );
 
-  const user31 = "scenario2@s.whatsapp.net";
-  manager.recordAnalystResponse(user31);
-  now += 31 * minute;
-  await handler(userMessage(user31, "Meu VA não caiu", "SCENARIO_2"));
+  const user241 = "scenario2@s.whatsapp.net";
+  manager.recordAnalystResponse(user241);
+  now += 241 * minute;
+  await handler(userMessage(user241, "Meu VA não caiu", "SCENARIO_2"));
   assert(
-    manager.getStatus(user31) === STATUS.NORMAL,
-    "cenário 2: após 31 minutos o atendimento é finalizado e volta a NORMAL"
+    manager.getStatus(user241) === STATUS.NORMAL,
+    "cenário 2: após 4 horas o atendimento é finalizado e volta a NORMAL"
   );
-  assert(resetCalls.includes(user31), "cenário 2: contexto humano do Python é liberado");
+  assert(resetCalls.includes(user241), "cenário 2: contexto humano do Python é liberado");
   assert(
-    buffered.some((item) => item.userId === user31 && item.text === "Meu VA não caiu"),
+    buffered.some((item) => item.userId === user241 && item.text === "Meu VA não caiu"),
     "cenário 2: a nova mensagem segue normalmente para o buffer"
   );
 
@@ -198,18 +198,18 @@ async function main() {
   now = firstReplyAt + (18 * minute);
   manager.recordAnalystResponse(userReset);
   const secondReplyAt = now;
-  now = firstReplyAt + (31 * minute);
+  now = firstReplyAt + (241 * minute);
   assert(
     !(await manager.finalizeExpired(userReset)),
     "cenário 3: o prazo original não encerra após uma nova resposta do analista"
   );
   assert(manager.getStatus(userReset) === STATUS.EM_ATENDIMENTO, "cenário 3: contador foi reiniciado");
-  now = secondReplyAt + (30 * minute);
-  assert(await manager.finalizeExpired(userReset), "cenário 3: encerra 30 minutos após a última resposta");
+  now = secondReplyAt + (240 * minute);
+  assert(await manager.finalizeExpired(userReset), "cenário 3: encerra 4 horas após a última resposta");
 
   const userNewConversation = "scenario4@s.whatsapp.net";
   manager.recordAnalystResponse(userNewConversation);
-  now += 31 * minute;
+  now += 241 * minute;
   await manager.finalizeExpired(userNewConversation);
   assert(
     manager.getStatus(userNewConversation) === STATUS.NORMAL,

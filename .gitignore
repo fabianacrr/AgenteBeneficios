@@ -1,4 +1,6 @@
 .env
+*service-account*.json
+*service_account*.json
 .venv/
 .pytest_cache/
 __pycache__/
@@ -11,6 +13,8 @@ data/decision_cache.sqlite3*
 data/semantic_cache.sqlite3*
 data/metrics.sqlite3*
 data/vector_index_manifest.json
+data/google_sheets_sync_state.json
+data/google_sheets_sync.lock
 data/human_handoffs.json
 data/human_handoffs.json.tmp
 data/jid_aliases.json
@@ -34,6 +38,7 @@ logs/pm2-error.log
 logs/metrics.jsonl
 logs/metrics.prom
 logs/shadow_decisions.jsonl
+logs/google_sheets_sync.jsonl
 learning/sugestoes_atendimento.jsonl
 learning/faqs_sugeridos.json
 learning/faqs_auditoria.jsonl

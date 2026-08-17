@@ -45,6 +45,17 @@ class _TfidfBackend:
             for term, frequency in frequencies.items()
         }
 
+    def incremental_index(
+        self,
+        upserts: dict[str, str],
+        metadatas: dict[str, dict] | None,
+        removed_ids: list[str],
+        all_docs: dict[str, str],
+    ) -> None:
+        # O fallback é local e não gera custo externo. Reconstruí-lo mantém o
+        # IDF correto depois de inclusões/remoções.
+        self.bulk_index(all_docs)
+
     @staticmethod
     def _cosine(a: Counter, b: Counter, idf: dict[str, float]) -> float:
         common = set(a) & set(b)
@@ -122,6 +133,29 @@ class _ChromaBackend:
             if self.embedding_provider is not None:
                 kwargs["embeddings"] = self.embedding_provider.embed(documents)
             self.collection.upsert(**kwargs)
+
+    def incremental_index(
+        self,
+        upserts: dict[str, str],
+        metadatas: dict[str, dict] | None,
+        removed_ids: list[str],
+        all_docs: dict[str, str],
+    ) -> None:
+        ids = list(upserts)
+        for offset in range(0, len(ids), 500):
+            batch_ids = ids[offset:offset + 500]
+            documents = [upserts[doc_id] for doc_id in batch_ids]
+            kwargs: dict[str, Any] = {"ids": batch_ids, "documents": documents}
+            if metadatas is not None:
+                kwargs["metadatas"] = [metadatas[doc_id] for doc_id in batch_ids]
+            if self.embedding_provider is not None:
+                # Somente documentos adicionados/alterados geram embeddings.
+                kwargs["embeddings"] = self.embedding_provider.embed(documents)
+            self.collection.upsert(**kwargs)
+        # Exclusões ficam por último: falha ao gerar embeddings não remove
+        # documentos ainda pertencentes à última base válida.
+        if removed_ids:
+            self.collection.delete(ids=removed_ids)
 
     def query(self, text: str, top_k: int = 8) -> list[tuple[str, float]]:
         count = self.collection.count()
@@ -238,9 +272,15 @@ class VectorService:
             f"Palavras-chave: {keywords}"
         ).strip()
 
-    def _prepare_documents(self, docs: dict[str, str]) -> tuple[dict[str, str], dict[str, dict]]:
-        base = read_json(self.cfg.path("paths.base_conhecimento_file"), {"items": []})
-        items_by_code = {item["code"]: item for item in base.get("items", [])}
+    def _prepare_documents(
+        self,
+        docs: dict[str, str],
+        items: list[dict] | None = None,
+    ) -> tuple[dict[str, str], dict[str, dict]]:
+        if items is None:
+            base = read_json(self.cfg.path("paths.base_conhecimento_file"), {"items": []})
+            items = base.get("items", [])
+        items_by_code = {item["code"]: item for item in items}
         enriched_docs: dict[str, str] = {}
         metadatas: dict[str, dict] = {}
         for code, fallback_text in docs.items():
@@ -280,6 +320,58 @@ class VectorService:
             backend=self.backend_name,
             item_count=len(enriched_docs),
         )
+
+    def update_index_incremental(
+        self,
+        *,
+        upsert_items: list[dict],
+        removed_codes: list[str],
+        all_items: list[dict],
+        strict: bool = True,
+    ) -> None:
+        """Aplica apenas o delta persistente e reconstrói índices locais baratos.
+
+        Em sincronização oficial, ``strict`` impede publicar uma base nova se
+        o Chroma/OpenAI configurado estiver indisponível. O chatbot continua
+        usando a última base válida.
+        """
+        if not self.enabled or self.backend is None:
+            if strict:
+                raise RuntimeError("Busca vetorial indisponível para sincronização")
+            return
+        configured_backend = self.cfg.get("vector_search.backend", "chromadb")
+        if strict and configured_backend == "chromadb" and not self.backend_name.startswith("chromadb"):
+            raise RuntimeError(
+                "ChromaDB/embeddings indisponíveis; atualização oficial não publicada"
+            )
+
+        all_docs = {
+            item["code"]: self._document_text(item)
+            for item in all_items
+            if item.get("code")
+        }
+        upsert_docs = {
+            item["code"]: self._document_text(item)
+            for item in upsert_items
+            if item.get("code")
+        }
+        prepared_upserts, metadatas = self._prepare_documents(
+            upsert_docs,
+            upsert_items,
+        )
+        try:
+            self.backend.incremental_index(
+                prepared_upserts,
+                metadatas,
+                list(removed_codes),
+                all_docs,
+            )
+        except Exception:
+            if strict:
+                raise
+            self._fallback_to_tfidf()
+            self.backend.bulk_index(all_docs)
+        self.lexical.rebuild(all_docs)
 
     def semantic_scores(self, text: str) -> dict[str, float]:
         if not self.enabled or self.backend is None:
