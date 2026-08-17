@@ -16,6 +16,21 @@ function normalizeEmail(value) {
   return withoutProvider.toLowerCase();
 }
 
+function normalizeBasePath(value = "") {
+  const trimmed = String(value || "").trim();
+  if (!trimmed || trimmed === "/") return "";
+  return `/${trimmed.replace(/^\/+|\/+$/g, "")}`;
+}
+
+function stripBasePath(pathname, basePath) {
+  if (!basePath) return pathname;
+  if (pathname === basePath) return "/";
+  if (pathname.startsWith(`${basePath}/`)) {
+    return pathname.slice(basePath.length) || "/";
+  }
+  return pathname;
+}
+
 function getAuthenticatedEmail(request) {
   return normalizeEmail(
     request.headers["x-goog-authenticated-user-email"]
@@ -100,7 +115,8 @@ async function buildSessionPayload(user, getConnectionManager) {
   };
 }
 
-function renderApp() {
+function renderApp(basePath = "") {
+  const apiBase = basePath || "";
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -180,7 +196,7 @@ function renderApp() {
       return Number.isNaN(date.getTime()) ? '-' : date.toLocaleString('pt-BR');
     }
     async function load() {
-      const response = await fetch('/api/session', { cache: 'no-store' });
+      const response = await fetch('${apiBase}/api/session', { cache: 'no-store' });
       if (!response.ok) throw new Error('Falha ao consultar sessao');
       const data = await response.json();
       document.getElementById('identity').textContent = data.user.email + ' | ' + data.user.role;
@@ -207,7 +223,7 @@ function renderApp() {
     resetButton.addEventListener('click', async () => {
       resetButton.disabled = true;
       messageEl.textContent = 'Solicitando novo QR Code...';
-      const response = await fetch('/api/whatsapp/reset-session', { method: 'POST' });
+      const response = await fetch('${apiBase}/api/whatsapp/reset-session', { method: 'POST' });
       if (!response.ok) messageEl.textContent = 'Nao foi possivel reiniciar a sessao.';
       setTimeout(() => load().catch((error) => { messageEl.textContent = error.message; }), 1200);
     });
@@ -228,27 +244,29 @@ function startAdminServer(options = {}) {
   const logger = options.logger || operationalLogger;
   const accessControl = options.accessControl || createAccessControl(options);
   const getConnectionManager = options.getConnectionManager || (() => null);
+  const basePath = normalizeBasePath(options.basePath ?? process.env.APP_BASE_PATH);
 
   const server = http.createServer((request, response) => {
     Promise.resolve().then(async () => {
       const url = new URL(request.url, `http://${request.headers.host || "localhost"}`);
-      if (request.method === "GET" && url.pathname === "/healthz") {
+      const pathname = stripBasePath(url.pathname, basePath);
+      if (request.method === "GET" && pathname === "/healthz") {
         sendJson(response, 200, { ok: true, service: config.get("app.name", "AgenteBeneficios") });
         return;
       }
-      if (request.method === "GET" && (url.pathname === "/" || url.pathname === "/admin")) {
+      if (request.method === "GET" && (pathname === "/" || pathname === "/admin")) {
         const user = requireRole(request, response, accessControl);
         if (!user) return;
-        sendHtml(response, 200, renderApp());
+        sendHtml(response, 200, renderApp(basePath));
         return;
       }
-      if (request.method === "GET" && url.pathname === "/api/session") {
+      if (request.method === "GET" && pathname === "/api/session") {
         const user = requireRole(request, response, accessControl);
         if (!user) return;
         sendJson(response, 200, await buildSessionPayload(user, getConnectionManager));
         return;
       }
-      if (request.method === "POST" && url.pathname === "/api/whatsapp/reset-session") {
+      if (request.method === "POST" && pathname === "/api/whatsapp/reset-session") {
         const user = requireRole(request, response, accessControl, "admin");
         if (!user) return;
         const manager = getConnectionManager();
@@ -275,6 +293,8 @@ function startAdminServer(options = {}) {
 module.exports = {
   createAccessControl,
   getAuthenticatedEmail,
+  normalizeBasePath,
   normalizeEmail,
   startAdminServer,
+  stripBasePath,
 };

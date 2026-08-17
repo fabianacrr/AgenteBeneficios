@@ -18,7 +18,13 @@ const {
 const { MessageBuffer } = require("../message_buffer");
 const { PythonBridgeManager } = require("../python_bridge");
 const { HealthMonitor } = require("../health_monitor");
-const { createAccessControl, normalizeEmail, startAdminServer } = require("../admin_server");
+const {
+  createAccessControl,
+  normalizeBasePath,
+  normalizeEmail,
+  startAdminServer,
+  stripBasePath,
+} = require("../admin_server");
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -142,6 +148,14 @@ function testAdminAccessControl() {
 function testAdminServerRequiresPort() {
   const server = startAdminServer({ port: "", getConnectionManager: () => null });
   assert(server === null, "painel HTTP fica desativado sem PORT");
+}
+
+function testAdminServerBasePath() {
+  assert(normalizeBasePath("agentebeneficio/") === "/agentebeneficio", "base path é normalizado");
+  assert(
+    stripBasePath("/agentebeneficio/api/session", "/agentebeneficio") === "/api/session",
+    "painel aceita rotas publicadas sob /agentebeneficio"
+  );
 }
 
 async function testLocalSessionInvalidation() {
@@ -419,6 +433,7 @@ async function main() {
   testBaileysAuthDirCanUseEnvironment();
   testAdminAccessControl();
   testAdminServerRequiresPort();
+  testAdminServerBasePath();
   await testLocalSessionInvalidation();
   await testCentralBotConnectionCheck();
   await testReconnectAfterFailedAttempt();

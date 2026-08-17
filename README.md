@@ -1231,7 +1231,7 @@ gcloud beta run deploy agentebeneficio \
   --cpu=1 \
   --memory=2Gi \
   --no-cpu-throttling \
-  --set-env-vars=AGENTE_ENV=production,GOOGLE_SHEETS_AUTH_MODE=service_account,GOOGLE_SHEETS_URL=https://docs.google.com/spreadsheets/d/1EZZTP6ObBFLmBAcDNF1EjZb2y86EjS363eNknbB_onY/edit?gid=0#gid=0,GOOGLE_SHEETS_GID=0,GOOGLE_SHEETS_WORKSHEET=Página1,BAILEYS_AUTH_DIR=/mnt/baileys-auth,APP_ADMIN_EMAILS=rvasconcelos@magnumtires.com.br,APP_ALLOWED_DOMAIN=magnumtires.com.br \
+  --set-env-vars=AGENTE_ENV=development,GOOGLE_SHEETS_AUTH_MODE=service_account,GOOGLE_SHEETS_URL=https://docs.google.com/spreadsheets/d/1EZZTP6ObBFLmBAcDNF1EjZb2y86EjS363eNknbB_onY/edit?gid=0#gid=0,GOOGLE_SHEETS_GID=0,GOOGLE_SHEETS_WORKSHEET=Página1,BAILEYS_AUTH_DIR=/mnt/baileys-auth,APP_BASE_PATH=/agentebeneficio,APP_ADMIN_EMAILS=rvasconcelos@magnumtires.com.br,APP_ALLOWED_DOMAIN=magnumtires.com.br \
   --add-volume=name=baileys-auth,type=ephemeral-disk,size=10Gi \
   --add-volume-mount=volume=baileys-auth,mount-path=/mnt/baileys-auth
 ```
